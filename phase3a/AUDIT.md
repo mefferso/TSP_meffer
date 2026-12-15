@@ -1,0 +1,5 @@
+# Before scoring
+
+See coverage.csv, size.csv and support.csv in results. All five source ZIPs matched Dom's manifest. Direct Federal Reserve Board H.15 common CMT starts June 1 1976. Exact seven-session alignment leaves at least 179 eligible initial training rows in the main curve experiment. Dates are retrospective, release times unverified. French daily calendars agree including 1,158 Saturdays. The only gaps over five calendar days end March 15 1933 (bank holiday) and September 17 2001 (exchange closure). Preserve them without interpolation.
+
+Discovery and confirmation have 34/20 E1 episodes and 116/88 quiet blocks. Confirmation sits exactly at the adverse floor. The 60-session confirmation effective count of 48 fails support, retain descriptive scores only. Under the primary major segmentation there are ten declines and nine complete recovery windows, versus eight and eight under full peak resets. No fit. Training warmup drops the partial first year of each independent history. The early stress audit of major drawdowns includes its initial training years. No confirmation-based changes.

@@ -1,0 +1,22 @@
+{
+  "US": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+    "bytes_sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa"
+  },
+  "US_SIZE": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_ME_Daily_CSV.zip",
+    "bytes_sha256": "cfabd976c95389437765d79d7e799b83138ce30ff20a9456aaac43b90eccfb51"
+  },
+  "FIZ_US": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp_202412/F-F_Research_Data_Factors_daily_CSV.zip",
+    "bytes_sha256": "2ea687afb4b1b8f75c67bcb8b414a6bc5510e42d36b8671335b0fced2ae3b985"
+  },
+  "FIZ_US_SIZE": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp_202412/Portfolios_Formed_on_ME_Daily_CSV.zip",
+    "bytes_sha256": "873cbaf482928495f5d5aac936293851a4f3da333221220e78186a9bfcc2eafc"
+  },
+  "BOARD_H15": {
+    "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+    "bytes_sha256": "5a5093ff2223ffdcb8b987260bbcb5adaa2c7f523115311751df9ceb792cc564"
+  }
+}
