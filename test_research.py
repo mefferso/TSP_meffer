@@ -111,8 +111,11 @@ class Tests(unittest.TestCase):
 
     @unittest.skipUnless(ARTIFACT.exists(), "run artifact.py first")
     def test_reference(self):
-        p = load()
-        actual = run(p, json.loads(Path("experiment.json").read_text()))
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        with TemporaryDirectory() as folder, patch("study.CACHE", Path(folder)):
+            actual = run(load(), json.loads(Path("experiment.json").read_text()))
         np.testing.assert_allclose(actual.loc["C", "terminal"], 56164.71506635)
         self.assertEqual(actual.loc["trend", "blocked"], 29)
         self.assertEqual(len(actual), 6)
