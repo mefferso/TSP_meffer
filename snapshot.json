@@ -1,0 +1,17 @@
+{
+  "id": "TSP",
+  "first": "2003-06-02",
+  "last": "2026-12-09",
+  "rows": 5873,
+  "candidate_gaps": 265,
+  "nulls": {
+    "C": 0,
+    "S": 0,
+    "I": 0,
+    "G": 0
+  },
+  "sha256": "f8229cc8e9cd8c4ab3938cfc76a16a09a827f9345a69f3e559cc3607995fe6f8",
+  "request": "https://raw.githubusercontent.com/CAshad0w/tsp-share-price-history/84672835d3485eeea2cf23ccccd1535f44f68f4e/data/tsp-share-price-history.csv",
+  "retrieved": "2026-12-15T11:41:08.599472+00:00",
+  "raw_sha256": "7fbb0e2bab0dbd24c73c7779ac2cd90fe337a84c4ada89fc5c956b5e97a90c61"
+}
