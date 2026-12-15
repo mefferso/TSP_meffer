@@ -1,5 +1,6 @@
 # TSP_meffer
 
+**Review hold.** Read [the quarantine and access record](HOLDOUT.md) before using data. January 1, 2022 onward is restricted to acquisition and structural QC. No Phase 2 work or merge pending independent review.
 Phase 1 runs six descriptive baselines on published C, S, I and G share prices from a secondary archive. There is no strategy selection or evidence of a persistent timing advantage here.
 
 ## Reproduce

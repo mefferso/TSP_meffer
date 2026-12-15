@@ -1,20 +1,12 @@
 """Chronological research primitives. Inputs indexed by information date."""
 
 import numpy as np
-import pandas as pd
 
-from study import LOCK
+from study import require_development
 
 
 def folds(index, train, valid, test, horizon, embargo=0, rolling=False):
-    if (
-        not isinstance(index, pd.DatetimeIndex)
-        or index.hasnans
-        or not index.is_monotonic_increasing
-        or not index.is_unique
-        or index.max() >= LOCK
-    ):
-        raise ValueError("unsafe index")
+    require_development(index)
     if min(train, valid, test, horizon) < 1 or embargo < 0:
         raise ValueError("invalid windows")
     gap = horizon + embargo
@@ -32,6 +24,7 @@ def folds(index, train, valid, test, horizon, embargo=0, rolling=False):
 
 def nested(frame, grid, score, inner, outer):
     """score(params, training_copy, evaluation_copy) -> higher is better."""
+    require_development(frame.index)
     candidates = list(grid)
     for train, valid, test in folds(frame.index, **outer):
         splits = list(folds(train, **inner))
@@ -55,6 +48,7 @@ def nested(frame, grid, score, inner, outer):
 
 
 def blocks(values, size, draws=1000, seed=42):
+    require_development(getattr(values, "index", None))
     x = np.asarray(values)
     if not 1 <= size <= len(x) or draws < 1:
         raise ValueError("block size or draws")
@@ -74,6 +68,7 @@ def holm(p):
 
 
 def ablations(features):
+    require_development(features.index)
     yield "all", features.copy()
     for column in features:
         yield column, features.drop(columns=column)

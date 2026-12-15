@@ -13,10 +13,26 @@ LOCK = pd.Timestamp("2022-01-01")
 G = np.eye(4)[3]
 
 
+def require_development(index):
+    """Reject undated or quarantined research inputs before inspecting values."""
+    if (
+        not isinstance(index, pd.DatetimeIndex)
+        or index.tz is not None
+        or index.empty
+        or index.hasnans
+        or not index.is_monotonic_increasing
+        or not index.is_unique
+        or index.max() >= LOCK
+    ):
+        raise ValueError("expected ordered development dates before 2022-01-01")
+
+
 def development(p, cutoff=LOCK):
-    if pd.Timestamp(cutoff) > LOCK:
+    if pd.isna(pd.Timestamp(cutoff)) or pd.Timestamp(cutoff) > LOCK:
         raise ValueError("holdout locked")
-    return p.loc[p.index < pd.Timestamp(cutoff)].copy()
+    result = p.loc[p.index < pd.Timestamp(cutoff)].copy()
+    require_development(result.index)
+    return result
 
 
 def weights(w):
@@ -37,8 +53,9 @@ def allowed(day, count, current, target):
 
 
 def simulate(prices, initial, orders, delay=1, capital=10000, monthly=0, election=G):
+    require_development(prices.index)
     validate(prices)
-    if list(prices) != list("CSIG") or prices.index[-1] >= LOCK or len(prices) < 2:
+    if list(prices) != list("CSIG") or len(prices) < 2:
         raise ValueError("development CSIG only")
     if (
         type(delay) != int
@@ -89,6 +106,7 @@ def simulate(prices, initial, orders, delay=1, capital=10000, monthly=0, electio
 
 
 def metrics(log):
+    require_development(log.index)
     r = log["return"].iloc[1:]
     years = (log.index[-1] - log.index[0]).days / 365.2425
     nav = (1 + log["return"]).cumprod()
@@ -114,6 +132,7 @@ def metrics(log):
 
 
 def features(p, average, momentum):
+    require_development(p.index)
     return pd.DataFrame(
         {
             "trend": p.C / p.C.rolling(average).mean() - 1,

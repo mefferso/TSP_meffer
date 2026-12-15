@@ -71,6 +71,21 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(folds(self.p.index, 1, 1, 1, 1))
 
+    def test_quarantine(self):
+        self.p.index = pd.date_range("2021-12-23", periods=10)
+        for action in (
+            lambda: development(self.p, "2022-01-02"),
+            lambda: features(self.p, 2, 3),
+            lambda: metrics(self.p),
+            lambda: next(ablations(self.p)),
+            lambda: next(blocks(self.p, 2)),
+            lambda: next(blocks(np.arange(10), 2)),
+            lambda: next(nested(self.p, [1], self.fail, {}, {})),
+            lambda: features(self.p.iloc[::-1], 2, 3),
+        ):
+            with self.assertRaisesRegex(ValueError, "development|holdout"):
+                action()
+
     def test_folds(self):
         idx = pd.date_range("2000", periods=80)
         for rolling in (True, False):
@@ -98,8 +113,10 @@ class Tests(unittest.TestCase):
     def test_inference(self):
         np.testing.assert_allclose(holm([0.01, 0.03, 0.02]), [0.03, 0.04, 0.04])
         self.assertEqual(len(list(ablations(self.p))), 5)
-        sample = next(blocks(np.arange(10), 2))
-        np.testing.assert_equal(sample, next(blocks(np.arange(10), 2)))
+        sample = next(blocks(pd.Series(np.arange(10), index=self.p.index), 2))
+        np.testing.assert_equal(
+            sample, next(blocks(pd.Series(np.arange(10), index=self.p.index), 2))
+        )
         np.testing.assert_equal(sample[1::2] - sample[::2], 1)
 
     @unittest.skipUnless((CACHE / "TSP.csv").exists(), "run acquire.py first")
