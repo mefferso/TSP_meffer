@@ -39,3 +39,7 @@ Following independent acceptance and the merge of PR #1, the owner authorized a 
 ## Phase 2B forecast verification
 
 The owner authorized a limited forecast study after the Phase 2A merge. Protocol f67cc6d and scoring code 33d28d7 preceded historical evaluation. Only the accepted development file was supplied to the isolated historical run. C and G from June 2003 through December 2021 supplied warmup, trailing features and outcomes. Fits used weekly origins from 2005, inner scoring from 2008 and outer evaluation in 2012–2021. The period was previously studied. No historical data from January 2022 onward were accessed for this study, no outside predictors entered, and no forecasts were translated into transactions. Prior disclosures and indefinite quarantine remain in force.
+
+## Phase 2C source investigation
+
+Registered external inputs were not downloaded, fitted or scored. Calendar feasibility used development dates and published Phase 2B counts. Separate source discovery reviewed legal notices, product documentation and public release metadata, including current release pages that incidentally contained later rate information. The Board CP archive, academic equity uncertainty files and OFR aggregate file can include post-cutoff records. QC filtered dates before availability statistics and counted only pre-2022 observations. No alternate features, returns or forecast comparisons were computed. No source files entered the research workspace or Git. The quarantine remains indefinite.

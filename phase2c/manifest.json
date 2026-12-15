@@ -1,0 +1,90 @@
+{
+  "cutoff_exclusive": "2022-01-01",
+  "timezone": "America/New_York",
+  "nav_sha256": "aa9dfd29c2c48baf01bd4446b889608ec2186cc912c7a0116763b332c0012074",
+  "vintage": "retrospective provider snapshots, corrections possible, first publication unverified",
+  "lag": "prior scheduled source session strictly before endpoint; stress second prior",
+  "max_age_postings": 5,
+  "sources": {
+    "VIX": {
+      "provider": "Cboe",
+      "channel": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "start": "2003-09-22",
+      "calendar": "XNYS",
+      "units": "annualized volatility points",
+      "verified_by": "Dom 02321763",
+      "qc_sha256": "eae5536559577110e74aad603045875669f94b72128218bd148113f5f2d52f42",
+      "qc_complete": 4682,
+      "exclude": [
+        "2004-06-11"
+      ],
+      "versions": [
+        "2014-10-06 SPX Weeklys",
+        "2021-09-27 dissemination"
+      ]
+    },
+    "VIX3M": {
+      "provider": "Cboe",
+      "channel": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+      "start": "2009-09-18",
+      "calendar": "XNYS",
+      "units": "annualized volatility points",
+      "verified_by": "Dom 02321763",
+      "qc_sha256": "348af4ca301576a1aff07853cc8b28f29d0637b378c915b8217077f4c9ec1f2c",
+      "qc_complete": 3094,
+      "exclude": [
+        "2004-06-11"
+      ],
+      "versions": [
+        "official archive only, no VXV bridge"
+      ]
+    },
+    "BAA10Y": {
+      "provider": "Moody’s and FRED",
+      "channel": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+      "start": "1986-01-02",
+      "calendar": "SIFMA_US",
+      "units": "percentage points relative to 10-year Treasury",
+      "verified_by": "Muse bc9bd527",
+      "qc_sha256": "1090851a483f56072c2e66b226a3b6106030bb7360a0fb77218b88757dbf19f3",
+      "qc_complete": 9003,
+      "versions": [
+        "2019-06-21 Treasury input source change"
+      ]
+    },
+    "AAA10Y": {
+      "provider": "Moody’s and FRED",
+      "channel": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA10Y",
+      "start": "1983-01-03",
+      "calendar": "SIFMA_US",
+      "units": "percentage points relative to 10-year Treasury",
+      "verified_by": "Muse bc9bd527",
+      "qc_sha256": "d548682be0e937a4e72f96032ba5fb4ef573c8b8bdc402e4cc76819b9c6ba746",
+      "qc_complete": 9750,
+      "versions": [
+        "2019-06-21 Treasury input source change"
+      ]
+    }
+  },
+  "rights": {
+    "Cboe": {
+      "status": "not cleared",
+      "terms": [
+        "https://www.cboe.com/terms/",
+        "https://www.cboe.com/use-of-content/"
+      ],
+      "reviewed": "2026-12-15",
+      "required": "documentary authorization for channel, private retention, transformation and fitting; no public source rows"
+    },
+    "Moody’s and FRED": {
+      "status": "not cleared",
+      "terms": [
+        "https://fred.stlouisfed.org/legal/",
+        "https://fred.stlouisfed.org/series/BAA10Y",
+        "https://fred.stlouisfed.org/series/AAA10Y"
+      ],
+      "reviewed": "2026-12-15",
+      "required": "documentary authorization for channel, private retention, transformation and fitting; no public source rows"
+    }
+  }
+}
