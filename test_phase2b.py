@@ -134,3 +134,78 @@ class Scores(unittest.TestCase):
         idx = indices(100, 13)
         self.assertEqual(idx.shape, (5000, 100))
         self.assertTrue((np.diff(idx[:, :13], axis=1) == 1).all())
+
+
+class PublishedForecasts(unittest.TestCase):
+    """Check exported evidence independently of the fitting code."""
+
+    @classmethod
+    def setUpClass(cls):
+        from phase2b.run import OUT
+
+        cls.out = OUT
+        cls.f = pd.read_csv(OUT / "forecasts.csv")
+        cls.scores = pd.read_csv(OUT / "scores.csv")
+        cls.fits = pd.read_csv(OUT / "fits.csv")
+
+    def test_clocks(self):
+        for tag, f in self.f.groupby("panel"):
+            self.assertTrue((f.prior_maturity < f.origin).all())
+            self.assertTrue((f.origin < f.available).all())
+            self.assertTrue((f.available <= f.entry).all())
+            self.assertTrue((f.e - f.t == (2 if tag == "delay" else 1)).all())
+            self.assertTrue((f.m - f.e == (60 if tag == "severe" else 20)).all())
+            self.assertTrue((f.origin.str[:4] == f.maturity.str[:4]).all())
+            self.assertTrue((f.maturity < "2022-01-01").all())
+            self.assertTrue(f.origin.is_unique)
+
+    def test_scores_and_support(self):
+        f = self.f.query("panel=='primary'")
+        self.assertEqual((len(f), int(f.y.sum())), (478, 46))
+        for row in self.scores.query("panel=='primary'").itertuples():
+            p = f[row.model].clip(0.01, 0.99)
+            self.assertAlmostEqual(((p - f.y) ** 2).mean(), row.brier)
+            self.assertAlmostEqual(
+                -(f.y * np.log(p) + (1 - f.y) * np.log1p(-p)).mean(), row.logloss
+            )
+        counts = pd.read_csv(self.out / "counts.csv").query("panel=='primary'").iloc[0]
+        self.assertEqual((counts.episodes, counts.quiet), (16, 74))
+        self.assertEqual(
+            pd.read_csv(self.out / "decision.csv").verdict.item(), "inconclusive"
+        )
+
+    def test_asof_and_labels(self):
+        import artifact
+
+        if not artifact.ARTIFACT.exists():
+            self.skipTest("requires authorized artifact")
+        p = artifact.load()
+        for row in self.fits.itertuples():
+            self.assertLess(
+                p.index.get_loc(row.last_maturity) + 5,
+                p.index.get_loc(row.first_origin),
+            )
+        c = p.C.to_numpy()
+        g = p.G.to_numpy()
+        for row in self.f.itertuples():
+            self.assertEqual(str(p.index[row.m].date()), row.maturity)
+            self.assertAlmostEqual(
+                c[row.m] / c[row.e] - g[row.m] / g[row.e], row.excess
+            )
+            if row.panel == "favorable":
+                self.assertEqual(row.y, row.excess > 0.01)
+            else:
+                floor = 0.90 if row.panel == "severe" else 0.95
+                self.assertEqual(
+                    row.y, c[row.e + 1 : row.m + 1].min() <= c[row.e] * floor
+                )
+
+    def test_budget(self):
+        self.assertEqual(len(self.fits), 4 * 3 * (13 * 3 + 10))
+        self.assertTrue(self.fits.query("stage=='outer'").status.eq("ok").all())
+        self.assertEqual(set(self.fits.query("status!='ok'").panel), {"severe"})
+        self.assertEqual(set(self.fits.penalty), {0.1, 1, 10})
+        for row in self.fits.query("stage=='outer' & model=='C'").itertuples():
+            f = self.f.loc[(self.f.panel == row.panel) & (self.f.year == row.year)]
+            np.testing.assert_allclose(f.A, (row.events + 0.5) / (row.n_train + 1))
+            np.testing.assert_allclose(f.blend, (f.A + f.D) / 2)
