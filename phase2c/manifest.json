@@ -1,0 +1,296 @@
+{
+  "cutoff": "2022-01-01 (exclusive)",
+  "generated_by": "acquire_external.py",
+  "series": [
+    {
+      "id": "EBP",
+      "source": "Federal Reserve Board, FEDS Notes (Favara, Gilchrist, Lewis & Nakata update of Gilchrist & Zakrajsek 2012)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv",
+      "frequency": "monthly",
+      "release": "Monthly file, updated irregularly roughly monthly; a month-t value is published with a lag of about 1-2 months after month-end.",
+      "pit_lag": "Use month-t value no earlier than the first TSP decision date in month t+2 (conservative 2-month availability lag).",
+      "revisions": "Whole history is revised in place when the file updates; no public vintage archive. Treat as revised-history research data, not strict point-in-time.",
+      "license": "U.S. federal government work product, freely usable with attribution.",
+      "role": "Credit: excess bond premium (credit-supply / risk-premium component of corporate spreads) and GZ spread.",
+      "qc_development_period": {
+        "first": "1973-01-01",
+        "last": "2021-12-01",
+        "observations": 588,
+        "missing_values": 0,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "0fb1eaf21cc94122f7f70d8b19d16735254feb5c037d71586133491acd99bd70"
+      }
+    },
+    {
+      "id": "BAA10Y",
+      "source": "FRED (Federal Reserve Bank of St. Louis), Moody's Seasoned Baa Corporate Bond Yield, via H.15",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+      "frequency": "daily",
+      "release": "H.15 published each business day for that day's value; not available before noon ET on its own date.",
+      "pit_lag": "Value dated t usable from the next TSP posting session (t+1).",
+      "revisions": "Essentially unrevised (occasional H.15 corrections). No ALFRED vintage needed in practice.",
+      "license": "FRED download; Moody's data via Federal Reserve H.15. Research use with attribution; do not redistribute raw values in this public repository.",
+      "role": "Credit: long corporate yield level; with AAA10Y forms the Baa-Aaa quality spread, the pre-ICE long-history credit proxy.",
+      "qc_development_period": {
+        "first": "1986-01-02",
+        "last": "2021-12-31",
+        "observations": 9392,
+        "missing_values": 389,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "1090851a483f56072c2e66b226a3b6106030bb7360a0fb77218b88757dbf19f3"
+      }
+    },
+    {
+      "id": "AAA10Y",
+      "source": "FRED, Moody's Seasoned Aaa Corporate Bond Yield, via H.15",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=AAA10Y",
+      "frequency": "daily",
+      "release": "H.15 published each business day for that day's value; not available before noon ET on its own date.",
+      "pit_lag": "Value dated t usable from the next TSP posting session (t+1).",
+      "revisions": "Essentially unrevised.",
+      "license": "FRED download; Moody's data via H.15. Research use with attribution; do not redistribute raw values.",
+      "role": "Credit: high-grade corporate yield level; BAA10Y - AAA10Y is the derived quality spread (derived in QC, series id BAA_AAA).",
+      "qc_development_period": {
+        "first": "1983-01-03",
+        "last": "2021-12-31",
+        "observations": 10175,
+        "missing_values": 425,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "d548682be0e937a4e72f96032ba5fb4ef573c8b8bdc402e4cc76819b9c6ba746"
+      }
+    },
+    {
+      "id": "NFCI",
+      "source": "FRED, Chicago Fed National Financial Conditions Index",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
+      "frequency": "weekly",
+      "release": "Chicago Fed releases Wednesdays 8:30 AM ET for the week ending the prior Friday.",
+      "pit_lag": "Week-ending-Friday value usable from the Wednesday release; for a first-session-of-month TSP decision use the last release strictly before the decision date.",
+      "revisions": "Revised as underlying components revise and at periodic re-estimations. ALFRED (alfred.stlouisfed.org) carries vintage dates for NFCI; strict point-in-time work must use vintages.",
+      "license": "FRED / Chicago Fed public release, usable with attribution.",
+      "role": "Financial stress composite (105 indicators): downside-model regime input.",
+      "qc_development_period": {
+        "first": "1971-01-08",
+        "last": "2021-12-31",
+        "observations": 2661,
+        "missing_values": 0,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "8f78f5ccaeedb4bd220bc99c132bf4b7041632f9066c66108233d2b5d40a3ac7"
+      }
+    },
+    {
+      "id": "ANFCI",
+      "source": "FRED, Chicago Fed Adjusted NFCI",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ANFCI",
+      "frequency": "weekly",
+      "release": "Same Chicago Fed Wednesday release as NFCI.",
+      "pit_lag": "Same as NFCI.",
+      "revisions": "Same as NFCI; ALFRED vintages available.",
+      "license": "FRED / Chicago Fed public release, usable with attribution.",
+      "role": "NFCI variant isolating financial conditions from current macro conditions; preferred over NFCI when the macro block is modelled separately (avoids double-counting).",
+      "qc_development_period": {
+        "first": "1971-01-08",
+        "last": "2021-12-31",
+        "observations": 2661,
+        "missing_values": 0,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "f52f5106ce4e6dd5b70f7106f463cf437642fac5522124e4b26aa9befc79cf07"
+      }
+    },
+    {
+      "id": "STLFSI4",
+      "source": "FRED, St. Louis Fed Financial Stress Index (version 4)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
+      "frequency": "weekly",
+      "release": "St. Louis Fed, weekly (typically Thursday) for the week ending the prior Friday.",
+      "pit_lag": "Use the last release strictly before the decision date.",
+      "revisions": "Methodology has been revised across versions (STLFSI -> STLFSI4); current-version history is not the history a real-time observer saw in early years. ALFRED vintages available for the current version.",
+      "license": "FRED / St. Louis Fed public release, usable with attribution.",
+      "role": "Secondary financial stress composite (18 series). Justification for inclusion: independent construction from NFCI (different components/weights) \u2014 a cross-check, not a duplicate signal.",
+      "qc_development_period": {
+        "first": "1993-12-31",
+        "last": "2021-12-31",
+        "observations": 1462,
+        "missing_values": 0,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "11e810917d17c2ef31c10f104c6b7bb2f4756eb27053862b39edf4ebcc8fc5ee"
+      }
+    },
+    {
+      "id": "ICSA",
+      "source": "FRED, U.S. Department of Labor initial claims for unemployment insurance (seasonally adjusted)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+      "frequency": "weekly",
+      "release": "DOL releases Thursdays 8:30 AM ET (Friday after federal holidays) for the week ending the prior Saturday.",
+      "pit_lag": "Week-ending-Saturday value usable from its Thursday release; at a first-session-of-month decision the freshest usable observation is typically 1-2 weeks old.",
+      "revisions": "Small weekly revisions plus annual seasonal-factor revisions each spring. ALFRED vintages available; development work on current-vintage data must disclose the seasonal-revision caveat.",
+      "license": "FRED / DOL public release, usable with attribution.",
+      "role": "Labor deterioration: trailing 4-week mean and its change are the candidate transforms (defined in DATA_VALIDATION.md; not evaluated here).",
+      "qc_development_period": {
+        "first": "1967-01-07",
+        "last": "2021-12-25",
+        "observations": 2869,
+        "missing_values": 0,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "9a51162afe96060a2a1cfed463b1865e61df201f7d8b8ea81188beeda7965e26"
+      }
+    },
+    {
+      "id": "DGS3MO",
+      "source": "FRED, H.15 Treasury constant maturity 3-month",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+      "frequency": "daily",
+      "release": "H.15 each business day for that day's value.",
+      "pit_lag": "Value dated t usable from t+1 session.",
+      "revisions": "Essentially unrevised.",
+      "license": "FRED / H.15 public release.",
+      "role": "Yield curve short leg; cash/G-fund opportunity-cost context.",
+      "qc_development_period": {
+        "first": "1981-09-01",
+        "last": "2021-12-31",
+        "observations": 10524,
+        "missing_values": 440,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "8e825c7a2b169b2c5a3d71ba402e07bb10edd2141c2a7bf80e03fd7cf8605282"
+      }
+    },
+    {
+      "id": "DGS2",
+      "source": "FRED, H.15 Treasury constant maturity 2-year",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+      "frequency": "daily",
+      "release": "H.15 each business day for that day's value.",
+      "pit_lag": "Value dated t usable from t+1 session.",
+      "revisions": "Essentially unrevised.",
+      "license": "FRED / H.15 public release.",
+      "role": "Yield curve belly; 10Y-2Y spread leg.",
+      "qc_development_period": {
+        "first": "1976-06-01",
+        "last": "2021-12-31",
+        "observations": 11894,
+        "missing_values": 500,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "29c3bf8c028acb4c33ad6abeeb4b711fb2d44b1570d62263fec439a07e21aeaf"
+      }
+    },
+    {
+      "id": "DGS10",
+      "source": "FRED, H.15 Treasury constant maturity 10-year",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "frequency": "daily",
+      "release": "H.15 each business day for that day's value.",
+      "pit_lag": "Value dated t usable from t+1 session.",
+      "revisions": "Essentially unrevised.",
+      "license": "FRED / H.15 public release.",
+      "role": "Yield level; curve spreads; real-rate decomposition with DFII10.",
+      "qc_development_period": {
+        "first": "1962-01-02",
+        "last": "2021-12-31",
+        "observations": 15654,
+        "missing_values": 668,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "a0d5a85aea592e16d41221bc1aa76ce04390493f215419ed63aa41c568f3319a"
+      }
+    },
+    {
+      "id": "T10Y2Y",
+      "source": "FRED, 10Y minus 2Y Treasury spread (St. Louis Fed calculation)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+      "frequency": "daily",
+      "release": "Computed from H.15; available with the H.15 release.",
+      "pit_lag": "Value dated t usable from t+1 session.",
+      "revisions": "Essentially unrevised.",
+      "license": "FRED public release.",
+      "role": "Yield-curve slope (recession prior; slow variable \u2014 see ranking caveats).",
+      "qc_development_period": {
+        "first": "1976-06-01",
+        "last": "2021-12-31",
+        "observations": 11894,
+        "missing_values": 500,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "ecc2fab30095f1715952909eeca7a3e52e6742c58bdebaa9f329eba09fe36f87"
+      }
+    },
+    {
+      "id": "T10Y3M",
+      "source": "FRED, 10Y minus 3M Treasury spread (St. Louis Fed calculation)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
+      "frequency": "daily",
+      "release": "Computed from H.15; available with the H.15 release.",
+      "pit_lag": "Value dated t usable from t+1 session.",
+      "revisions": "Essentially unrevised.",
+      "license": "FRED public release.",
+      "role": "Yield-curve slope variant with the stronger recession literature (Estrella-Mishkin).",
+      "qc_development_period": {
+        "first": "1982-01-04",
+        "last": "2021-12-31",
+        "observations": 10435,
+        "missing_values": 432,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "eeaea9335242251c8f7d21c4bb430e13d3e0a4c5685095313f5cb0aff2f77609"
+      }
+    },
+    {
+      "id": "DFII10",
+      "source": "FRED, H.15 10-year Treasury inflation-indexed constant maturity yield",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+      "frequency": "daily",
+      "release": "H.15 each business day for that day's value.",
+      "pit_lag": "Value dated t usable from t+1 session.",
+      "revisions": "Essentially unrevised.",
+      "license": "FRED / H.15 public release.",
+      "role": "Real 10-year yield: monetary-tightening pressure and C-vs-I conditioning. Coverage begins 2003 (TIPS CMT start).",
+      "qc_development_period": {
+        "first": "2003-01-02",
+        "last": "2021-12-31",
+        "observations": 4957,
+        "missing_values": 202,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "a8b385694e27cd20d4fec17094ca5a4d85f368dda9a734a4e816383586f12dfa"
+      }
+    },
+    {
+      "id": "DTWEXBGS",
+      "source": "FRED, Federal Reserve H.10 nominal broad U.S. dollar index (goods and services)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "frequency": "daily",
+      "release": "H.10 published each business day around noon ET with values through the prior business day.",
+      "pit_lag": "Value dated t usable from t+1 session (published t+1).",
+      "revisions": "Index weights update annually; history is recomputed with current weights \u2014 mild look-ahead in weights, disclosed.",
+      "license": "FRED / Federal Reserve H.10 public release.",
+      "role": "Broad dollar: C-vs-I conditioning. Coverage begins January 2006.",
+      "qc_development_period": {
+        "first": "2006-01-02",
+        "last": "2021-12-31",
+        "observations": 4175,
+        "missing_values": 162,
+        "calendar_gaps_beyond_cadence": 0,
+        "sha256": "caf4124274cf688ee5e393ff3f2ad4729c8f0d1bdbd887541e97b6bc1ca66388"
+      }
+    },
+    {
+      "id": "BAA_AAA (derived)",
+      "source": "Computed: BAA10Y - AAA10Y (both H.15 via FRED)",
+      "frequency": "daily",
+      "role": "Credit quality spread \u2014 the long-history ICE-OAS substitute for the development period.",
+      "qc_development_period": {
+        "first": "1986-01-02",
+        "last": "2021-12-30",
+        "observations": 9003,
+        "missing_values": 0,
+        "calendar_gaps_beyond_cadence": 388,
+        "sha256": null
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "DTWEXAFEGS (H.10 advanced-economies dollar index)",
+      "reason": "Checked and dropped as redundant: its FRED downloadable history also begins 2006-01-02 (verified 2026-12-15), so it extends coverage by zero years over DTWEXBGS while using a narrower basket. No downloadable H.10 dollar index reaches the pre-2006 development years; dollar conditioning is therefore a 2006+ input only."
+    },
+    {
+      "id": "BAMLH0A0HYM2 / BAMLC0A0CM (ICE BofA OAS via FRED)",
+      "reason": "FRED's downloadable file for these ICE indices now begins 2023-12-15 (verified live 2026-12-15: first downloadable observation 2023-12-15) \u2014 ICE licensing restricts the redistributable history, so development-period (pre-2022) overlap is zero, exactly as the existing catalog found. The chart history visible on the FRED website is not a legally downloadable dataset. Do not scrape it. Credit coverage for the development period is instead provided by EBP/GZ (1973+) and the Moody's Baa-Aaa quality spread (daily H.15)."
+    }
+  ]
+}
