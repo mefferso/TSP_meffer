@@ -1,13 +1,13 @@
 """Daily close simulation in C,S,I,G order."""
 
 import json
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from acquire import CACHE, catalog, fetch, validate
+from acquire import CACHE, validate
+from artifact import load
 
 LOCK = pd.Timestamp("2022-01-01")
 G = np.eye(4)[3]
@@ -210,10 +210,7 @@ def run(p, c):
 
 if __name__ == "__main__":
     CACHE.mkdir(exist_ok=True)
-    p = fetch(next(catalog()))
-    manifest = json.loads(Path("snapshot.json").read_text())
-    if sha256((CACHE / "TSP.csv").read_bytes()).hexdigest() != manifest["sha256"]:
-        raise ValueError("unrecognized cache")
+    p = load()
     report = run(p, json.loads(Path("experiment.json").read_text()))
     report.to_csv("results.csv", float_format="%.8f")
     print(report.round(4).to_string())

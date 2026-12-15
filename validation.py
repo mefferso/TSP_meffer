@@ -11,7 +11,7 @@ def folds(index, train, valid, test, horizon, embargo=0, rolling=False):
         raise ValueError("invalid windows")
     gap = horizon + embargo
     first = train + gap + valid + gap
-    # Last label in each partition must mature before the next partition.
+    # Positional scheduling only. Never used for supervised evaluation.
     for start in range(first, len(index) - test - horizon + 1, test):
         v = start - gap - valid
         end = v - gap
@@ -22,29 +22,9 @@ def folds(index, train, valid, test, horizon, embargo=0, rolling=False):
         )
 
 
-def nested(frame, grid, score, inner, outer):
-    """score(params, training_copy, evaluation_copy) -> higher is better."""
-    require_development(frame.index)
-    candidates = list(grid)
-    for train, valid, test in folds(frame.index, **outer):
-        splits = list(folds(train, **inner))
-        if not splits:
-            raise ValueError("no inner folds")
-
-        def objective(params, splits=splits):
-            return np.mean(
-                [
-                    score(params, frame.loc[a].copy(), frame.loc[b].copy())
-                    for a, b, _ in splits
-                ]
-            )
-
-        best = max(candidates, key=objective)
-        yield (
-            best,
-            score(best, frame.loc[train].copy(), frame.loc[valid].copy()),
-            score(best, frame.loc[train.union(valid)].copy(), frame.loc[test].copy()),
-        )
+def nested(*args, **kwargs):
+    """Retired. An origin index alone cannot authenticate outcomes."""
+    raise ValueError("use supervised.evaluate with the development artifact")
 
 
 def blocks(values, size, draws=1000, seed=42):

@@ -1,12 +1,14 @@
 import json
 import unittest
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from acquire import validate
-from study import CACHE, G, allowed, development, features, metrics, run, simulate
+from artifact import ARTIFACT, load
+from study import G, allowed, development, features, metrics, run, simulate
 from validation import ablations, blocks, folds, holm, nested
 
 C, S, I, _ = np.eye(4)
@@ -95,20 +97,8 @@ class Tests(unittest.TestCase):
                 self.assertEqual((b.min() - a.max()).days, 6)
                 self.assertEqual((c.min() - b.max()).days, 6)
 
-        def score(k, a, b):
-            self.assertLess(a.index.max(), b.index.min())
-            return k
-
-        result = list(
-            nested(
-                pd.DataFrame(index=idx),
-                [1, 2],
-                score,
-                {"train": 6, "valid": 3, "test": 2, "horizon": 1},
-                {"train": 25, "valid": 4, "test": 5, "horizon": 1},
-            )
-        )
-        self.assertEqual(result[0], (2, 2, 2))
+        with self.assertRaises(ValueError):
+            list(nested(pd.DataFrame(index=idx), [1, 2], self.fail, {}, {}))
 
     def test_inference(self):
         np.testing.assert_allclose(holm([0.01, 0.03, 0.02]), [0.03, 0.04, 0.04])
@@ -119,13 +109,18 @@ class Tests(unittest.TestCase):
         )
         np.testing.assert_equal(sample[1::2] - sample[::2], 1)
 
-    @unittest.skipUnless((CACHE / "TSP.csv").exists(), "run acquire.py first")
+    @unittest.skipUnless(ARTIFACT.exists(), "run artifact.py first")
     def test_reference(self):
-        p = pd.read_csv(CACHE / "TSP.csv", index_col=0, parse_dates=True)
+        p = load()
         actual = run(p, json.loads(Path("experiment.json").read_text()))
         np.testing.assert_allclose(actual.loc["C", "terminal"], 56164.71506635)
         self.assertEqual(actual.loc["trend", "blocked"], 29)
         self.assertEqual(len(actual), 6)
+        raw = actual.to_csv(float_format="%.8f").encode()
+        self.assertEqual(
+            sha256(raw).hexdigest(),
+            "fd5ee50bd57205b0dedfaf6b6dbbd9aa66ca2fb070577a0b5e94cd568d2b44b6",
+        )
 
 
 class Acquisition(unittest.TestCase):
