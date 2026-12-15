@@ -1,6 +1,9 @@
 # TSP_meffer
 
-**Review hold.** Read [the quarantine and access record](HOLDOUT.md) before using data. January 1, 2022 onward is restricted to acquisition and structural QC. No Phase 2 work or merge pending independent review.
+**[Phase 2A findings](phase2a/REPORT.md) · [Preregistered protocol](phase2a/PROTOCOL.md)**
+
+Phase 1 passed acceptance and merged at 0bbc20d. Phase 2A is authorized only on the verified development artifact. Read [the quarantine and access record](HOLDOUT.md) before using data. January 1, 2022 onward remains quarantined.
+
 Phase 1 runs six descriptive baselines on published C, S, I and G share prices from a secondary archive. There is no strategy selection or evidence of a persistent timing advantage here.
 
 ## Reproduce
@@ -17,7 +20,7 @@ python -m unittest -v
 git diff -- results.csv
 ```
 
-Only artifact preparation needs raw.githubusercontent.com when the frozen cache is absent. Run it separately before research. Copy development/CSIG.csv, experiment.json and the Python files to an empty working directory for isolated execution. The pinned source SHA-256 and normalized CSV digest in snapshot.json protect the reference run. Daily ledgers stay in cache/. Without the development file the reference and calendar tests skip. Acceptance requires zero skips. Review provider terms in [the data report](DATA.md) before optional broader collection.
+Only artifact preparation needs raw.githubusercontent.com when the frozen cache is absent. Run it separately before research. For isolated execution copy development/CSIG.csv, experiment.json, results.csv, the Python files and the phase2a directory into an empty working directory, preserving relative paths. The pinned source SHA-256 and normalized CSV digest in snapshot.json protect the reference run. Daily ledgers stay in cache/. Without the development file the reference and calendar tests skip. Acceptance requires zero skips. Review provider terms in [the data report](DATA.md) before optional broader collection.
 
 ```sh
 python acquire.py
@@ -49,4 +52,4 @@ Initial weights, election and all requested targets must sum to one in whole per
 
 ## Validation contract
 
-[Phase 1.6 acceptance evidence](ACCEPTANCE.md) describes the restricted supervised interface and synthetic checks. Do not start historical experiments pending authorization. The old validation.nested callback entry point rejects calls. validation.folds is a positional scheduling utility only and cannot establish label safety. Existing ablation, block bootstrap and Holm helpers remain separate statistical primitives.
+[Phase 1.6 acceptance evidence](ACCEPTANCE.md) describes the restricted supervised interface and synthetic checks. Historical supervised experiments remain outside Phase 2A. The old validation.nested callback entry point rejects calls. validation.folds is a positional scheduling utility only and cannot establish label safety. Existing ablation, block bootstrap and Holm helpers remain separate statistical primitives.
