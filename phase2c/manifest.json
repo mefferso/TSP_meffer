@@ -292,5 +292,102 @@
       "id": "BAMLH0A0HYM2 / BAMLC0A0CM (ICE BofA OAS via FRED)",
       "reason": "FRED's downloadable file for these ICE indices now begins 2023-12-15 (verified live 2026-12-15: first downloadable observation 2023-12-15) \u2014 ICE licensing restricts the redistributable history, so development-period (pre-2022) overlap is zero, exactly as the existing catalog found. The chart history visible on the FRED website is not a legally downloadable dataset. Do not scrape it. Credit coverage for the development period is instead provided by EBP/GZ (1973+) and the Moody's Baa-Aaa quality spread (daily H.15)."
     }
+  ],
+  "integration_spec": "INTEGRATION_SPEC.md",
+  "conventions": {
+    "coordinated_with": "Dom, research/phase-2c/manifest.json (branch research/phase-2c-external-data, baseline 1bc0a0f)",
+    "timezone": "America/New_York",
+    "market_date": "observation date, not publication date",
+    "decision_rule": "A feature for a forecast origin on TSP posting session D uses only source observations from sessions strictly before D (Dom's conservative default). No forward-fill anywhere: a missing or stale observation excludes the case.",
+    "coverage_method": "Exact-date intersection with the pinned development TSP posting calendar (Dom's method), never a count of ready rows.",
+    "receipt_fields": [
+      "provider",
+      "series/version",
+      "source timezone/calendar",
+      "observation date",
+      "assumed availability lag",
+      "vintage (or 'unrevised market data')",
+      "rights",
+      "normalized development hash",
+      "cutoff"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "VIX_LOG",
+      "tier": "A_first_experiment",
+      "pit_class": "genuine_point_in_time",
+      "source": "Official Cboe VIX history (Dom's validated source; FRED VIXCLS is the same Cboe data and matched exactly on all 4,682 development rows)",
+      "transform": "ln(VIX CLOSE)",
+      "unit": "log annualized implied-vol percentage points, 30 calendar days",
+      "coverage_development": "2003-09-22 to 2021-12-31 (rows before 2003-09-22 are backfill of the modern index and are excluded; exclude closed-session row 2004-06-11)",
+      "availability": "Session t close usable for decisions on TSP posting sessions strictly after t",
+      "staleness": "Exclude the case if the newest usable VIX session is more than 5 TSP posting sessions before the decision date",
+      "rights": "Cboe terms: limited personal noncommercial use; do not redistribute rows. FRED mirror carries series-specific third-party rights."
+    },
+    {
+      "id": "TERM_VIX_VIX3M",
+      "tier": "A_first_experiment",
+      "pit_class": "genuine_point_in_time",
+      "source": "Official Cboe VIX and VIX3M closes, same session (Dom's validated source; FRED VXVCLS mirror)",
+      "transform": "ln(VIX / VIX3M), same valid exchange session for both legs; positive = inverted (near-term stress)",
+      "coverage_development": "Primary window 2009-09-18 to 2021-12-31 (official Cboe common window). The FRED-only 2007-12-04 to 2009-09-17 VXV segment is a separate bridge candidate, excluded from the primary experiment; no vendor splice.",
+      "availability": "Both legs from sessions strictly before the decision date, paired on the same session",
+      "staleness": "Exclude if either leg is missing or more than 5 TSP sessions stale",
+      "rights": "As VIX_LOG."
+    },
+    {
+      "id": "BAA_AAA_LEVEL",
+      "tier": "A_first_experiment",
+      "pit_class": "genuine_point_in_time",
+      "source": "Moody's Seasoned Baa minus Aaa corporate bond yields, H.15 via FRED (BAA10Y - AAA10Y; see series entries)",
+      "transform": "Level in percentage points, no smoothing",
+      "coverage_development": "1986-01-02 to 2021-12-31 (9,003 joint daily observations)",
+      "availability": "H.15 value dated t is published after the noon ET TSP cutoff on t; usable from posting session t+1, implemented as last observation strictly before the decision date",
+      "staleness": "Exclude if the newest usable observation is more than 5 TSP posting sessions before the decision date",
+      "rights": "FRED/H.15 research use with attribution; do not redistribute raw values in this public repository."
+    },
+    {
+      "id": "BAA_AAA_CHG63",
+      "tier": "A_first_experiment",
+      "pit_class": "genuine_point_in_time",
+      "source": "As BAA_AAA_LEVEL",
+      "transform": "Level minus level 63 TSP posting sessions earlier, in percentage points",
+      "coverage_development": "First computable 1986-04-02 (63 sessions after 1986-01-02)",
+      "availability": "As BAA_AAA_LEVEL; both endpoints must satisfy the availability rule",
+      "staleness": "As BAA_AAA_LEVEL",
+      "rights": "As BAA_AAA_LEVEL."
+    },
+    {
+      "id": "ANFCI_VINT",
+      "tier": "B_requires_vintage_join",
+      "pit_class": "genuine_point_in_time_only_via_vintage",
+      "source": "ALFRED vintages of Chicago Fed ANFCI (acquire_vintages.py; alfredgraph.csv vintage_date downloads verified 2026-12-15)",
+      "transform": "Level, and 13-week change, both computed inside the selected vintage only",
+      "revision_evidence": "Current-vintage ANFCI is NOT point-in-time: 99.8-100.0% of pre-vintage observations differ between the 2015-01-01 / 2020-01-01 vintages and today's file (mean |revision| 0.59 / 0.16 index points; max 4.09). Vintage coverage start also moves (1973 in the 2015 vintage vs 1971 today).",
+      "availability": "For decision date D use the vintage dated the last Chicago Fed release Wednesday on or before D; take that vintage's latest observation (week ending the prior Friday). Never join current-vintage history to a decision date.",
+      "coverage_development": "Vintage-reconstructible for the full development window in principle; per-decision vintage files must be acquired and hashed before any experiment.",
+      "rights": "FRED/ALFRED and Chicago Fed public releases, usable with attribution."
+    },
+    {
+      "id": "ICSA_VINT",
+      "tier": "B_requires_vintage_join",
+      "pit_class": "genuine_point_in_time_only_via_vintage",
+      "source": "ALFRED vintages of DOL initial claims ICSA (acquire_vintages.py)",
+      "transform": "4-week mean of seasonally adjusted claims computed inside the selected vintage; and its 13-week change",
+      "revision_evidence": "8.0-8.9% of pre-vintage observations differ between the 2015 / 2020 vintages and today's file; max |revision| 15,000 (2015 vintage) to 28,000 (2020 vintage) claims, from annual seasonal-factor revisions plus small weekly revisions. A publication lag alone does not remove this leakage; current-vintage ICSA levels are a retrospective proxy.",
+      "availability": "For decision date D use the vintage dated the last DOL release Thursday (Friday after federal holidays) on or before D; take that vintage's observations through the week ending the Saturday before that release.",
+      "coverage_development": "Vintage-reconstructible across the development window (series history from 1967).",
+      "rights": "FRED/ALFRED and DOL public releases, usable with attribution."
+    },
+    {
+      "id": "EBP_PROXY",
+      "tier": "C_excluded_from_first_experiment",
+      "pit_class": "retrospective_research_proxy_not_point_in_time",
+      "source": "Federal Reserve FEDS Notes EBP file (see series entry)",
+      "transform": "None specified for the first experiment",
+      "revision_evidence": "No public vintage archive exists and the file is revised in place, so genuinely point-in-time EBP cannot be reconstructed. Any later use must apply the manifest's t+2 month availability lag, be labelled PROXY in all outputs, and may not support live-style or real-time claims.",
+      "rights": "U.S. federal government work product, freely usable with attribution."
+    }
   ]
 }
