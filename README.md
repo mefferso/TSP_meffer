@@ -11,12 +11,13 @@ Use Python 3.12 on Linux or macOS in the repository root.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python artifact.py
 python study.py
 python -m unittest -v
 git diff -- results.csv
 ```
 
-The first run needs access to raw.githubusercontent.com. The pinned source SHA-256 and normalized CSV digest in snapshot.json protect the reference run. Daily ledgers stay in cache/. Without that snapshot the reference test skips. Review provider terms in [the data report](DATA.md) before optional broader collection.
+Only artifact preparation needs raw.githubusercontent.com when the frozen cache is absent. Run it separately before research. Copy development/CSIG.csv, experiment.json and the Python files to an empty working directory for isolated execution. The pinned source SHA-256 and normalized CSV digest in snapshot.json protect the reference run. Daily ledgers stay in cache/. Without the development file the reference and calendar tests skip. Acceptance requires zero skips. Review provider terms in [the data report](DATA.md) before optional broader collection.
 
 ```sh
 python acquire.py
@@ -42,12 +43,10 @@ Edit experiment.json in a separate working copy to keep the reference comparison
 
 The mixed strategy targets 60/20/20/0 in C/S/I/G order on the first observed session of each subsequent month. Both timing strategies start in G. Trend requests C whenever C exceeds its trailing 200-session mean, otherwise G, evaluated daily. Momentum checks positive trailing 252-session C return at inception and on each month's first observation, otherwise holding G. Unchanged targets incur no trade. Rejected orders expire. Trend generated 29 blocked attempts including retries.
 
-[results.csv](results.csv) includes time-weighted CAGR using elapsed calendar years, peak-to-trough drawdown on compounded flow-free returns, daily Sharpe and Sortino annualized by √252 with zero hurdle, downside RMS across all days, CAGR divided by absolute drawdown, terminal wealth, fraction of intervals with equity exposure, mean equity weight, executed trades per year and blocked count. Undefined ratios are blank. Monthly contributions default to zero and enter after returns on the first observed close of each new month using the initial election, before any scheduled trade. No separate tax or transaction drag is modeled.
+[results.csv](results.csv) includes time-weighted CAGR using elapsed calendar years, peak-to-trough drawdown on compounded flow-free returns, daily Sharpe and Sortino annualized by √252 with zero hurdle, downside RMS across all days, CAGR divided by absolute drawdown, terminal wealth, fraction of intervals with equity exposure, mean equity weight, executed trades per year and blocked count. Undefined ratios are blank. Monthly contributions default to zero and enter after returns on the first observed close of each new month using the independent election field (default 100% G), before any scheduled trade. No separate tax or transaction drag is modeled.
+
+Initial weights, election and all requested targets must sum to one in whole percentage increments. Holdings can drift. The simulator rejects fractional instructions. For intentional strategy rounding, rounded_percentages(w) returns integer percentages by largest remainder with CSIG tie priority. Divide by 100 before submission. All indicator lookbacks must be positive integers.
 
 ## Validation contract
 
-Reserve January 2022 onward. Acquisition and integrity checks include those dates. The experiment slices them away before features, and simulation and fold construction reject them. This is a code guard, not access control. Never fit on the raw archive or inspect holdout performance during development.
-
-Use validation.folds(index, train=756, valid=126, test=63, horizon=21, embargo=5, rolling=False) on ordered development sessions. Windows expand unless rolling is enabled. Each boundary skips the label horizon plus an extra embargo in sessions. Tail labels must mature within development. Use the maximum forward horizon including execution. For nested search pass matching horizon conventions to nested(frame, grid, score, inner, outer). The callback fits transformations and models from its training argument alone and returns a higher-is-better score. Inner validation selects parameters within outer training. Outer validation is diagnostic and the final outer fit combines training and validation before scoring the outer test. Do not tune on outer scores.
-
-Use ablations on predictors alone, blocks on synchronized rows for paired moving-block bootstrap draws, and holm on the full predeclared family of p-values. Fix the seed, universe, block length, score and trial family before running. These helpers cannot detect precomputed leaky labels or external state inside a callback.
+[Phase 1.6 acceptance evidence](ACCEPTANCE.md) describes the restricted supervised interface and synthetic checks. Do not start historical experiments pending authorization. The old validation.nested callback entry point rejects calls. validation.folds is a positional scheduling utility only and cannot establish label safety. Existing ablation, block bootstrap and Holm helpers remain separate statistical primitives.
