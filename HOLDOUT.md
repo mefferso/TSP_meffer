@@ -35,3 +35,7 @@ The frozen archive through December 9, 2026 was processed for hashing, date filt
 ## Phase 2A authorization and access
 
 Following independent acceptance and the merge of PR #1, the owner authorized a limited historical NAV study. The preceding no-Phase-2 instructions record earlier gates. The indefinite January 1, 2022 quarantine continues unchanged. Phase 2A read the verified development file only for historical calculations, with June 2003 warmup, 2005–07 initial training and 2008–21 walk-forward reporting. The full 2005–21 period is also reported descriptively. The prior reports and Phase 1 results were known. No historical holdout observations, external feeds or supervised forecasts entered the experiments. The approved data end was checked before calculation. No Phase 2B experiment is authorized by this entry.
+
+## Phase 2B forecast verification
+
+The owner authorized a limited forecast study after the Phase 2A merge. Protocol f67cc6d and scoring code 33d28d7 preceded historical evaluation. Only the accepted development file was supplied to the isolated historical run. C and G from June 2003 through December 2021 supplied warmup, trailing features and outcomes. Fits used weekly origins from 2005, inner scoring from 2008 and outer evaluation in 2012–2021. The period was previously studied. No historical data from January 2022 onward were accessed for this study, no outside predictors entered, and no forecasts were translated into transactions. Prior disclosures and indefinite quarantine remain in force.

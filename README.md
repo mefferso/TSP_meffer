@@ -1,8 +1,10 @@
 # TSP_meffer
 
+**[Phase 2B probability study](phase2b/REPORT.md) · [Forecast protocol](phase2b/PROTOCOL.md)**
+
 **[Phase 2A findings](phase2a/REPORT.md) · [Preregistered protocol](phase2a/PROTOCOL.md)**
 
-Phase 1 passed acceptance and merged at 0bbc20d. Phase 2A is authorized only on the verified development artifact. Read [the quarantine and access record](HOLDOUT.md) before using data. January 1, 2022 onward remains quarantined.
+Phase 1 passed acceptance and merged at 0bbc20d. Phase 2A passed acceptance at 1bc0a0f. Phase 2B is restricted to forecasts on the same development artifact. Read [the quarantine and access record](HOLDOUT.md) before using data. January 1, 2022 onward remains quarantined.
 
 Phase 1 runs six descriptive baselines on published C, S, I and G share prices from a secondary archive. There is no strategy selection or evidence of a persistent timing advantage here.
 
@@ -20,7 +22,7 @@ python -m unittest -v
 git diff -- results.csv
 ```
 
-Only artifact preparation needs raw.githubusercontent.com when the frozen cache is absent. Run it separately before research. For isolated execution copy development/CSIG.csv, experiment.json, results.csv, the Python files and the phase2a directory into an empty working directory, preserving relative paths. The pinned source SHA-256 and normalized CSV digest in snapshot.json protect the reference run. Daily ledgers stay in cache/. Without the development file the reference and calendar tests skip. Acceptance requires zero skips. Review provider terms in [the data report](DATA.md) before optional broader collection.
+Only artifact preparation needs raw.githubusercontent.com when the frozen cache is absent. Run it separately before research. For isolated execution copy development/CSIG.csv, experiment.json, results.csv, the Python files and the phase2a and phase2b directories into an empty working directory, preserving relative paths. The pinned source SHA-256 and normalized CSV digest in snapshot.json protect the reference run. Daily ledgers stay in cache/. Without the development file the reference and calendar tests skip. Acceptance requires zero skips. Review provider terms in [the data report](DATA.md) before optional broader collection.
 
 ```sh
 python acquire.py
