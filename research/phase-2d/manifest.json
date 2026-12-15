@@ -1,0 +1,1921 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-15",
+  "spend_usd": 0,
+  "evaluation_authorized": false,
+  "first_holdout_date": "2022-01-01",
+  "proxy_may_splice_into_tsp": false,
+  "default_publication": "Code, metadata and non-reconstructive aggregate QC only; no raw or cleaned datasets.",
+  "proposed_windows": [
+    {
+      "id": "US_core",
+      "first": "1963-01-02",
+      "end_bound": "2021-12-31",
+      "information_class": "retrospective",
+      "note": "Freeze actual first sessions and training warmup before any separately approved study."
+    },
+    {
+      "id": "US_stress",
+      "first": "1926-07-01",
+      "end_bound": "2021-12-31",
+      "information_class": "retrospective",
+      "note": "Sensitivity using historical session dates; no advancement via this panel."
+    },
+    {
+      "id": "TSP_NAV_2C",
+      "first": "2012-01-01",
+      "end_bound": "2021-12-31",
+      "information_class": "separate actual NAV evaluation",
+      "note": "Use exact matched eligible dates for external additions. No proxy splice."
+    }
+  ],
+  "sources": [
+    {
+      "ids": [
+        "US",
+        "US_SIZE",
+        "FIZ_US",
+        "FIZ_US_SIZE"
+      ],
+      "provider": "Kenneth R. French Data Library (CRSP)",
+      "frequency": "daily observed exchange sessions",
+      "units": "percent simple return",
+      "return_definition": "market total = Mkt-RF + RF before conversion to decimal; size uses VW Lo 30/Hi 30; cap-weight group returns, not SMB",
+      "license": "Narrow academic-style research use; no raw or transformed row redistribution. Not blanket commercial or ML clearance.",
+      "rights_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "timestamp": "Observation close on source calendar; database edition published later. Earliest historic availability not established.",
+      "survivorship_and_revision": "Historical eligibility, with source coverage, security disappearance/delist and revisions not fully auditable from aggregates. Latest CIZ cannot pass as original data.",
+      "decision": "primary retrospective candidate; FIZ sensitivity only"
+    },
+    {
+      "ids": [
+        "DEV_EX_US",
+        "DEV_ALL"
+      ],
+      "provider": "Kenneth R. French Data Library (Bloomberg)",
+      "frequency": "daily global observation dates",
+      "units": "percent simple USD total return",
+      "return_definition": "Mkt-RF + same-file RF; dividends and FX included; no assertion of exact net fund benchmark",
+      "license": "Same French permission and no redistribution",
+      "timestamp": "Regional exchange closes, vendor FX/cutoff and publication timestamps not verified",
+      "survivorship_and_revision": "Dynamic size portfolios; country membership and historical reconstruction can change; point-in-time constituent audit not available",
+      "decision": "ex-US optional separate 1990+ comparison; developed-all control, not I"
+    },
+    {
+      "ids": [
+        "RF"
+      ],
+      "provider": "French; Ibbotson through 2021",
+      "frequency": "daily accrual proxy from monthly 1-month bill rate",
+      "units": "percent simple accrual",
+      "license": "Same French use restrictions",
+      "timestamp": "Retrospectively divided over realized session count; no claimed tradeable daily price",
+      "decision": "cash hurdle only, not G replacement"
+    },
+    {
+      "ids": [
+        "VOL20"
+      ],
+      "provider": "Derived from development-only French broad-market total returns",
+      "frequency": "daily trailing 20 source sessions after warmup",
+      "units": "weekly model input derived from daily log returns; variance with annualization predeclared",
+      "license": "Private research under underlying source restrictions",
+      "timestamp": "Strictly trailing, available-after-close proxy only; apply conservative lag and sensitivity",
+      "decision": "control; not intraday realized variance or a VIX proxy replacement"
+    },
+    {
+      "ids": [
+        "DTB3",
+        "DGS3MO",
+        "DGS2",
+        "DGS10"
+      ],
+      "provider": "Federal Reserve Board H.15 SDMX",
+      "frequency": "daily rate observations",
+      "units": "annual percentage rates; DTB3 bank discount, DGS investment basis",
+      "license": "Board published public-domain data unless otherwise noted; use direct original source",
+      "rights_url": "https://www.federalreserve.gov/disclaimer.htm",
+      "timestamp": "First-release lags/vintages require separate archival receipts. Never assume observation-date availability.",
+      "survivorship_and_revision": "Quotes/curve conventions and historical corrections, not constituent securities or bill NAVs",
+      "decision": "candidate in separate restricted rate panels; never substitute for G"
+    },
+    {
+      "ids": [
+        "OLD_CP",
+        "DCPF3M",
+        "DCPN3M"
+      ],
+      "provider": "Board H.15 and CP SDMX",
+      "frequency": "daily rate observations",
+      "units": "annual percentage discount rates, legacy offered versus AA transaction-fit",
+      "license": "Board published estimates, not permission to use DTCC tape",
+      "timestamp": "Modern CP usually one-day processing lag; exact vintage/coverage not guaranteed. Legacy observed date is not a release timestamp.",
+      "survivorship_and_revision": "Dealer survey vs selected issuing trades; missing rates can be nonrandom; issuers/market/methodology change",
+      "decision": "separate legacy and modern comparisons; prefer financial 90d; no splice or forward-fill"
+    },
+    {
+      "ids": [
+        "QC_FRED_*",
+        "QC_ALFRED_*"
+      ],
+      "provider": "FRED/ALFRED",
+      "frequency": "daily",
+      "license": "Specific FRED prohibitions regarding software development/training or ML; Moody's third-party restrictions. NO MODEL INPUT.",
+      "rights_url": "https://fred.stlouisfed.org/legal/",
+      "timestamp": "Two ALFRED as-of snapshots for 2008 example, not complete first-publication archives",
+      "decision": "QA only"
+    },
+    {
+      "ids": [
+        "CBOE_VIX",
+        "CBOE_VIX3M"
+      ],
+      "provider": "Cboe official files, independently checked in Phase 2C",
+      "frequency": "daily close/settlement convention must be distinguished",
+      "units": "annualized implied volatility index percent",
+      "license": "Public download, not open data; confirm intended rights before model input and no raw redistribution",
+      "rights_url": "https://www.cboe.com/terms/",
+      "timestamp": "Modern VIX available from 2003 methodology rollout; VIX3M from 2007 launch, verified modern file comparisons from 2009",
+      "decision": "separate modern panel only; do not backdate or mix VXO"
+    },
+    {
+      "ids": [
+        "SHILLER",
+        "JST",
+        "NBER_CYCLES",
+        "EBP"
+      ],
+      "provider": "academic archives and Board staff",
+      "frequency": "Shiller monthly; JST annual; NBER cycles monthly; EBP monthly",
+      "decision": "not validated daily inputs; possible context or separately lagged monthly research with its own vintage and rights checks"
+    }
+  ],
+  "reproduction": {
+    "authoritative_acquisition": "python acquire_qc.py --fetch --source-dir PRIVATE --output RESULT",
+    "offline_replay": "python acquire_qc.py --source-dir PRIVATE --output RESULT",
+    "snapshot_comparison": "Compare replay JSON byte-for-byte on same inputs. Fresh releases compare normalized clipped SHA, values never emitted. Manifest contains snapshot timestamp/date provenance and hashes.",
+    "optional_qc_only": {
+      "FRED": {
+        "filename": "{series}.csv",
+        "documented_download": "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd=1926-07-01&coed=2021-12-31"
+      },
+      "ALFRED": {
+        "filename": "DTB3-{vintage}.csv",
+        "documented_download": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTB3&cosd=2008-09-01&coed=2008-12-31&vintage_date={vintage}",
+        "vintages": [
+          "2009-01-09",
+          "2021-12-31"
+        ]
+      }
+    }
+  },
+  "verified_snapshot": {
+    "checks": {
+      "QC_only_CP_joint_by_year": {
+        "1997": 250,
+        "1998": 250,
+        "1999": 250,
+        "2000": 251,
+        "2001": 243,
+        "2002": 244,
+        "2003": 223,
+        "2004": 126,
+        "2005": 75,
+        "2006": 33,
+        "2007": 149,
+        "2008": 128,
+        "2009": 142,
+        "2010": 163,
+        "2011": 213,
+        "2012": 220,
+        "2013": 215,
+        "2014": 227,
+        "2015": 184,
+        "2016": 234,
+        "2017": 228,
+        "2018": 206,
+        "2019": 164,
+        "2020": 155,
+        "2021": 160
+      },
+      "QC_only_DTB3_vintage_comparison": {
+        "difference_gt_0_01_native_units": 0,
+        "first": "2008-09-02",
+        "last": "2008-12-31",
+        "n": 83,
+        "unequal": 0
+      },
+      "QC_only_US_AA_CP_and_DTB3": {
+        "anchor_missing_in_span": 1544,
+        "first": "1997-01-02",
+        "last": "2021-12-08",
+        "n": 4733
+      },
+      "US_202412_FIZ_vs_current_RF": {
+        "difference_gt_0_01_native_units": 0,
+        "first": "1926-07-01",
+        "last": "2021-12-31",
+        "n": 25148,
+        "unequal": 19531
+      },
+      "US_202412_FIZ_vs_current_market_excess": {
+        "difference_gt_0_01_native_units": 856,
+        "first": "1926-07-01",
+        "last": "2021-12-31",
+        "n": 25148,
+        "unequal": 5264
+      },
+      "US_202412_FIZ_vs_current_size": {
+        "Hi 30": {
+          "difference_gt_0_01_native_units": 534,
+          "first": "1926-07-01",
+          "last": "2021-12-31",
+          "n": 25148,
+          "unequal": 6145
+        },
+        "Lo 30": {
+          "difference_gt_0_01_native_units": 5774,
+          "first": "1926-07-01",
+          "last": "2021-12-31",
+          "n": 25148,
+          "unequal": 13979
+        }
+      },
+      "US_AA_financial_CP_DTB3": {
+        "anchor_missing_in_span": 242,
+        "first": "1997-01-02",
+        "last": "2021-12-30",
+        "n": 6050
+      },
+      "US_AA_nonfinancial_CP_DTB3": {
+        "anchor_missing_in_span": 1399,
+        "first": "1997-01-02",
+        "last": "2021-12-08",
+        "n": 4878
+      },
+      "US_DTB3": {
+        "anchor_missing_in_span": 181,
+        "first": "1954-01-04",
+        "last": "2021-12-31",
+        "n": 16938
+      },
+      "US_both_AA_CP_and_DTB3": {
+        "anchor_missing_in_span": 1544,
+        "first": "1997-01-02",
+        "last": "2021-12-08",
+        "n": 4733
+      },
+      "US_both_AA_CP_joint_by_year": {
+        "1997": 250,
+        "1998": 250,
+        "1999": 250,
+        "2000": 251,
+        "2001": 243,
+        "2002": 244,
+        "2003": 223,
+        "2004": 126,
+        "2005": 75,
+        "2006": 33,
+        "2007": 149,
+        "2008": 128,
+        "2009": 142,
+        "2010": 163,
+        "2011": 213,
+        "2012": 220,
+        "2013": 215,
+        "2014": 227,
+        "2015": 184,
+        "2016": 234,
+        "2017": 228,
+        "2018": 206,
+        "2019": 164,
+        "2020": 155,
+        "2021": 160
+      },
+      "US_developed_ex_US": {
+        "anchor_missing_in_span": 0,
+        "first": "1990-07-02",
+        "last": "2021-12-31",
+        "n": 7938
+      },
+      "US_legacy_CP_DTB3": {
+        "anchor_missing_in_span": 87,
+        "first": "1971-04-08",
+        "last": "1997-08-29",
+        "n": 6585
+      },
+      "US_legacy_and_AA_overlap": {
+        "anchor_missing_in_span": 1,
+        "first": "1997-01-02",
+        "last": "1997-08-29",
+        "n": 167
+      },
+      "US_treasury_10y_2y": {
+        "anchor_missing_in_span": 115,
+        "first": "1976-06-01",
+        "last": "2021-12-31",
+        "n": 11383
+      },
+      "US_treasury_10y_3m": {
+        "anchor_missing_in_span": 98,
+        "first": "1981-09-01",
+        "last": "2021-12-31",
+        "n": 10073
+      },
+      "board_CSV_vs_SDMX": {
+        "DGS10": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1962-01-02",
+          "last": "2021-12-31",
+          "n": 14986,
+          "unequal": 0
+        },
+        "DGS2": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1976-06-01",
+          "last": "2021-12-31",
+          "n": 11394,
+          "unequal": 0
+        },
+        "DGS3MO": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1981-09-01",
+          "last": "2021-12-31",
+          "n": 10084,
+          "unequal": 0
+        },
+        "OLD_CP": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1971-04-08",
+          "last": "1996-12-31",
+          "n": 6427,
+          "unequal": 0
+        }
+      },
+      "board_vs_fred": {
+        "DCPF3M": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1997-01-02",
+          "last": "2021-12-30",
+          "n": 6065,
+          "unequal": 0
+        },
+        "DCPN3M": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1997-01-02",
+          "last": "2021-12-08",
+          "n": 4884,
+          "unequal": 0
+        },
+        "DGS10": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1962-01-02",
+          "last": "2021-12-31",
+          "n": 14986,
+          "unequal": 0
+        },
+        "DGS2": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1976-06-01",
+          "last": "2021-12-31",
+          "n": 11394,
+          "unequal": 0
+        },
+        "DGS3MO": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1981-09-01",
+          "last": "2021-12-31",
+          "n": 10084,
+          "unequal": 0
+        },
+        "DTB3": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1954-01-04",
+          "last": "2021-12-31",
+          "n": 16992,
+          "unequal": 0
+        },
+        "H15H0RIFSPPCM03NB": {
+          "difference_gt_0_01_native_units": 0,
+          "first": "1971-04-08",
+          "last": "1997-08-29",
+          "n": 6595,
+          "unequal": 0
+        }
+      },
+      "ex_US_on_non_US_session_count": 282,
+      "market_rf_size": {
+        "anchor_missing_in_span": 0,
+        "first": "1926-07-01",
+        "last": "2021-12-31",
+        "n": 25148
+      }
+    },
+    "cutoff_exclusive": "2022-01-01",
+    "inputs": {
+      "BOARD_CP": {
+        "bytes_sha256": "0ec680f213c7db80fac0a00fb064a3117e45792ed834e1cb2ee5b7890d52eded",
+        "compressed_bytes": 6306284,
+        "provider_prepared": "2026-12-14T14:57:48",
+        "series": {
+          "DCPF3M": {
+            "data": {
+              "calendar": {
+                "Fri": 2714,
+                "Mon": 2713,
+                "Thu": 2714,
+                "Tue": 2713,
+                "Wed": 2713,
+                "last_saturday": null
+              },
+              "columns": {
+                "DCPF3M": {
+                  "first": "1997-01-02",
+                  "last": "2021-12-30",
+                  "n": 6065,
+                  "na": 7502
+                }
+              },
+              "first": "1970-01-01",
+              "last": "2021-12-31",
+              "n": 13567,
+              "normalized_sha256": "97db13d1d983a875c8ecf3f96b7598cb1866ccaaf0096996e82225eaa0513b3e"
+            },
+            "observation_status": {
+              "A": 6065,
+              "ND": 7502
+            },
+            "source_fields": {
+              "CP_TERM": "90",
+              "CP_TYPE": "FAA",
+              "CURRENCY": "NA",
+              "FREQ": "9",
+              "SERIES_NAME": "RIFSPPFAAD90_N.B",
+              "UNIT": "Percent",
+              "UNIT_MULT": "1"
+            }
+          },
+          "DCPN3M": {
+            "data": {
+              "calendar": {
+                "Fri": 2714,
+                "Mon": 2713,
+                "Thu": 2714,
+                "Tue": 2713,
+                "Wed": 2713,
+                "last_saturday": null
+              },
+              "columns": {
+                "DCPN3M": {
+                  "first": "1997-01-02",
+                  "last": "2021-12-08",
+                  "n": 4884,
+                  "na": 8683
+                }
+              },
+              "first": "1970-01-01",
+              "last": "2021-12-31",
+              "n": 13567,
+              "normalized_sha256": "1c13f92e77b0a03e8a34e2c6dcc5b424355acc11016c93540ccb4b518af656b2"
+            },
+            "observation_status": {
+              "A": 4884,
+              "ND": 8683
+            },
+            "source_fields": {
+              "CP_TERM": "90",
+              "CP_TYPE": "NAA",
+              "CURRENCY": "NA",
+              "FREQ": "9",
+              "SERIES_NAME": "RIFSPPNAAD90_N.B",
+              "UNIT": "Percent",
+              "UNIT_MULT": "1"
+            }
+          }
+        },
+        "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=CP&filetype=zip"
+      },
+      "BOARD_H15": {
+        "bytes_sha256": "5a5093ff2223ffdcb8b987260bbcb5adaa2c7f523115311751df9ceb792cc564",
+        "compressed_bytes": 4293095,
+        "provider_prepared": "2026-12-14T16:40:02",
+        "series": {
+          "DGS10": {
+            "data": {
+              "calendar": {
+                "Fri": 3131,
+                "Mon": 3130,
+                "Thu": 3131,
+                "Tue": 3131,
+                "Wed": 3131,
+                "last_saturday": null
+              },
+              "columns": {
+                "DGS10": {
+                  "first": "1962-01-02",
+                  "last": "2021-12-31",
+                  "n": 14986,
+                  "na": 668
+                }
+              },
+              "first": "1962-01-02",
+              "last": "2021-12-31",
+              "n": 15654,
+              "normalized_sha256": "dbfc93022a295de862fd3a0ba8caabeca7a937e1a63b1c75fbf29398850bb3fa"
+            },
+            "observation_status": {
+              "A": 14986,
+              "ND": 668
+            },
+            "source_fields": {
+              "CURRENCY": "NA",
+              "FREQ": "9",
+              "INSTRUMENT": "TCMNOM",
+              "MATURITY": "Y10",
+              "SERIES_NAME": "RIFLGFCY10_N.B",
+              "UNIT": "Percent:_Per_Year",
+              "UNIT_MULT": "1"
+            }
+          },
+          "DGS2": {
+            "data": {
+              "calendar": {
+                "Fri": 2379,
+                "Mon": 2378,
+                "Thu": 2379,
+                "Tue": 2379,
+                "Wed": 2379,
+                "last_saturday": null
+              },
+              "columns": {
+                "DGS2": {
+                  "first": "1976-06-01",
+                  "last": "2021-12-31",
+                  "n": 11394,
+                  "na": 500
+                }
+              },
+              "first": "1976-06-01",
+              "last": "2021-12-31",
+              "n": 11894,
+              "normalized_sha256": "fbbd761aced1281a7e3ac26e93efc87dabed76cfd3280b702e4a35fa62858aa0"
+            },
+            "observation_status": {
+              "A": 11394,
+              "ND": 500
+            },
+            "source_fields": {
+              "CURRENCY": "NA",
+              "FREQ": "9",
+              "INSTRUMENT": "TCMNOM",
+              "MATURITY": "Y2",
+              "SERIES_NAME": "RIFLGFCY02_N.B",
+              "UNIT": "Percent:_Per_Year",
+              "UNIT_MULT": "1"
+            }
+          },
+          "DGS3MO": {
+            "data": {
+              "calendar": {
+                "Fri": 2105,
+                "Mon": 2104,
+                "Thu": 2105,
+                "Tue": 2105,
+                "Wed": 2105,
+                "last_saturday": null
+              },
+              "columns": {
+                "DGS3MO": {
+                  "first": "1981-09-01",
+                  "last": "2021-12-31",
+                  "n": 10084,
+                  "na": 440
+                }
+              },
+              "first": "1981-09-01",
+              "last": "2021-12-31",
+              "n": 10524,
+              "normalized_sha256": "3be478c6717ac167c54273f9e86e47c5981a03e5aa2bdd3279cbcdc960383480"
+            },
+            "observation_status": {
+              "A": 10084,
+              "ND": 440
+            },
+            "source_fields": {
+              "CURRENCY": "NA",
+              "FREQ": "9",
+              "INSTRUMENT": "TCMNOM",
+              "MATURITY": "M3",
+              "SERIES_NAME": "RIFLGFCM03_N.B",
+              "UNIT": "Percent:_Per_Year",
+              "UNIT_MULT": "1"
+            }
+          },
+          "DTB3": {
+            "data": {
+              "calendar": {
+                "Fri": 3548,
+                "Mon": 3548,
+                "Thu": 3548,
+                "Tue": 3548,
+                "Wed": 3548,
+                "last_saturday": null
+              },
+              "columns": {
+                "DTB3": {
+                  "first": "1954-01-04",
+                  "last": "2021-12-31",
+                  "n": 16992,
+                  "na": 748
+                }
+              },
+              "first": "1954-01-04",
+              "last": "2021-12-31",
+              "n": 17740,
+              "normalized_sha256": "00d02e4902c6d2b96aa45a20f14581d784a50f0f01ee0b3226c1fd353092d0dc"
+            },
+            "observation_status": {
+              "A": 16992,
+              "ND": 748
+            },
+            "source_fields": {
+              "CURRENCY": "NA",
+              "FREQ": "9",
+              "INSTRUMENT": "TB",
+              "MATURITY": "M3",
+              "SERIES_NAME": "RIFSGFSM03_N.B",
+              "UNIT": "Percent:_Per_Year",
+              "UNIT_MULT": "1"
+            }
+          },
+          "OLD_CP": {
+            "data": {
+              "calendar": {
+                "Fri": 2375,
+                "Mon": 2374,
+                "Thu": 2375,
+                "Tue": 2374,
+                "Wed": 2374,
+                "last_saturday": null
+              },
+              "columns": {
+                "OLD_CP": {
+                  "first": "1971-04-08",
+                  "last": "1997-08-29",
+                  "n": 6595,
+                  "na": 5277
+                }
+              },
+              "first": "1971-04-08",
+              "last": "2016-10-07",
+              "n": 11872,
+              "normalized_sha256": "2be2bc36142a75751ffff146557ffb5013db95184f97f90c5e16a1640e3bf053"
+            },
+            "observation_status": {
+              "A": 6595,
+              "ND": 5277
+            },
+            "source_fields": {
+              "CURRENCY": "NA",
+              "FREQ": "9",
+              "INSTRUMENT": "CP",
+              "MATURITY": "M3",
+              "SERIES_NAME": "H0.RIFSPPCM03_N.B",
+              "UNIT": "Percent:_Per_Year",
+              "UNIT_MULT": "1"
+            }
+          }
+        },
+        "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
+      },
+      "CP_OLD": {
+        "bytes_sha256": "9f09ca5bb89cd5a612e2321399b8ef838a7162d972447cd66ef400da2323e597",
+        "data": {
+          "calendar": {
+            "Fri": 2226,
+            "Mon": 2226,
+            "Thu": 2226,
+            "Tue": 2226,
+            "Wed": 2226,
+            "last_saturday": null
+          },
+          "columns": {
+            "H0.RIFSPPCD01_N.B": {
+              "first": "1989-02-27",
+              "last": "1996-12-31",
+              "n": 1965,
+              "na": 9165
+            },
+            "H0.RIFSPPCD07_N.B": {
+              "first": "1989-02-27",
+              "last": "1996-12-31",
+              "n": 1965,
+              "na": 9165
+            },
+            "H0.RIFSPPCD15_N.B": {
+              "first": "1979-11-01",
+              "last": "1996-12-31",
+              "n": 4284,
+              "na": 6846
+            },
+            "H0.RIFSPPCM01_N.B": {
+              "first": "1971-04-08",
+              "last": "1996-12-31",
+              "n": 6427,
+              "na": 4703
+            },
+            "H0.RIFSPPCM02_N.B": {
+              "first": "1971-04-08",
+              "last": "1996-12-31",
+              "n": 6421,
+              "na": 4709
+            },
+            "H0.RIFSPPCM03_N.B": {
+              "first": "1971-04-08",
+              "last": "1996-12-31",
+              "n": 6427,
+              "na": 4703
+            },
+            "H0.RIFSPPFD01_N.B": {
+              "first": "1989-02-27",
+              "last": "1996-12-31",
+              "n": 1959,
+              "na": 9171
+            },
+            "H0.RIFSPPFD07_N.B": {
+              "first": "1989-02-27",
+              "last": "1996-12-31",
+              "n": 1961,
+              "na": 9169
+            },
+            "H0.RIFSPPFD15_N.B": {
+              "first": "1972-01-03",
+              "last": "1996-12-31",
+              "n": 6239,
+              "na": 4891
+            },
+            "H0.RIFSPPFM01_N.B": {
+              "first": "1956-04-17",
+              "last": "1996-12-31",
+              "n": 10170,
+              "na": 960
+            },
+            "H0.RIFSPPFM02_N.B": {
+              "first": "1956-04-17",
+              "last": "1996-12-31",
+              "n": 10165,
+              "na": 965
+            },
+            "H0.RIFSPPFM03_N.B": {
+              "first": "1954-05-05",
+              "last": "1996-12-31",
+              "n": 10655,
+              "na": 475
+            }
+          },
+          "first": "1954-05-05",
+          "last": "1996-12-31",
+          "n": 11130,
+          "normalized_sha256": "48a01a0f4bd970042706d80977e6a67ea8d8adc6975407148f3ea458dcecf189"
+        },
+        "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=CP&series=c8dcbf05aa8de87df183bac5ee207354&lastobs=&from=07/01/1926&to=12/31/2021&filetype=csv&label=include&layout=seriescolumn&type=package"
+      },
+      "DEV_ALL": {
+        "bytes_sha256": "93418b0504e85c338ac1e8b389ed163c82782f83b112283d2dec844d0b961fbb",
+        "provider_release": "This file was created using the 202610 Bloomberg database",
+        "sections": {
+          "factors": {
+            "calendar": {
+              "Fri": 1644,
+              "Mon": 1644,
+              "Thu": 1644,
+              "Tue": 1644,
+              "Wed": 1644,
+              "last_saturday": null
+            },
+            "columns": {
+              "HML": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              },
+              "Mkt-RF": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              },
+              "RF": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              },
+              "SMB": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              }
+            },
+            "first": "1990-07-02",
+            "last": "2021-12-31",
+            "n": 8220,
+            "normalized_sha256": "a85c5fa340cd65cbdfdf01b4aebf2ca2cfde5ad26347e12da3644af9008d6fcf"
+          }
+        },
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Developed_3_Factors_Daily_CSV.zip"
+      },
+      "DEV_EX_US": {
+        "bytes_sha256": "96f4ea8fa22333718ece91f139e1ba38b372e3d3bd5f3277da30a289d91f8bd3",
+        "provider_release": "This file was created using the 202610 Bloomberg database",
+        "sections": {
+          "factors": {
+            "calendar": {
+              "Fri": 1644,
+              "Mon": 1644,
+              "Thu": 1644,
+              "Tue": 1644,
+              "Wed": 1644,
+              "last_saturday": null
+            },
+            "columns": {
+              "HML": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              },
+              "Mkt-RF": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              },
+              "RF": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              },
+              "SMB": {
+                "first": "1990-07-02",
+                "last": "2021-12-31",
+                "n": 8220,
+                "na": 0
+              }
+            },
+            "first": "1990-07-02",
+            "last": "2021-12-31",
+            "n": 8220,
+            "normalized_sha256": "05464e98cbf4f3a8347aad8be4bcf2a6c0d239fe770d65a00bbead0c5d1dd28e"
+          }
+        },
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Developed_ex_US_3_Factors_Daily_CSV.zip"
+      },
+      "FIZ_US": {
+        "bytes_sha256": "2ea687afb4b1b8f75c67bcb8b414a6bc5510e42d36b8671335b0fced2ae3b985",
+        "provider_release": "This file was created by CMPT_ME_BEME_RETS_DAILY using the 202412 CRSP database",
+        "sections": {
+          "factors": {
+            "calendar": {
+              "Fri": 4796,
+              "Mon": 4620,
+              "Sat": 1158,
+              "Thu": 4818,
+              "Tue": 4867,
+              "Wed": 4889,
+              "last_saturday": "1952-05-24"
+            },
+            "columns": {
+              "HML": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Mkt-RF": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "RF": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "SMB": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              }
+            },
+            "first": "1926-07-01",
+            "last": "2021-12-31",
+            "n": 25148,
+            "normalized_sha256": "dd11b68313819df1ea940d79becf4399efa8fa2b5396d70867d5b621795262d1"
+          }
+        },
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp_202412/F-F_Research_Data_Factors_daily_CSV.zip"
+      },
+      "FIZ_US_SIZE": {
+        "bytes_sha256": "873cbaf482928495f5d5aac936293851a4f3da333221220e78186a9bfcc2eafc",
+        "provider_release": "This file was created by CMPT_ME_RETS_DAILY using the 202412 CRSP database.  It contains",
+        "sections": {
+          "ew": {
+            "calendar": {
+              "Fri": 4796,
+              "Mon": 4620,
+              "Sat": 1158,
+              "Thu": 4818,
+              "Tue": 4867,
+              "Wed": 4889,
+              "last_saturday": "1952-05-24"
+            },
+            "columns": {
+              "<= 0": {
+                "first": null,
+                "last": null,
+                "n": 0,
+                "na": 25148
+              },
+              "Dec 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 5": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 6": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 7": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 8": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 9": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Med 40": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              }
+            },
+            "first": "1926-07-01",
+            "last": "2021-12-31",
+            "n": 25148,
+            "normalized_sha256": "674aa382269260e6d7760469bc3915580412037b88c86593ade4cc3b976eb8aa"
+          },
+          "vw": {
+            "calendar": {
+              "Fri": 4796,
+              "Mon": 4620,
+              "Sat": 1158,
+              "Thu": 4818,
+              "Tue": 4867,
+              "Wed": 4889,
+              "last_saturday": "1952-05-24"
+            },
+            "columns": {
+              "<= 0": {
+                "first": null,
+                "last": null,
+                "n": 0,
+                "na": 25148
+              },
+              "Dec 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 5": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 6": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 7": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 8": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 9": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Med 40": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              }
+            },
+            "first": "1926-07-01",
+            "last": "2021-12-31",
+            "n": 25148,
+            "normalized_sha256": "b35c6ee80ebed2c7f4a3ab7eefdab9139c79b99b5051d9d464dfa9e915150058"
+          }
+        },
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp_202412/Portfolios_Formed_on_ME_Daily_CSV.zip"
+      },
+      "QC_ALFRED_2009-01-09": {
+        "bytes_sha256": "949ccf5974bb3e1634d3078159e25051798e46af469ed5846a07328a88192f0f",
+        "data": {
+          "calendar": {
+            "Fri": 17,
+            "Mon": 17,
+            "Thu": 17,
+            "Tue": 18,
+            "Wed": 18,
+            "last_saturday": null
+          },
+          "columns": {
+            "DTB3_20090109": {
+              "first": "2008-09-02",
+              "last": "2008-12-31",
+              "n": 83,
+              "na": 4
+            }
+          },
+          "first": "2008-09-02",
+          "last": "2008-12-31",
+          "n": 87,
+          "normalized_sha256": "108c8a1b38f359084ae924af8e2412c67f51478552218a9b1f9c897f48fb3aea"
+        },
+        "role": "QC only; not model input"
+      },
+      "QC_ALFRED_2021-12-31": {
+        "bytes_sha256": "5c21e93746496d63a47819004702d9afdf20548b490010e85574bcb3a2317f65",
+        "data": {
+          "calendar": {
+            "Fri": 17,
+            "Mon": 17,
+            "Thu": 17,
+            "Tue": 18,
+            "Wed": 18,
+            "last_saturday": null
+          },
+          "columns": {
+            "DTB3_20211231": {
+              "first": "2008-09-02",
+              "last": "2008-12-31",
+              "n": 83,
+              "na": 4
+            }
+          },
+          "first": "2008-09-02",
+          "last": "2008-12-31",
+          "n": 87,
+          "normalized_sha256": "a4b2361af06cf477e0bfb28f67429af1ba3224d49661ab2fe229656ae84a779e"
+        },
+        "role": "QC only; not model input"
+      },
+      "QC_FRED_DAAA": {
+        "bytes_sha256": "ed8eb7f35c9ffe7cc298505472ef83a45b006dbafd6cb154e24515424ba837b6",
+        "data": {
+          "calendar": {
+            "Fri": 2035,
+            "Mon": 2035,
+            "Thu": 2035,
+            "Tue": 2035,
+            "Wed": 2035,
+            "last_saturday": null
+          },
+          "columns": {
+            "DAAA": {
+              "first": "1983-01-03",
+              "last": "2021-12-30",
+              "n": 9797,
+              "na": 378
+            }
+          },
+          "first": "1983-01-03",
+          "last": "2021-12-31",
+          "n": 10175,
+          "normalized_sha256": "2cf9d8ac8d76ce89ca42712594fc729c44d63f9a6726358f53013e0a44aa8233"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DAAA"
+      },
+      "QC_FRED_DBAA": {
+        "bytes_sha256": "4a00d068e985676b9df1cb630fb906b71420f1e55adbcb81189af4320a328c3d",
+        "data": {
+          "calendar": {
+            "Fri": 1879,
+            "Mon": 1878,
+            "Thu": 1879,
+            "Tue": 1878,
+            "Wed": 1878,
+            "last_saturday": null
+          },
+          "columns": {
+            "DBAA": {
+              "first": "1986-01-02",
+              "last": "2021-12-30",
+              "n": 9038,
+              "na": 354
+            }
+          },
+          "first": "1986-01-02",
+          "last": "2021-12-31",
+          "n": 9392,
+          "normalized_sha256": "8f647f3dd82b5eab10a96be67bb443e59e961aa6a7edbff78a03575ba4c63875"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DBAA"
+      },
+      "QC_FRED_DCPF3M": {
+        "bytes_sha256": "4258baac3a6a8d7737796507d2d924252484adac0cd9c074bf32f3dafc25f601",
+        "data": {
+          "calendar": {
+            "Fri": 1305,
+            "Mon": 1304,
+            "Thu": 1305,
+            "Tue": 1304,
+            "Wed": 1304,
+            "last_saturday": null
+          },
+          "columns": {
+            "DCPF3M": {
+              "first": "1997-01-02",
+              "last": "2021-12-30",
+              "n": 6065,
+              "na": 457
+            }
+          },
+          "first": "1997-01-02",
+          "last": "2021-12-31",
+          "n": 6522,
+          "normalized_sha256": "e7acf8eb86c34ca0d75faa82cb610036d8cdebafece43594ae21e731ce7637a2"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DCPF3M"
+      },
+      "QC_FRED_DCPN3M": {
+        "bytes_sha256": "56b54bb60b24cd05f44927e8c37881a14bb8e164e4cd8a7aa951ae415c0063a6",
+        "data": {
+          "calendar": {
+            "Fri": 1305,
+            "Mon": 1304,
+            "Thu": 1305,
+            "Tue": 1304,
+            "Wed": 1304,
+            "last_saturday": null
+          },
+          "columns": {
+            "DCPN3M": {
+              "first": "1997-01-02",
+              "last": "2021-12-08",
+              "n": 4884,
+              "na": 1638
+            }
+          },
+          "first": "1997-01-02",
+          "last": "2021-12-31",
+          "n": 6522,
+          "normalized_sha256": "fbe9a3f47d784da963c879c2ae348799e05e50a3c21aad90f2c12018de9fabc0"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DCPN3M"
+      },
+      "QC_FRED_DGS10": {
+        "bytes_sha256": "c7f6c6771b2fddd7e54a8088fbd3ccb82726085c3ded70d74fe4de5977498d8a",
+        "data": {
+          "calendar": {
+            "Fri": 3131,
+            "Mon": 3130,
+            "Thu": 3131,
+            "Tue": 3131,
+            "Wed": 3131,
+            "last_saturday": null
+          },
+          "columns": {
+            "DGS10": {
+              "first": "1962-01-02",
+              "last": "2021-12-31",
+              "n": 14986,
+              "na": 668
+            }
+          },
+          "first": "1962-01-02",
+          "last": "2021-12-31",
+          "n": 15654,
+          "normalized_sha256": "dbfc93022a295de862fd3a0ba8caabeca7a937e1a63b1c75fbf29398850bb3fa"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DGS10"
+      },
+      "QC_FRED_DGS2": {
+        "bytes_sha256": "b5434a117370f0922a1e12ab3aff349ab9a16a2eb29b3e73f36b3e2fc5e4fa41",
+        "data": {
+          "calendar": {
+            "Fri": 2379,
+            "Mon": 2378,
+            "Thu": 2379,
+            "Tue": 2379,
+            "Wed": 2379,
+            "last_saturday": null
+          },
+          "columns": {
+            "DGS2": {
+              "first": "1976-06-01",
+              "last": "2021-12-31",
+              "n": 11394,
+              "na": 500
+            }
+          },
+          "first": "1976-06-01",
+          "last": "2021-12-31",
+          "n": 11894,
+          "normalized_sha256": "fbbd761aced1281a7e3ac26e93efc87dabed76cfd3280b702e4a35fa62858aa0"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DGS2"
+      },
+      "QC_FRED_DGS3MO": {
+        "bytes_sha256": "fc9255a7fc40431858fb749376fd49eaf3bc311338511b05b561a6bea619ce2f",
+        "data": {
+          "calendar": {
+            "Fri": 2105,
+            "Mon": 2104,
+            "Thu": 2105,
+            "Tue": 2105,
+            "Wed": 2105,
+            "last_saturday": null
+          },
+          "columns": {
+            "DGS3MO": {
+              "first": "1981-09-01",
+              "last": "2021-12-31",
+              "n": 10084,
+              "na": 440
+            }
+          },
+          "first": "1981-09-01",
+          "last": "2021-12-31",
+          "n": 10524,
+          "normalized_sha256": "3be478c6717ac167c54273f9e86e47c5981a03e5aa2bdd3279cbcdc960383480"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DGS3MO"
+      },
+      "QC_FRED_DTB3": {
+        "bytes_sha256": "d4c7b0dd621cba609db8fbb336b38151fe6ed4c657920261f08f9d839d65761f",
+        "data": {
+          "calendar": {
+            "Fri": 3548,
+            "Mon": 3548,
+            "Thu": 3548,
+            "Tue": 3548,
+            "Wed": 3548,
+            "last_saturday": null
+          },
+          "columns": {
+            "DTB3": {
+              "first": "1954-01-04",
+              "last": "2021-12-31",
+              "n": 16992,
+              "na": 748
+            }
+          },
+          "first": "1954-01-04",
+          "last": "2021-12-31",
+          "n": 17740,
+          "normalized_sha256": "00d02e4902c6d2b96aa45a20f14581d784a50f0f01ee0b3226c1fd353092d0dc"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/DTB3"
+      },
+      "QC_FRED_H15H0RIFSPPCM03NB": {
+        "bytes_sha256": "0eae087d38c4053068198b3baf6e19f6f57482f5027602727739be0373282ee4",
+        "data": {
+          "calendar": {
+            "Fri": 1378,
+            "Mon": 1377,
+            "Thu": 1378,
+            "Tue": 1377,
+            "Wed": 1377,
+            "last_saturday": null
+          },
+          "columns": {
+            "H15H0RIFSPPCM03NB": {
+              "first": "1971-04-08",
+              "last": "1997-08-29",
+              "n": 6595,
+              "na": 292
+            }
+          },
+          "first": "1971-04-08",
+          "last": "1997-08-29",
+          "n": 6887,
+          "normalized_sha256": "fe163bef53f5c3b4488d895445e9e2bd2d3f313fbc80b466cfc9a91d7ceb1c5c"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/H15H0RIFSPPCM03NB"
+      },
+      "QC_FRED_VIXCLS": {
+        "bytes_sha256": "18527efee025b02ba781ef1ac92a4a67a2908fcdff7efd7cc0f23f04428fd5ff",
+        "data": {
+          "calendar": {
+            "Fri": 1670,
+            "Mon": 1669,
+            "Thu": 1670,
+            "Tue": 1670,
+            "Wed": 1670,
+            "last_saturday": null
+          },
+          "columns": {
+            "VIXCLS": {
+              "first": "1990-01-02",
+              "last": "2021-12-31",
+              "n": 8062,
+              "na": 287
+            }
+          },
+          "first": "1990-01-02",
+          "last": "2021-12-31",
+          "n": 8349,
+          "normalized_sha256": "0f4faf793fdf591cb08f269d4b5f758bd53b2482ed10d88868096815cfe56d3f"
+        },
+        "role": "QC only; not model input",
+        "url": "https://fred.stlouisfed.org/series/VIXCLS"
+      },
+      "US": {
+        "bytes_sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+        "provider_release": "This file was created by using the 202610 CRSP database",
+        "sections": {
+          "factors": {
+            "calendar": {
+              "Fri": 4796,
+              "Mon": 4620,
+              "Sat": 1158,
+              "Thu": 4818,
+              "Tue": 4867,
+              "Wed": 4889,
+              "last_saturday": "1952-05-24"
+            },
+            "columns": {
+              "HML": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Mkt-RF": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "RF": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "SMB": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              }
+            },
+            "first": "1926-07-01",
+            "last": "2021-12-31",
+            "n": 25148,
+            "normalized_sha256": "a74d2602ce2f658e2da233337305c5ec52c6e3c23b3f7b26b6be0078232fc595"
+          }
+        },
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
+      },
+      "UST": {
+        "bytes_sha256": "96098cecae6708a54374811675638fc081a21c17bb5e30610bfcb91a5fb31836",
+        "data": {
+          "calendar": {
+            "Fri": 3131,
+            "Mon": 3130,
+            "Thu": 3131,
+            "Tue": 3131,
+            "Wed": 3131,
+            "last_saturday": null
+          },
+          "columns": {
+            "RIFLGFCM01_N.B": {
+              "first": "2001-07-31",
+              "last": "2021-12-31",
+              "n": 5108,
+              "na": 10546
+            },
+            "RIFLGFCM03_N.B": {
+              "first": "1981-09-01",
+              "last": "2021-12-31",
+              "n": 10084,
+              "na": 5570
+            },
+            "RIFLGFCM06_N.B": {
+              "first": "1981-09-01",
+              "last": "2021-12-31",
+              "n": 10084,
+              "na": 5570
+            },
+            "RIFLGFCY01_N.B": {
+              "first": "1962-01-02",
+              "last": "2021-12-31",
+              "n": 14986,
+              "na": 668
+            },
+            "RIFLGFCY02_N.B": {
+              "first": "1976-06-01",
+              "last": "2021-12-31",
+              "n": 11394,
+              "na": 4260
+            },
+            "RIFLGFCY03_N.B": {
+              "first": "1962-01-02",
+              "last": "2021-12-31",
+              "n": 14986,
+              "na": 668
+            },
+            "RIFLGFCY05_N.B": {
+              "first": "1962-01-02",
+              "last": "2021-12-31",
+              "n": 14986,
+              "na": 668
+            },
+            "RIFLGFCY07_N.B": {
+              "first": "1969-07-01",
+              "last": "2021-12-31",
+              "n": 13116,
+              "na": 2538
+            },
+            "RIFLGFCY10_N.B": {
+              "first": "1962-01-02",
+              "last": "2021-12-31",
+              "n": 14986,
+              "na": 668
+            },
+            "RIFLGFCY20_N.B": {
+              "first": "1962-01-02",
+              "last": "2021-12-31",
+              "n": 13297,
+              "na": 2357
+            },
+            "RIFLGFCY30_N.B": {
+              "first": "1977-02-15",
+              "last": "2021-12-31",
+              "n": 11216,
+              "na": 4438
+            }
+          },
+          "first": "1962-01-02",
+          "last": "2021-12-31",
+          "n": 15654,
+          "normalized_sha256": "36a24d8f6b5758a967a5c22e234e83d209031673d44c5fb6f3bc65a71a1e385d"
+        },
+        "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=07/01/1926&to=12/31/2021&filetype=csv&label=include&layout=seriescolumn&type=package"
+      },
+      "US_SIZE": {
+        "bytes_sha256": "cfabd976c95389437765d79d7e799b83138ce30ff20a9456aaac43b90eccfb51",
+        "provider_release": "This file was created using the 202610 CRSP database.  It contains",
+        "sections": {
+          "ew": {
+            "calendar": {
+              "Fri": 4796,
+              "Mon": 4620,
+              "Sat": 1158,
+              "Thu": 4818,
+              "Tue": 4867,
+              "Wed": 4889,
+              "last_saturday": "1952-05-24"
+            },
+            "columns": {
+              "<= 0": {
+                "first": null,
+                "last": null,
+                "n": 0,
+                "na": 25148
+              },
+              "Dec 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 5": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 6": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 7": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 8": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 9": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Med 40": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              }
+            },
+            "first": "1926-07-01",
+            "last": "2021-12-31",
+            "n": 25148,
+            "normalized_sha256": "370f8851312aa0843244198eee4615a5c3ea68a864a3e8aaf9515e16c403701e"
+          },
+          "vw": {
+            "calendar": {
+              "Fri": 4796,
+              "Mon": 4620,
+              "Sat": 1158,
+              "Thu": 4818,
+              "Tue": 4867,
+              "Wed": 4889,
+              "last_saturday": "1952-05-24"
+            },
+            "columns": {
+              "<= 0": {
+                "first": null,
+                "last": null,
+                "n": 0,
+                "na": 25148
+              },
+              "Dec 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 5": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 6": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 7": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 8": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Dec 9": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Hi 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 10": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 20": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Lo 30": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Med 40": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 2": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 3": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              },
+              "Qnt 4": {
+                "first": "1926-07-01",
+                "last": "2021-12-31",
+                "n": 25148,
+                "na": 0
+              }
+            },
+            "first": "1926-07-01",
+            "last": "2021-12-31",
+            "n": 25148,
+            "normalized_sha256": "f83fd8779f8d720735f8afdce854cc6905ad7e07029edad3a2fbd0d03275bdc5"
+          }
+        },
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_ME_Daily_CSV.zip"
+      }
+    }
+  }
+}
