@@ -1,0 +1,1353 @@
+[
+  {
+    "id": "TSP",
+    "first": "2003-06-02",
+    "last": "2026-12-09",
+    "rows": 5873,
+    "candidate_gaps": 265,
+    "nulls": {
+      "C": 0,
+      "S": 0,
+      "I": 0,
+      "G": 0
+    },
+    "sha256": "f8229cc8e9cd8c4ab3938cfc76a16a09a827f9345a69f3e559cc3607995fe6f8",
+    "request": "https://raw.githubusercontent.com/CAshad0w/tsp-share-price-history/84672835d3485eeea2cf23ccccd1535f44f68f4e/data/tsp-share-price-history.csv",
+    "retrieved": "2026-12-15T11:41:08.599472+00:00",
+    "raw_sha256": "7fbb0e2bab0dbd24c73c7779ac2cd90fe337a84c4ada89fc5c956b5e97a90c61"
+  },
+  {
+    "id": "TSP_live",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "TOTALPC",
+    "first": "2006-11-01",
+    "last": "2019-10-04",
+    "rows": 3253,
+    "candidate_gaps": 120,
+    "nulls": {
+      "CALLS": 0,
+      "PUTS": 0,
+      "TOTAL": 0,
+      "P/C Ratio": 0
+    },
+    "sha256": "b5f2f703fdd2bb8ee39e62e003d76c25fa52bad87cb8518c799f96769cf8b863",
+    "request": "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/totalpc.csv",
+    "retrieved": "2026-12-15T11:43:11.175872+00:00",
+    "raw_sha256": "0c49f75637aa83152d28129edb1fb3593d314e0ea7dff1396a39f1a6f2c56030"
+  },
+  {
+    "id": "GOLD_COT",
+    "first": "1995-03-21",
+    "last": "2026-12-08",
+    "rows": 1655,
+    "candidate_gaps": 24,
+    "nulls": {
+      "noncomm_positions_long_all": 0,
+      "noncomm_positions_short_all": 0
+    },
+    "sha256": "f6d8d96325af7d8fe84fab7543f44272d6d31082eef6b148494d2303c7c4c352",
+    "request": "https://publicreporting.cftc.gov/resource/jun7-fc8e.csv?%24where=cftc_contract_market_code%3D%27088691%27&%24limit=5000",
+    "retrieved": "2026-12-15T11:43:19.192119+00:00",
+    "raw_sha256": "ec11bf9ed04c2c83a6a65bd3a868149f8db859a7a07b08180a004a0c83776730"
+  },
+  {
+    "id": "UNRATE_20041231",
+    "first": "1990-01-01",
+    "last": "2004-11-01",
+    "rows": 179,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20041231": 0
+    },
+    "sha256": "478979568a469b834b318945311bfe517425656c587e3cb223212a85b2b145e0",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2004-12-31",
+    "retrieved": "2026-12-15T11:43:11.538143+00:00",
+    "raw_sha256": "4613c7ec5e2efef834a9fe16f649958802f19c78198e1c39b00bec4ec030c91c"
+  },
+  {
+    "id": "UNRATE_20051231",
+    "first": "1990-01-01",
+    "last": "2005-11-01",
+    "rows": 191,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20051231": 0
+    },
+    "sha256": "b4c2fb8b07c4e174173d1d8ceb9ec37ca3b465adb3756ab7b7733ad6440f5dbc",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2005-12-31",
+    "retrieved": "2026-12-15T11:43:11.730124+00:00",
+    "raw_sha256": "4eb4717a5c0becea46dc580892ba14a85f7a628a3eac6cf7a6259b45bdd162fe"
+  },
+  {
+    "id": "UNRATE_20061231",
+    "first": "1990-01-01",
+    "last": "2006-11-01",
+    "rows": 203,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20061231": 0
+    },
+    "sha256": "393cbd2a10d3e4fb246b3225c016bc55ad0bb6d910aeec2d0da79759ffb7ca36",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2006-12-31",
+    "retrieved": "2026-12-15T11:43:11.881809+00:00",
+    "raw_sha256": "431e192c80634626a63d9cf0a62c83fb48484c48e6e70e730d1362e0746c5352"
+  },
+  {
+    "id": "UNRATE_20071231",
+    "first": "1990-01-01",
+    "last": "2007-11-01",
+    "rows": 215,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20071231": 0
+    },
+    "sha256": "503a2ba79c4b950691328f41a75a2f75aaa1e0bb6b1ac4cc211e0d9b0e2c13f0",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2007-12-31",
+    "retrieved": "2026-12-15T11:43:12.026573+00:00",
+    "raw_sha256": "ffab9d5e0861bcf772092fde2bccb8f56f0b46b4c752e64596aa15fed73331c4"
+  },
+  {
+    "id": "UNRATE_20081231",
+    "first": "1990-01-01",
+    "last": "2008-11-01",
+    "rows": 227,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20081231": 0
+    },
+    "sha256": "86a55ce0536b1ebecf61172e928805ab24876cfe7a139dd126c3cd7acf07c012",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2008-12-31",
+    "retrieved": "2026-12-15T11:43:12.129775+00:00",
+    "raw_sha256": "e6b30c1b12c6656715720050d8a40f43183e800508727117642c23cf26c9a141"
+  },
+  {
+    "id": "UNRATE_20091231",
+    "first": "1990-01-01",
+    "last": "2009-11-01",
+    "rows": 239,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20091231": 0
+    },
+    "sha256": "208636c447dfe991343724fb5341892804354f2529fcddf617334c81d570e228",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2009-12-31",
+    "retrieved": "2026-12-15T11:43:12.387265+00:00",
+    "raw_sha256": "40cf38e3bdd282168a1a0f9a46a829309c5fc9b9af886f26d14a015538d02bc9"
+  },
+  {
+    "id": "UNRATE_20101231",
+    "first": "1990-01-01",
+    "last": "2010-11-01",
+    "rows": 251,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20101231": 0
+    },
+    "sha256": "6cbf318599531d4592f19c70d8377bde2acaa92664ad4db4bbeae861b2cc595f",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2010-12-31",
+    "retrieved": "2026-12-15T11:43:12.427158+00:00",
+    "raw_sha256": "4a1c9dde13a6b122f165fc44e7e735a5e1f75d47d0abb99a157769f1a5da3521"
+  },
+  {
+    "id": "UNRATE_20111231",
+    "first": "1990-01-01",
+    "last": "2011-11-01",
+    "rows": 263,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20111231": 0
+    },
+    "sha256": "14d6054beae5b57a8236170a5cac08af4b36eb4d094ce87099b84663591fc89d",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2011-12-31",
+    "retrieved": "2026-12-15T11:43:12.625737+00:00",
+    "raw_sha256": "6e06760308c73586ee4629c3a0a3c614e9eee52dc68f2d2881f31b828967032f"
+  },
+  {
+    "id": "UNRATE_20121231",
+    "first": "1990-01-01",
+    "last": "2012-11-01",
+    "rows": 275,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20121231": 0
+    },
+    "sha256": "553f840906c515142589a373a599e308bcc076eccc402408ddf430757636ac89",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2012-12-31",
+    "retrieved": "2026-12-15T11:43:12.717958+00:00",
+    "raw_sha256": "9c19bcb79ac5a3061aa18b3e091f76c7acad55e974744b4ec14a5fee57e78c1c"
+  },
+  {
+    "id": "UNRATE_20131231",
+    "first": "1990-01-01",
+    "last": "2013-11-01",
+    "rows": 287,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20131231": 0
+    },
+    "sha256": "0947dccb91c231f7624b1ef1b139709ccddcf3cc33aa7ebe7dfdb20143127f54",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2013-12-31",
+    "retrieved": "2026-12-15T11:43:12.949618+00:00",
+    "raw_sha256": "4147e3b855d4bc8dcac2f2943f5f317d55203243cd4472fb748b0c95d2460150"
+  },
+  {
+    "id": "UNRATE_20141231",
+    "first": "1990-01-01",
+    "last": "2014-11-01",
+    "rows": 299,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20141231": 0
+    },
+    "sha256": "51bf2da1ef760655d8b441fde5c223f7badb13818bba1da57f75ffb8056970ca",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2014-12-31",
+    "retrieved": "2026-12-15T11:43:13.019471+00:00",
+    "raw_sha256": "86b833a7b9da3d6fc6ad13939e9d4ec4fd01029a9b55622d351d54a55344e04b"
+  },
+  {
+    "id": "UNRATE_20151231",
+    "first": "1990-01-01",
+    "last": "2015-11-01",
+    "rows": 311,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20151231": 0
+    },
+    "sha256": "e9347cdb90ddda50346b8ca7df04dae0eb867f9683fbfed749fefc2aca5a2efc",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2015-12-31",
+    "retrieved": "2026-12-15T11:43:13.197737+00:00",
+    "raw_sha256": "144d61f00bcfd5f2ae015bc43d5b7782657e25856238271e1e9d81e3c507ff2d"
+  },
+  {
+    "id": "UNRATE_20161231",
+    "first": "1990-01-01",
+    "last": "2016-11-01",
+    "rows": 323,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20161231": 0
+    },
+    "sha256": "842a9454d75c380983dab3d5ed215ea092209f1725ec332b93b37026f9d3f637",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2016-12-31",
+    "retrieved": "2026-12-15T11:43:13.351525+00:00",
+    "raw_sha256": "0704a536a053a59b01c6e00a0fb8413dc04c2a9866b1c92f907ac553c2cd5360"
+  },
+  {
+    "id": "UNRATE_20171231",
+    "first": "1990-01-01",
+    "last": "2017-11-01",
+    "rows": 335,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20171231": 0
+    },
+    "sha256": "e5f561bc59bd6a82da6fc82f1285a302021075cff708605eda7a6cfd97a93e6f",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2017-12-31",
+    "retrieved": "2026-12-15T11:43:13.522723+00:00",
+    "raw_sha256": "bd21afaef2dfb0c17c6e198c99808cf44f33fd396365adc2e79b0b0a190d5af3"
+  },
+  {
+    "id": "UNRATE_20181231",
+    "first": "1990-01-01",
+    "last": "2018-11-01",
+    "rows": 347,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20181231": 0
+    },
+    "sha256": "ce072bd4989fad596f0e6fe8a94f12dc2438d8f419e1f64268a3285f0731667a",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2018-12-31",
+    "retrieved": "2026-12-15T11:43:13.616483+00:00",
+    "raw_sha256": "76f89434df395f21ebcc243a7de23bcbc80b76ff66c4516a73c3982a9ec71aca"
+  },
+  {
+    "id": "UNRATE_20191231",
+    "first": "1990-01-01",
+    "last": "2019-11-01",
+    "rows": 359,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20191231": 0
+    },
+    "sha256": "653454bec890e9add1eb98f398957e46f69408ac4f7b8b2a28a1788621e25c51",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2019-12-31",
+    "retrieved": "2026-12-15T11:43:13.392470+00:00",
+    "raw_sha256": "211cef5e9d62a0a3fe4a842860bc901880b26ab0d5be0acbe63221d83b3b15fd"
+  },
+  {
+    "id": "UNRATE_20201231",
+    "first": "1990-01-01",
+    "last": "2020-11-01",
+    "rows": 371,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20201231": 0
+    },
+    "sha256": "6198106157a1811f7c1ed19efa44e79d4f18a7796f8b29c4310018ae50838f73",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2020-12-31",
+    "retrieved": "2026-12-15T11:43:14.006191+00:00",
+    "raw_sha256": "52dafdf63a3c95dbc3a10a459c879891fa981601353cf92fe44818e33349eb69"
+  },
+  {
+    "id": "UNRATE_20211231",
+    "first": "1990-01-01",
+    "last": "2021-11-01",
+    "rows": 383,
+    "candidate_gaps": 0,
+    "nulls": {
+      "UNRATE_20211231": 0
+    },
+    "sha256": "1fc0ab6b0f2b25b61f8ec58c18dd534488095c233b7faceaf083befa1067a354",
+    "request": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?bgcolor=%23fff&id=UNRATE&vintage_date=2021-12-31",
+    "retrieved": "2026-12-15T11:43:14.060847+00:00",
+    "raw_sha256": "9474dee27040e8448f2c15a49081e48b07279e9833553e180029b856e2f19c23"
+  },
+  {
+    "id": "DGS3MO",
+    "first": "1990-01-02",
+    "last": "2026-12-11",
+    "rows": 9640,
+    "candidate_gaps": 397,
+    "nulls": {
+      "DGS3MO": 398
+    },
+    "sha256": "9a466487d180f7e274862e7df305c31f65188470b738e2010c8d7ca95ec080b8",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+    "retrieved": "2026-12-15T11:41:08.278792+00:00",
+    "raw_sha256": "f503b1f0f255c5763f60fef6e79139799fc80457821aebae97c1d3b9c2ec1758"
+  },
+  {
+    "id": "DGS2",
+    "first": "1990-01-02",
+    "last": "2026-12-11",
+    "rows": 9640,
+    "candidate_gaps": 397,
+    "nulls": {
+      "DGS2": 398
+    },
+    "sha256": "50bd19b8974cb14d9464d92c4ac1ba1c90a4989ced91b724ef6c91fe24330474",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+    "retrieved": "2026-12-15T11:41:08.473002+00:00",
+    "raw_sha256": "8fcdc776e91e18323b082de11602095865803e138188e8d31472cd39696b3494"
+  },
+  {
+    "id": "DGS10",
+    "first": "1990-01-02",
+    "last": "2026-12-11",
+    "rows": 9640,
+    "candidate_gaps": 397,
+    "nulls": {
+      "DGS10": 398
+    },
+    "sha256": "ea052ffbf95200c341003b0808db99f9c65860bc716caad002e26e3ad01199bf",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+    "retrieved": "2026-12-15T11:41:08.279045+00:00",
+    "raw_sha256": "a7fd97300ceab88575e387043854d621e6bdfad10d8a31e70de268d02a8dd8f5"
+  },
+  {
+    "id": "DGS30",
+    "first": "1990-01-02",
+    "last": "2026-12-11",
+    "rows": 9640,
+    "candidate_gaps": 397,
+    "nulls": {
+      "DGS30": 398
+    },
+    "sha256": "c4f5a8efbb031afac4b060cc8cd22f06997a62bc8f261ecb3a1b7082f45d5569",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30",
+    "retrieved": "2026-12-15T11:41:08.674292+00:00",
+    "raw_sha256": "64d4f0fbb457ab52e2bf1157a7444a1471c34336385fb06b86069b30c3c127ae"
+  },
+  {
+    "id": "T10Y2Y",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9641,
+    "candidate_gaps": 397,
+    "nulls": {
+      "T10Y2Y": 398
+    },
+    "sha256": "680e5cca89b2d2a97c2f575338e5e45605be0caf629bbc04b409d8e43d455efa",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+    "retrieved": "2026-12-15T11:41:08.914522+00:00",
+    "raw_sha256": "d8d77b778f38ec65ece02fcc8512fe66a844f5b821363720ae2e6a0e6bef9a5f"
+  },
+  {
+    "id": "T10Y3M",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9641,
+    "candidate_gaps": 397,
+    "nulls": {
+      "T10Y3M": 398
+    },
+    "sha256": "a697771258d39c80531a378622a604c84d519a7a62b2bab02383b2fbc634a32f",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
+    "retrieved": "2026-12-15T11:41:08.808771+00:00",
+    "raw_sha256": "ab39f56d07df7af2a6e45836202bbd95ce6de893f6f9e47d0ba2f9dbc7fb200f"
+  },
+  {
+    "id": "BAMLC0A0CM",
+    "first": "2023-12-15",
+    "last": "2026-12-11",
+    "rows": 792,
+    "candidate_gaps": 9,
+    "nulls": {
+      "BAMLC0A0CM": 9
+    },
+    "sha256": "d875b55e00732c37032f198b4be3f3aa2bbaa3dbd2892578c3a2b4fc9f48f768",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM",
+    "retrieved": "2026-12-15T11:41:08.925321+00:00",
+    "raw_sha256": "aeda5df073fae390405686adf50f87e9cc5a56d243aeef39c27e39abf371f93c"
+  },
+  {
+    "id": "BAMLH0A0HYM2",
+    "first": "2023-12-15",
+    "last": "2026-12-11",
+    "rows": 792,
+    "candidate_gaps": 8,
+    "nulls": {
+      "BAMLH0A0HYM2": 8
+    },
+    "sha256": "be356fbf47d7fcd60ee3816ddb7048a908c8f23d3dda8bc5c3cac7b68141d0c6",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+    "retrieved": "2026-12-15T11:41:32.213880+00:00",
+    "raw_sha256": "a7dd1b87109665e272120f75cc82a3b512e76c7e68da86d8ddb906563b5f1104"
+  },
+  {
+    "id": "DTWEXBGS",
+    "first": "2006-01-02",
+    "last": "2026-12-11",
+    "rows": 5465,
+    "candidate_gaps": 215,
+    "nulls": {
+      "DTWEXBGS": 215
+    },
+    "sha256": "5ee08bcb797f26ec437ee0e70bc05fbb19cf930e41955cbaa113650b899d9a0a",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+    "retrieved": "2026-12-15T11:41:09.066723+00:00",
+    "raw_sha256": "9ca6334a7cbf15b56898a6c38b162229a50a3ba07052a701b8d75c885dac2dda"
+  },
+  {
+    "id": "DCOILWTICO",
+    "first": "1990-01-02",
+    "last": "2026-12-08",
+    "rows": 9637,
+    "candidate_gaps": 1037,
+    "nulls": {
+      "DCOILWTICO": 1038
+    },
+    "sha256": "df7de3593b472dd97d47ae4f85ec6a5d7d5bbb1fef8328734c6c5fd945c3bc6e",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+    "retrieved": "2026-12-15T11:41:09.192953+00:00",
+    "raw_sha256": "b4191286ab75dfbea411f6b4e0b7e418b680a7f8fa57d8f7ca315a592f5d49e9"
+  },
+  {
+    "id": "DCOILBRENTEU",
+    "first": "1990-01-02",
+    "last": "2026-12-08",
+    "rows": 9637,
+    "candidate_gaps": 1150,
+    "nulls": {
+      "DCOILBRENTEU": 1151
+    },
+    "sha256": "75068c6e4f7520afb4039c54d6158b3f0006a4cd6d147429c36c73198dce2587",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+    "retrieved": "2026-12-15T11:41:09.368433+00:00",
+    "raw_sha256": "382aad216be76e478fe62edf376d99a28ec19d6e8078e19e60b05abe1b0ad616"
+  },
+  {
+    "id": "VIXCLS",
+    "first": "1990-01-02",
+    "last": "2026-12-11",
+    "rows": 9639,
+    "candidate_gaps": 302,
+    "nulls": {
+      "VIXCLS": 302
+    },
+    "sha256": "8d77033867c7e5e96a53795b60ee1bc6d30f86f32cc648e11225cb12ae5ac700",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+    "retrieved": "2026-12-15T11:41:09.478924+00:00",
+    "raw_sha256": "418583b253651cd27a613035785d5c4ccf62dcb2d5c5a5330446508b66a6e4d5"
+  },
+  {
+    "id": "VXVCLS",
+    "first": "2007-12-04",
+    "last": "2026-12-11",
+    "rows": 4963,
+    "candidate_gaps": 178,
+    "nulls": {
+      "VXVCLS": 177
+    },
+    "sha256": "b380d36910c2f6de8fd026cb592f500f5d457f9c282d3dfa36a744575fedc3c3",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS",
+    "retrieved": "2026-12-15T11:41:09.585775+00:00",
+    "raw_sha256": "af683fc4fb863579c8d60e835b945f3bfd264d1110ebc6a57a48839297bb7619"
+  },
+  {
+    "id": "NASDAQCOM",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9639,
+    "candidate_gaps": 333,
+    "nulls": {
+      "NASDAQCOM": 332
+    },
+    "sha256": "d4ec2507bce5d74571627f1638e0daf73fa7e1b83f7117b5ea895883f0984882",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM",
+    "retrieved": "2026-12-15T11:41:09.666064+00:00",
+    "raw_sha256": "daa816fdaa3c4a89bed9b4e899f2c6f1552295940be2bf03059abc2721c3da1f"
+  },
+  {
+    "id": "SP500",
+    "first": "2016-12-12",
+    "last": "2026-12-11",
+    "rows": 2610,
+    "candidate_gaps": 96,
+    "nulls": {
+      "SP500": 96
+    },
+    "sha256": "24f6d3a9435e46c9d76c43a37aea60ceb234a3926abb00221bf028eb0f2b0d18",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+    "retrieved": "2026-12-15T11:41:09.760126+00:00",
+    "raw_sha256": "cd00d7ea62e190702b45c006879e56c77e4aa45378a2b1f4c07a3b3034bd8afa"
+  },
+  {
+    "id": "DJIA",
+    "first": "2016-12-15",
+    "last": "2026-12-14",
+    "rows": 2608,
+    "candidate_gaps": 96,
+    "nulls": {
+      "DJIA": 96
+    },
+    "sha256": "b2092c8403b0f18bc533b1032ed762d3b760a848a87dcba2ebb36b509b07bb02",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA",
+    "retrieved": "2026-12-15T11:41:09.796259+00:00",
+    "raw_sha256": "85e132dd7cf40f9aed73868dba7ed5a6bc69dd76ba1ab6109ae8616914e480f0"
+  },
+  {
+    "id": "DFF",
+    "first": "1990-01-01",
+    "last": "2026-12-11",
+    "rows": 13494,
+    "candidate_gaps": 0,
+    "nulls": {
+      "DFF": 0
+    },
+    "sha256": "e778c43dfd0bebf08c0908ca14c215832788dd3b988d60a616177beafcac871e",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
+    "retrieved": "2026-12-15T11:41:09.875101+00:00",
+    "raw_sha256": "a23a26d42eda5da86d68eec259ee1a176dc3bb4e2d675603c2d9fcd776fa6ceb"
+  },
+  {
+    "id": "CPIAUCSL",
+    "first": "1990-01-01",
+    "last": "2026-11-01",
+    "rows": 443,
+    "candidate_gaps": 1,
+    "nulls": {
+      "CPIAUCSL": 1
+    },
+    "sha256": "d8dc2c660190477ae30ca8f565aa7bb5a8974b23eb53f3ef7cfe1acfca926ec2",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+    "retrieved": "2026-12-15T11:41:09.983385+00:00",
+    "raw_sha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080"
+  },
+  {
+    "id": "PAYEMS",
+    "first": "1990-01-01",
+    "last": "2026-11-01",
+    "rows": 443,
+    "candidate_gaps": 0,
+    "nulls": {
+      "PAYEMS": 0
+    },
+    "sha256": "bf44e387af5b52296a13c133c82aeeb44fbc21ed1b85836f276da3e7f8ee05b9",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS",
+    "retrieved": "2026-12-15T11:41:10.002694+00:00",
+    "raw_sha256": "29bdd624081ff5b8fbe062c0ef67afc6107c523b4d42407e6f10f089d2b12ad1"
+  },
+  {
+    "id": "UNRATE",
+    "first": "1990-01-01",
+    "last": "2026-11-01",
+    "rows": 443,
+    "candidate_gaps": 1,
+    "nulls": {
+      "UNRATE": 1
+    },
+    "sha256": "18e720857e484eb59b415531676276eabbc48c87f76d483b58fb8f7bd1d0d793",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+    "retrieved": "2026-12-15T11:41:09.982988+00:00",
+    "raw_sha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754"
+  },
+  {
+    "id": "INDPRO",
+    "first": "1990-01-01",
+    "last": "2026-10-01",
+    "rows": 442,
+    "candidate_gaps": 0,
+    "nulls": {
+      "INDPRO": 0
+    },
+    "sha256": "4abe7a82b9518a61634de5c3feab29199d99f5d244d696856396ae2f2b25f6ae",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+    "retrieved": "2026-12-15T11:41:10.103836+00:00",
+    "raw_sha256": "a21151ab655b27472b4f1d0a0ff5d6f72d85f99334ca2b9527cc4d6629465554"
+  },
+  {
+    "id": "FEDFUNDS",
+    "first": "1990-01-01",
+    "last": "2026-11-01",
+    "rows": 443,
+    "candidate_gaps": 0,
+    "nulls": {
+      "FEDFUNDS": 0
+    },
+    "sha256": "92eb1ffa47615488b104ba949f79691281200a5c88873862e8aca64470f861a9",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+    "retrieved": "2026-12-15T11:41:10.195728+00:00",
+    "raw_sha256": "7e5e2231b51b81124cf04ec3b8bb9c0fa789fa61a18d0de72560683ab8c02849"
+  },
+  {
+    "id": "ICSA",
+    "first": "1990-01-06",
+    "last": "2026-12-05",
+    "rows": 1927,
+    "candidate_gaps": 0,
+    "nulls": {
+      "ICSA": 0
+    },
+    "sha256": "9a7f04b26af2cc90aa61cd66114328404d402e69c4c49b7469983daf3dbeae4b",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+    "retrieved": "2026-12-15T11:41:10.169934+00:00",
+    "raw_sha256": "4a373ee38cef839d33329fb5e0c99a8674ebdb110bc983d63762469bfb8e1c7d"
+  },
+  {
+    "id": "GDPC1",
+    "first": "1990-01-01",
+    "last": "2026-07-01",
+    "rows": 147,
+    "candidate_gaps": 0,
+    "nulls": {
+      "GDPC1": 0
+    },
+    "sha256": "6e9e4e9e90ed13672fd8794662667fd030f861f05a6e62ac9f4b09c658d28a13",
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+    "retrieved": "2026-12-15T11:41:10.182180+00:00",
+    "raw_sha256": "594247814923b76d0e9bc868d8e4f8c7fe67c7353cb6f98230c031690c23f6aa"
+  },
+  {
+    "id": "^SP500TR",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "473ce72421ecdff75f4571fcbae1ca0b782ccfc9243a7214952b7f7030c63c8f",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP500TR?period1=631152000&period2=1797334870&interval=1d",
+    "retrieved": "2026-12-15T11:41:10.792053+00:00",
+    "raw_sha256": "c59003098190ec0ea2f93886120b62c516430e8451e2393e06dd8ff6a9620b82"
+  },
+  {
+    "id": "^SP400",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "238442db95fcd8af1bd2b3d624b388d9cc4e41af879c6c7d497b96cae2e95e70",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP400?period1=631152000&period2=1797334870&interval=1d",
+    "retrieved": "2026-12-15T11:41:10.644301+00:00",
+    "raw_sha256": "88cd178cc789d4d210eb51d865efef620e3d49146305eca4ad766c322e7e55ef"
+  },
+  {
+    "id": "^RUT",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "44291a07c6168771b2ade174497865b9b02cc52a9b0f5250f213c030c1710545",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?period1=631152000&period2=1797334870&interval=1d",
+    "retrieved": "2026-12-15T11:41:11.275876+00:00",
+    "raw_sha256": "2bc520117c01732a57bb24b0441df1231c54cc67f183e06d3fae22a6875991f9"
+  },
+  {
+    "id": "^GSPC",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "3329bccff08f2cc2bab98f3bcaa03c2325ccb2e99eb6802d55a8ab1680069689",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=631152000&period2=1797334870&interval=1d",
+    "retrieved": "2026-12-15T11:41:11.157738+00:00",
+    "raw_sha256": "910188bbb65cd7488c4f685ea7c85d44ad9ba2a3d3ed1cd169fe986b980dae10"
+  },
+  {
+    "id": "^N225",
+    "first": "1990-01-04",
+    "last": "2026-12-15",
+    "rows": 9330,
+    "candidate_gaps": 573,
+    "nulls": {
+      "close": 264,
+      "volume": 264
+    },
+    "sha256": "b26fc90c7d00244cfdf40eee623f669c7b45408d821b948ed9a27e56d8f57b1b",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?period1=631152000&period2=1797334870&interval=1d",
+    "retrieved": "2026-12-15T11:41:11.144833+00:00",
+    "raw_sha256": "c6ced703fdbf0520134fd022fb744b6243027b5de920b1c74111a37f2fbb6b90"
+  },
+  {
+    "id": "^FTSE",
+    "first": "1990-01-02",
+    "last": "2026-12-15",
+    "rows": 9470,
+    "candidate_gaps": 305,
+    "nulls": {
+      "close": 134,
+      "volume": 134
+    },
+    "sha256": "f4a47afc54c56b9e31e8d3ab5adc9e437da8429e43662adcf3693e8591629b58",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EFTSE?period1=631152000&period2=1797334870&interval=1d",
+    "retrieved": "2026-12-15T11:41:11.557059+00:00",
+    "raw_sha256": "fb0020ba776d0becc182b701a2f5089a563c9f631176a5dda4ff0490186d0223"
+  },
+  {
+    "id": "^DJT",
+    "first": "1992-01-02",
+    "last": "2026-12-14",
+    "rows": 8800,
+    "candidate_gaps": 318,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "dc30c9c20dbc518905d8a0db0d0f9cec966b8a6176d5a3a009a281fd35aef633",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJT?period1=631152000&period2=1797334871&interval=1d",
+    "retrieved": "2026-12-15T11:41:11.581886+00:00",
+    "raw_sha256": "f19711dfdd7d02588c2249353bed3d3bfacfb46508baa7564b0eda4100b3ab92"
+  },
+  {
+    "id": "^SOX",
+    "first": "1994-05-04",
+    "last": "2026-12-14",
+    "rows": 8209,
+    "candidate_gaps": 300,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "c669c4d4af14017acadc879836d4bc0a128244f36f8bef45ea1a4c020ed1c508",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=631152000&period2=1797334871&interval=1d",
+    "retrieved": "2026-12-15T11:41:12.091940+00:00",
+    "raw_sha256": "d52eba07edf5805b7a556f798325c1a77def5bf3f04f9dacfc41329385836ee3"
+  },
+  {
+    "id": "^VIX",
+    "first": "1990-01-02",
+    "last": "2026-12-15",
+    "rows": 9641,
+    "candidate_gaps": 331,
+    "nulls": {
+      "close": 331,
+      "volume": 331
+    },
+    "sha256": "7e2ce118b2747029e643cd1ed0f19c6a4afc619fdf74d07e16423b1e52fc05a8",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=631152000&period2=1797334871&interval=1d",
+    "retrieved": "2026-12-15T11:41:12.269829+00:00",
+    "raw_sha256": "01079cdee8cc9843a1405df84ac9025e20bc4e5dd7382054fcee592d6def2b15"
+  },
+  {
+    "id": "^VIX9D",
+    "first": "2011-01-03",
+    "last": "2026-12-14",
+    "rows": 4011,
+    "candidate_gaps": 150,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "8abb38a4b93b426104350d2aa63ed137d1de55aa2ffa3dc01db85a46fceb060d",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX9D?period1=631152000&period2=1797334871&interval=1d",
+    "retrieved": "2026-12-15T11:41:11.896524+00:00",
+    "raw_sha256": "e3b33de90d4aa72af5bdc4ef28e27cc95ade17c62acca7be843c5d38625acd5d"
+  },
+  {
+    "id": "^VIX3M",
+    "first": "2006-07-17",
+    "last": "2026-12-14",
+    "rows": 5136,
+    "candidate_gaps": 190,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "f33659ed442228e5a9518025c9d0f72d655a844cdfa33f882d3c1fc0af19f988",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX3M?period1=631152000&period2=1797334871&interval=1d",
+    "retrieved": "2026-12-15T11:41:12.498519+00:00",
+    "raw_sha256": "b800bd0c83a99cd3f83f74d3bdf5e60a644916974e0b4d755f7900aa8381ea8b"
+  },
+  {
+    "id": "^VIX6M",
+    "first": "2008-01-02",
+    "last": "2026-12-14",
+    "rows": 4768,
+    "candidate_gaps": 176,
+    "nulls": {
+      "close": 0,
+      "volume": 0
+    },
+    "sha256": "cebab47425cab73a1cf099801b1bbdb9cca1f24b5c9acd95d237be7738e2ff8b",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX6M?period1=631152000&period2=1797334871&interval=1d",
+    "retrieved": "2026-12-15T11:41:12.302639+00:00",
+    "raw_sha256": "a5ccf18e9cdbe4bcd2ecae1a4c46c44808ec12dbeca83d8073c3757562e1b28c"
+  },
+  {
+    "id": "^VVIX",
+    "first": "2007-01-03",
+    "last": "2026-12-14",
+    "rows": 5019,
+    "candidate_gaps": 194,
+    "nulls": {
+      "close": 9,
+      "volume": 9
+    },
+    "sha256": "e52f3e0cb1fdfd8399c77b56261a1eb6f6c29fb07baa319f8af599d5e7388e92",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVVIX?period1=631152000&period2=1797334871&interval=1d",
+    "retrieved": "2026-12-15T11:41:12.496178+00:00",
+    "raw_sha256": "1c26bd6171d9d36e25ed45bc9b091dfb716e3b7a35fb26f465f90e639367a316"
+  },
+  {
+    "id": "SPY",
+    "first": "1993-01-29",
+    "last": "2026-12-14",
+    "rows": 8527,
+    "candidate_gaps": 310,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "17fed1dfc52f7ed65775db8ceeda4154eb2ec284235816a391c2e5603df42dee",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=631152000&period2=1797334872&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.303317+00:00",
+    "raw_sha256": "ac0cd33dd13b553d29f0372ed82fc6986553d547902e31669ce886bd5d92d7dc"
+  },
+  {
+    "id": "VXF",
+    "first": "2002-01-04",
+    "last": "2026-12-14",
+    "rows": 6276,
+    "candidate_gaps": 231,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "e1f10d4800026b622eb849ae3b97150fc61ed89002ac7e7e05e02626f4fa3554",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/VXF?period1=631152000&period2=1797334872&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.012993+00:00",
+    "raw_sha256": "eea8a49fc81e34c2fc5f492ee700b7877c008a86c284a008cd793f364ac1d4c6"
+  },
+  {
+    "id": "EFA",
+    "first": "2001-08-27",
+    "last": "2026-12-14",
+    "rows": 6362,
+    "candidate_gaps": 239,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "146487a346a68424b3748639c2b96da1ff32d4069811789c79b18169657f413e",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=631152000&period2=1797334872&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.258934+00:00",
+    "raw_sha256": "72f06c412f96b3fd63b3930a4a333131fe48ac79b87fa6a290da220a7345db0b"
+  },
+  {
+    "id": "VXUS",
+    "first": "2011-01-28",
+    "last": "2026-12-14",
+    "rows": 3993,
+    "candidate_gaps": 149,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "0c063ff46aed7f91ec23e5421e885b13861f7de743e6da113cde5a12b5dc2e34",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/VXUS?period1=631152000&period2=1797334872&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.144595+00:00",
+    "raw_sha256": "45a349d268394223a19152ce7187e3f658ef1cf351e664375de2636ca69fb664"
+  },
+  {
+    "id": "IWM",
+    "first": "2000-05-26",
+    "last": "2026-12-14",
+    "rows": 6677,
+    "candidate_gaps": 250,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "e012dca38facc63a77e401eb62784ee87c3b3e68e6ae6f62384be7f8cb590bec",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=631152000&period2=1797334872&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.452091+00:00",
+    "raw_sha256": "e7c7703b8b5c533ddb3fd0110ab24caa009ade090c31f9be1df443d7c8c5c890"
+  },
+  {
+    "id": "MDY",
+    "first": "1995-05-04",
+    "last": "2026-12-14",
+    "rows": 7956,
+    "candidate_gaps": 292,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "520c958b8127b97258feb2ba7af5ce5e916d902b7556ae396db25ba91604058c",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/MDY?period1=631152000&period2=1797334873&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.675179+00:00",
+    "raw_sha256": "102cf17cdd2112e881d4cac5f1daa3e15c7277a775064308152583531ec7e721"
+  },
+  {
+    "id": "RSP",
+    "first": "2003-05-01",
+    "last": "2026-12-14",
+    "rows": 5944,
+    "candidate_gaps": 219,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "8aea183735671fc2d797ccdc8f863456783f4818f6dfc49b65987d12a006f2cd",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?period1=631152000&period2=1797334873&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.799677+00:00",
+    "raw_sha256": "40e6666affc70828a20432ba5dfc95eb357b65a7745c9defc64aa6a4c4e2c208"
+  },
+  {
+    "id": "SMH",
+    "first": "2000-06-05",
+    "last": "2026-12-14",
+    "rows": 6672,
+    "candidate_gaps": 249,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "2bbc66793457324eab4256c60a003f61ca859a175a010fa09d272d11a1909652",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=631152000&period2=1797334873&interval=1d",
+    "retrieved": "2026-12-15T11:41:14.074548+00:00",
+    "raw_sha256": "8d45f3d0b86bfec49d58e902711b80515e3d6ee7844cf9430516f242d3615474"
+  },
+  {
+    "id": "IYT",
+    "first": "2004-01-02",
+    "last": "2026-12-14",
+    "rows": 5774,
+    "candidate_gaps": 213,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "2df9710c23c49640e68e487dc8101ef4bf40b5fce6392cbf30aa046810ebea04",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/IYT?period1=631152000&period2=1797334873&interval=1d",
+    "retrieved": "2026-12-15T11:41:13.997803+00:00",
+    "raw_sha256": "48d468d5c5ef749e5f268751d2fe8e3f9e1feef298840e2889942071f04fddb6"
+  },
+  {
+    "id": "XLF",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "53941e6985615c3ad0750354240a2e218f1b87a0122871626e1d2dcdf8c20adc",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=631152000&period2=1797334873&interval=1d",
+    "retrieved": "2026-12-15T11:41:14.201941+00:00",
+    "raw_sha256": "358926b9d7968318287c6816ca1350061f62b004002bf91eced22edac8c527b6"
+  },
+  {
+    "id": "XLI",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "dba1d6a5d3957a6766fccc617a2e09685516bab9fe558335ce20d0070a5d6a29",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=631152000&period2=1797334873&interval=1d",
+    "retrieved": "2026-12-15T11:41:14.339077+00:00",
+    "raw_sha256": "ee030ffe0150e4c2f105517c1354affd6cb102cee799f7f1763488fef3bcf36a"
+  },
+  {
+    "id": "XLP",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "a960711ce37b76e6b9a60d6180a02d2d23dcc4a98c48c4f35f9807968658cf2c",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=631152000&period2=1797334873&interval=1d",
+    "retrieved": "2026-12-15T11:41:14.593514+00:00",
+    "raw_sha256": "191ad49bcf1e3c9298d537e836c91aa7c212527c41145f7afb18748219205abc"
+  },
+  {
+    "id": "XLU",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "5b5fbb9c1a3c6dceb919c645c526a6128368b571b52ca4c7a04a70428612cd90",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=631152000&period2=1797334874&interval=1d",
+    "retrieved": "2026-12-15T11:41:14.967613+00:00",
+    "raw_sha256": "b511166175e9a0f94f7d0fb1c9a2831e62e4899dbf8345dd9bbd54c438d65bfc"
+  },
+  {
+    "id": "XLV",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "7f2185c9f70f102b641d01f0fdc1e730141584f68730a70e8265e0d29c46e81f",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=631152000&period2=1797334874&interval=1d",
+    "retrieved": "2026-12-15T11:41:15.109970+00:00",
+    "raw_sha256": "0a2c78c9b31e8d3f3870150ea44e7fd27c0f40dd518d3c8d2bc7c8d6d9f7df93"
+  },
+  {
+    "id": "XLK",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "f3bffb6c630d49117cf477213ca3917aed7618eca3f41718cfca76539a4717df",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=631152000&period2=1797334874&interval=1d",
+    "retrieved": "2026-12-15T11:41:15.117572+00:00",
+    "raw_sha256": "6f28efa125a8bb086ba5758eee0d4ecbb6bd7ceafe1c3f4e55c71cf9e21ec4b9"
+  },
+  {
+    "id": "XLE",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "00f2b48ec7ef99d04e689ebaa02e1abbc91fba10e3a6d2dcf7ea605e248ab6fc",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=631152000&period2=1797334874&interval=1d",
+    "retrieved": "2026-12-15T11:41:14.808316+00:00",
+    "raw_sha256": "020dd2b1811124f9dd88324d66f0e8bf54581425abeeb3874f88b14c878ffdfe"
+  },
+  {
+    "id": "XLY",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "5e73e5763e167932a58ad7b7b5062421d5119536e88f7fb1b12898f7ff25bc6f",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=631152000&period2=1797334874&interval=1d",
+    "retrieved": "2026-12-15T11:41:15.316857+00:00",
+    "raw_sha256": "f2ef086aeaeac7d118a239ee2d3dbdea65b762cf6f29bbd3e6c08cd09f226942"
+  },
+  {
+    "id": "XLB",
+    "first": "1998-12-22",
+    "last": "2026-12-14",
+    "rows": 7037,
+    "candidate_gaps": 263,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "3f0c48edea9ed0eaeaa939cdff76c8d083377e0a4ec1d0500a2a2050537eca74",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=631152000&period2=1797334874&interval=1d",
+    "retrieved": "2026-12-15T11:41:15.502194+00:00",
+    "raw_sha256": "342689fdfa50930a4c7315c4e581b8c9a98337cc24bfc4238b773abdbf39ba87"
+  },
+  {
+    "id": "XLRE",
+    "first": "2015-10-08",
+    "last": "2026-12-14",
+    "rows": 2812,
+    "candidate_gaps": 106,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "83523530dc7a768f9e34d80cb20a582ba5388dcef0125c39c143d57be38bd9e3",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:15.684820+00:00",
+    "raw_sha256": "10b3dcb3507dec2fd5277061163b13006db228fa767e5c57e9f9eafc7f3579ac"
+  },
+  {
+    "id": "XLC",
+    "first": "2018-06-19",
+    "last": "2026-12-14",
+    "rows": 2134,
+    "candidate_gaps": 81,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "81023be2c3124099b3b9efc6d15da2ab421a794c44ffd54971ae0b8cdf3ba230",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:15.768702+00:00",
+    "raw_sha256": "5aa42a0aed8f1ac5da45412bcb215d52d3c947e7c7cb2dba8da0641cc6d85f26"
+  },
+  {
+    "id": "CAT",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "1dfabdac45831d1b443514743e20aff47d7077e16271079a2a8e9f1af57ce481",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/CAT?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:15.768627+00:00",
+    "raw_sha256": "b8fcf4e1d332bbe19388d7fd965626694ed57b6d21a9ddefe20f011db2997dbd"
+  },
+  {
+    "id": "JPM",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "bd915916600f7f0e724b8bd9ee2bf87223a0bf4cc94dc0276e047ce2c77f88ea",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/JPM?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:16.778963+00:00",
+    "raw_sha256": "8b8a13de7630884d695e5b65c211287ff92594f631727cc3e59d052f0f16eabe"
+  },
+  {
+    "id": "MSFT",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "1257e76b6117d516447cc617280fc924393fc9b73b8fb39bdb8571aa5c72d9d0",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:16.774449+00:00",
+    "raw_sha256": "caf4ff039c156845dd0c5540189ad22ce7cab59ffc14cc39dcacc0254b4f8f25"
+  },
+  {
+    "id": "AAPL",
+    "first": "1990-01-02",
+    "last": "2026-12-14",
+    "rows": 9306,
+    "candidate_gaps": 334,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "606a05346269baec9a048e043b68e8542717fb1539b9488a2b25c49b93dcb7cd",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:16.586919+00:00",
+    "raw_sha256": "870771e60514dd39099757b8d9240a43545c8740c0273e2b2c68e21806e78a66"
+  },
+  {
+    "id": "NVDA",
+    "first": "1999-01-22",
+    "last": "2026-12-14",
+    "rows": 7017,
+    "candidate_gaps": 260,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "f361d18e174c0dc524e304cd13dde6d72b99eec4b6b6aed5e2c3b9ebdb03dfba",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:16.398975+00:00",
+    "raw_sha256": "a814f0000026829e7d4e87ee2e8a6655fc8707ed8a4ae18a1ea4ec5ba6ec4b6c"
+  },
+  {
+    "id": "LQD",
+    "first": "2002-07-30",
+    "last": "2026-12-14",
+    "rows": 6134,
+    "candidate_gaps": 226,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "62e7fdefa83a1cde00c0d8c1ad1450adee30b9052263561e2e235e79cb0c6c3c",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/LQD?period1=631152000&period2=1797334875&interval=1d",
+    "retrieved": "2026-12-15T11:41:16.228000+00:00",
+    "raw_sha256": "02a0bcaadc8c63c083bef224ddedeee7affb836903b119de6b6f07d84c4faad5"
+  },
+  {
+    "id": "HYG",
+    "first": "2007-04-11",
+    "last": "2026-12-14",
+    "rows": 4952,
+    "candidate_gaps": 182,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "6526633f7c5059e2acfa93c47cab4dbe2d1edb7137ab509afae3bfe4d4967f0b",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/HYG?period1=631152000&period2=1797334876&interval=1d",
+    "retrieved": "2026-12-15T11:41:17.308875+00:00",
+    "raw_sha256": "482894b3ba1cef1624389c3f829d804ea9fdfbdd0889944eb552e2caf02ec3d5"
+  },
+  {
+    "id": "GLD",
+    "first": "2004-11-18",
+    "last": "2026-12-14",
+    "rows": 5552,
+    "candidate_gaps": 206,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "834ba83e49c45c0a10d99ee49eb4b993547544a610f57b78ecf77fd07a04e195",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=631152000&period2=1797334876&interval=1d",
+    "retrieved": "2026-12-15T11:41:17.558826+00:00",
+    "raw_sha256": "88c0321ef285749c4295ea3d132be433c7e76e69070d3ddc315ad8e0e036e262"
+  },
+  {
+    "id": "DBC",
+    "first": "2006-02-06",
+    "last": "2026-12-14",
+    "rows": 5247,
+    "candidate_gaps": 194,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "46b75bdf7d1cef2bd2e1c4248b3362055b981fe22b2bee702e2ce39b21e80773",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=631152000&period2=1797334876&interval=1d",
+    "retrieved": "2026-12-15T11:41:17.558744+00:00",
+    "raw_sha256": "b6e01c73ff24e6ec69cec9c5c7adf86c13c4070c55291ff55f552745dcd1ef4b"
+  },
+  {
+    "id": "TLT",
+    "first": "2002-07-30",
+    "last": "2026-12-14",
+    "rows": 6134,
+    "candidate_gaps": 226,
+    "nulls": {
+      "close": 0,
+      "volume": 0,
+      "adjusted": 0
+    },
+    "sha256": "590babec432370cdb4cdcf435a9af5f3d246e96eb2b5769d7a1c7401190b3718",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=631152000&period2=1797334876&interval=1d",
+    "retrieved": "2026-12-15T11:41:17.539916+00:00",
+    "raw_sha256": "8ec6a1364c46b1ea287d2e2f84e642795c74729e0130952a4012b34b52fbdf30"
+  },
+  {
+    "id": "DX-Y.NYB",
+    "first": "1990-01-01",
+    "last": "2026-12-15",
+    "rows": 11392,
+    "candidate_gaps": 226,
+    "nulls": {
+      "close": 1976,
+      "volume": 1976
+    },
+    "sha256": "f2cadde2cedddcf523bd94ca1f25a79c887d8ff6208674ef25b3a2b4f2551913",
+    "request": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=631152000&period2=1797334876&interval=1d",
+    "retrieved": "2026-12-15T11:41:17.842270+00:00",
+    "raw_sha256": "880cbf2521eb0e946a0fe80edae8c2eebff2050fdaad103bd97ffde589dcf6eb"
+  },
+  {
+    "id": "^NYAD",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "^NYHGH",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "^NYLOW",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "^NYA200R",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "^CPC",
+    "error": "HTTP Error 404: Not Found"
+  }
+]
