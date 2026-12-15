@@ -1,0 +1,42 @@
+{
+  "RIFSPPNAAD30_N.B": {
+    "first": "1997-01-02",
+    "last": "2021-12-15",
+    "pre_cutoff": 6052,
+    "from_2003_06_02": 4447,
+    "from_2012": 2351,
+    "date_set_sha256": "78783d6802c5663d1137683d35db5c1020b27ee21a7c598b71a6eece5c0dd653"
+  },
+  "RIFSPPNA2P2D30_N.B": {
+    "first": "1997-01-02",
+    "last": "2021-12-31",
+    "pre_cutoff": 6234,
+    "from_2003_06_02": 4629,
+    "from_2012": 2487,
+    "date_set_sha256": "8f4beeb3fe8efc665e43059231dc67d13acc2a929294839ab3e3ff58b69484d8"
+  },
+  "joint": {
+    "first": "1997-01-02",
+    "last": "2021-12-15",
+    "pre_cutoff": 6040,
+    "from_2003_06_02": 4435,
+    "from_2012": 2344,
+    "date_set_sha256": "32a1c7b964bb078c5aada327c971339dfcfcb8f2b06fb36e5c6589de9e1fd468"
+  },
+  "Equity uncertainty": {
+    "first": "1985-01-01",
+    "last": "2021-12-31",
+    "pre_cutoff": 13514,
+    "from_2003_06_02": 6788,
+    "from_2012": 3653,
+    "date_set_sha256": "e21e8c7e7c2107ca1cc4aa137684f18499520ba8ca82f311205b39502bfaa519"
+  },
+  "OFR joint categories": {
+    "first": "2000-01-03",
+    "last": "2021-12-31",
+    "pre_cutoff": 5536,
+    "from_2003_06_02": 4681,
+    "from_2012": 2517,
+    "date_set_sha256": "8922cdefeddec14f2f4b7978e9abc62d955b72687bcd97f6dda56d2e2faedc66"
+  }
+}

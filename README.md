@@ -1,5 +1,6 @@
 # TSP_meffer
 
+**[Phase 2C source review and research readiness](phase2c/REPORT.md)** · [Provider rights and alternatives](phase2c/RIGHTS.md)
 **[Phase 2B probability study](phase2b/REPORT.md) · [Forecast protocol](phase2b/PROTOCOL.md)**
 
 **[Phase 2A findings](phase2a/REPORT.md) · [Preregistered protocol](phase2a/PROTOCOL.md)**

@@ -1,0 +1,13 @@
+family,setting,status,blocked_inputs,possible_train_2012,first_train_origin,precoverage,stale,possible_eval
+A,primary,rights_pending,VIX,355,2005-02-07,0,0,478
+A,source,rights_pending,VIX,355,2005-02-07,0,0,478
+A,delay,rights_pending,VIX,355,2005-02-07,0,0,477
+B,primary,rights_pending,BAA10Y|AAA10Y,355,2005-02-07,0,0,478
+B,source,rights_pending,BAA10Y|AAA10Y,355,2005-02-07,0,0,478
+B,delay,rights_pending,BAA10Y|AAA10Y,355,2005-02-07,0,0,477
+C,primary,rights_pending,VIX|BAA10Y|AAA10Y,355,2005-02-07,0,0,478
+C,source,rights_pending,VIX|BAA10Y|AAA10Y,355,2005-02-07,0,0,478
+C,delay,rights_pending,VIX|BAA10Y|AAA10Y,355,2005-02-07,0,0,477
+D,primary,rights_pending,VIX|VIX3M,114,2009-09-21,246,0,478
+D,source,rights_pending,VIX|VIX3M,113,2009-09-28,247,0,478
+D,delay,rights_pending,VIX|VIX3M,114,2009-09-21,246,0,477
