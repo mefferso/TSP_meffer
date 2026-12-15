@@ -35,7 +35,7 @@ def development(p, cutoff=LOCK):
     return result
 
 
-def weights(w):
+def _proportions(w):
     w = np.asarray(w, float)
     if (
         w.shape != (4,)
@@ -44,6 +44,22 @@ def weights(w):
     ):
         raise ValueError("allocation")
     return w
+
+
+def weights(w):
+    w = _proportions(w)
+    if not np.allclose(w * 100, np.rint(w * 100), rtol=0, atol=1e-9):
+        raise ValueError("whole percentages required")
+    return w
+
+
+def rounded_percentages(w):
+    """Strategy utility returning integer percentages. Ties favor C, S, I, G."""
+    raw = _proportions(w) * 100
+    base = np.floor(raw).astype(int)
+    order = np.argsort(-np.round(raw - base, 10), kind="stable")
+    base[order[: 100 - base.sum()]] += 1
+    return base
 
 
 def allowed(day, count, current, target):
@@ -131,7 +147,14 @@ def metrics(log):
     }
 
 
+def positive(value):
+    if isinstance(value, bool) or not isinstance(value, (int, np.integer)) or value < 1:
+        raise ValueError("positive integer required")
+    return int(value)
+
+
 def features(p, average, momentum):
+    average, momentum = positive(average), positive(momentum)
     require_development(p.index)
     return pd.DataFrame(
         {
@@ -142,6 +165,11 @@ def features(p, average, momentum):
 
 
 def run(p, c):
+    positive(c["average"])
+    positive(c["momentum"])
+    if "election" not in c:
+        raise ValueError("explicit contribution election required")
+    election = weights(c["election"])
     p = development(p, c["holdout"])
     f = features(p, c["average"], c["momentum"])
     sample = p.loc[c["start"] :]
@@ -167,7 +195,13 @@ def run(p, c):
     results = {}
     for name, (initial, orders) in plans.items():
         log = simulate(
-            sample, initial, orders, c["delay"], c["capital"], c["monthly"], initial
+            sample,
+            initial,
+            orders,
+            c["delay"],
+            c["capital"],
+            c["monthly"],
+            election=election,
         )
         log.to_csv(CACHE / f"log-{name}.csv")
         results[name] = metrics(log)

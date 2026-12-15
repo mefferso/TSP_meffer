@@ -4,6 +4,7 @@
   "delay": 1,
   "capital": 10000,
   "monthly": 0,
+  "election": [0,0,0,1],
   "mixed": [0.6,0.2,0.2,0],
   "average": 200,
   "momentum": 252
