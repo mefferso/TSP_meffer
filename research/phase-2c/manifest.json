@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "1bc0a0f4c8a6e9088b7a3980c9f2ff2b754284ac",
+  "scope": {
+    "responsible": "Dom",
+    "datasets": "equity volatility, equity breadth, sectors, weighting",
+    "separate_lane": "Muse: credit, macroeconomics, rates and liquidity",
+    "coordination": "scope handoff documented; no message sent or joint results assumed"
+  },
+  "cutoff_exclusive": "2022-01-01",
+  "availability_policy": {
+    "timezone": "America/New_York",
+    "market_date": "observation, not publication",
+    "volatility_decision": "Only previous valid exchange session close or earlier when supported by actual publication receipt; with daily dates only, default strictly earlier market session; extra separate session stress",
+    "expiry": "No substitution for a missing immediate prior source session, no forward-fill; specific allowlisted market/TSP calendar differences",
+    "target": "Follow approved runner separately; a posting session for forecast origin and its next posted NAV for entry; no same-row close or post-cutoff observation in a feature",
+    "coverage_method": "exact-date intersection with pinned development TSP calendar; not count of ready-to-score rows"
+  },
+  "closed_session_exclusions": [
+    {
+      "sources": [
+        "VIX",
+        "VIXCLS"
+      ],
+      "date": "2004-06-11",
+      "reason": "Cboe closure; archive close repeats previous session, not a fresh observation",
+      "official": "https://cdn.cboe.com/resources/regulation/circulars/regulatory/RG04-69.pdf"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "VIX",
+      "rank": 1,
+      "status": "QC_pass_conditional",
+      "source_ids": [
+        "VIX",
+        "VIXCLS"
+      ],
+      "first_contemporaneous": "2003-09-22",
+      "unit": "annualized implied volatility percentage points, 30 calendar days",
+      "gates": [
+        "exclude reconstructed rows, closed-session row",
+        "freeze revision and acquisition snapshot",
+        "explicit rights and historical availability policy"
+      ]
+    },
+    {
+      "id": "TERM",
+      "rank": 2,
+      "status": "QC_pass_conditional",
+      "source_ids": [
+        "VIX",
+        "VIX3M",
+        "VXVCLS"
+      ],
+      "index_launch_vix3m": "2007-11-12",
+      "minimum_primary_common_date": "2009-09-18",
+      "formula": "log(VIX/VIX3M), same valid exchange session, positive is inverted",
+      "unit": "dimensionless",
+      "gates": [
+        "prespecify common-window level-only comparator",
+        "no vendor splice; 2007–09 FRED-only segment separate bridge candidate",
+        "verify historical publication, charter and rights"
+      ]
+    },
+    {
+      "id": "SECTOR",
+      "rank": 3,
+      "status": "conditional_research_proxy_only",
+      "source_ids": [
+        "French49",
+        "XLF",
+        "XLI",
+        "XLP",
+        "XLU",
+        "SPY"
+      ],
+      "unit": "French file daily percent returns; issuer data USD NAV/share (not return)",
+      "gates": [
+        "French retrospective revision timing not cleared; issuer NAV alone lacks splits and distribution chain",
+        "reconcile point-in-time corporate actions, publish timestamps and license before live-style use"
+      ]
+    },
+    {
+      "id": "EQUAL_CAP",
+      "rank": 4,
+      "status": "hold",
+      "source_ids": [
+        "SPY"
+      ],
+      "index_launch": "2003-01-08",
+      "rsp_inception": "2003-04-24",
+      "rsp_reorganization": "2018-04-06",
+      "gates": [
+        "obtain licensed same-family total-return indices or paired ETF total returns verified against issuer distributions",
+        "not an advances/declines measure"
+      ]
+    },
+    {
+      "id": "VRP",
+      "rank": 5,
+      "status": "components_only",
+      "source_ids": [
+        "VIX",
+        "SP500"
+      ],
+      "unit": "annualized decimal variance",
+      "formula": "(VIX/100)^2 minus strictly ex-ante expected physical variance for matching calendar horizon; trailing RV is proxy only",
+      "gates": [
+        "licensed full-development SPX price or intraday history, forecast of physical variance with train-only estimation",
+        "short FRED price series not an adequate default"
+      ]
+    },
+    {
+      "id": "BREADTH",
+      "rank": 6,
+      "status": "hold",
+      "source_ids": [],
+      "gates": [
+        "licensed historical exchange advance/decline with universe and actual publication times or point-in-time security membership and delisting-aware inputs",
+        "Yahoo catalog breadth endpoints failed; no historical exchange source acquired"
+      ]
+    }
+  ],
+  "rights": {
+    "Cboe": "https://www.cboe.com/terms/",
+    "FRED": "https://fred.stlouisfed.org/legal/",
+    "French": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+    "raw_data_redistributed": false,
+    "availability_rights_verified_for_live_scoring": false
+  },
+  "forecasting_performed": false,
+  "qc": {
+    "qc_run_at_utc": "2026-12-15T12:42:00.889539+00:00",
+    "from": "2003-06-02",
+    "through": "2021-12-31",
+    "development_nav_sha256": "aa9dfd29c2c48baf01bd4446b889608ec2186cc912c7a0116763b332c0012074",
+    "sources": {
+      "VIX": {
+        "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "raw_payload_sha256": "ef29b9d4ead0c64ba0455f533ae6e57c2a49115a3c2698030f9c385465cee487",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:42:06.010776+00:00",
+        "development_rows": 4682,
+        "complete_rows": 4682,
+        "first_complete": "2003-06-02",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "close": 0
+        },
+        "expected_tsp_sessions_in_source_span": 4645,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 37,
+        "development_sha256": "eae5536559577110e74aad603045875669f94b72128218bd148113f5f2d52f42"
+      },
+      "VIX3M": {
+        "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+        "raw_payload_sha256": "07fa2ab3c02feb1ed983c08def7f85fb76b2be2ba7d704d109c6b270241b64a4",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:42:12.541191+00:00",
+        "development_rows": 3094,
+        "complete_rows": 3094,
+        "first_complete": "2009-09-18",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "close": 0
+        },
+        "expected_tsp_sessions_in_source_span": 3069,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 25,
+        "development_sha256": "348af4ca301576a1aff07853cc8b28f29d0637b378c915b8217077f4c9ec1f2c"
+      },
+      "VIXCLS": {
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2003-06-02&coed=2021-12-31",
+        "raw_payload_sha256": "16cc5ebc9a432a689013ab2463ab79ea20b7cca81e433c33d2d9f46dbd5eca2f",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:42:22.751444+00:00",
+        "development_rows": 4850,
+        "complete_rows": 4682,
+        "first_complete": "2003-06-02",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "close": 168
+        },
+        "expected_tsp_sessions_in_source_span": 4645,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 37,
+        "development_sha256": "269343f6e0e21db832927e8c97a6c9fa51590c20f38460e24d13ab273355d823"
+      },
+      "VXVCLS": {
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VXVCLS&cosd=2003-06-02&coed=2021-12-31",
+        "raw_payload_sha256": "2b984c72b428f1297bf815bfafe87ec95c8a0ccd72cca22cae66e29990849895",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:42:35.079620+00:00",
+        "development_rows": 3674,
+        "complete_rows": 3545,
+        "first_complete": "2007-12-04",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "close": 129
+        },
+        "expected_tsp_sessions_in_source_span": 3518,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 27,
+        "development_sha256": "2d744fe0f96cac573654904bfe1c8b4d4f71051d0fdf0de2e17259e249f9a586"
+      },
+      "SP500": {
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2003-06-02&coed=2021-12-31",
+        "raw_payload_sha256": "d9b02e11bcd82cf497111cbf2397deaa4712675a6fb574c8147cb7b0eeb393e6",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:42:48.793881+00:00",
+        "development_rows": 1320,
+        "complete_rows": 1273,
+        "first_complete": "2016-12-12",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "close": 47
+        },
+        "expected_tsp_sessions_in_source_span": 1264,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 9,
+        "development_sha256": "0bc27e06bfa1f5d73f020c34b299c107df0f11afe3f23786b21906253059a4d7"
+      },
+      "French49": {
+        "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_Daily_CSV.zip",
+        "raw_payload_sha256": "40f34cf571d1f6ae4aed9474ef4445adfdd06a34f6bd826b5830853d50d68353",
+        "build_note": "This file was created using the 202610 CRSP database.",
+        "fetched_at_utc": "2026-12-15T12:42:54.278476+00:00",
+        "development_rows": 4681,
+        "complete_rows": 4681,
+        "first_complete": "2003-06-02",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "Banks": 0,
+          "Fin": 0,
+          "Chips": 0,
+          "Mach": 0,
+          "Food": 0,
+          "Util": 0
+        },
+        "expected_tsp_sessions_in_source_span": 4645,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 36,
+        "development_sha256": "76bc978fea227e00005b078ea2aac5dc3a87a811b41bf8ce15408c0c62310189"
+      },
+      "XLF": {
+        "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-xlf.xlsx",
+        "raw_payload_sha256": "4bcecdd3fa8c99c2098333b901339b0c80ae8d2733896dd7364a333d09464507",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:43:02.643834+00:00",
+        "development_rows": 4557,
+        "complete_rows": 4557,
+        "first_complete": "2003-12-01",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "nav": 0
+        },
+        "expected_tsp_sessions_in_source_span": 4520,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 37,
+        "development_sha256": "cf154fcb5d15bd76050214dcf163bd4bcffe53d645c626a279c64730fdbc4d42"
+      },
+      "XLI": {
+        "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-xli.xlsx",
+        "raw_payload_sha256": "51ed2c8ffab4ad61158cbff7bd914f3e60b7cc26d9123c1dc55e505ddddd65a2",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:43:07.424419+00:00",
+        "development_rows": 4557,
+        "complete_rows": 4557,
+        "first_complete": "2003-12-01",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "nav": 0
+        },
+        "expected_tsp_sessions_in_source_span": 4520,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 37,
+        "development_sha256": "ef907cee10913b5957c7bf14f07420b5f17fc404dd184a66e0721aafaae5a4c6"
+      },
+      "XLP": {
+        "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-xlp.xlsx",
+        "raw_payload_sha256": "9bc94f5e047fa22d2d8559982043944cf489909fd687a473019b80aae5669b29",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:43:14.558434+00:00",
+        "development_rows": 4557,
+        "complete_rows": 4557,
+        "first_complete": "2003-12-01",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "nav": 0
+        },
+        "expected_tsp_sessions_in_source_span": 4520,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 37,
+        "development_sha256": "d62dd854b020d7fd791d3951743bd611f04aa1cdf9ddbee55cb3eae57b48680b"
+      },
+      "XLU": {
+        "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-xlu.xlsx",
+        "raw_payload_sha256": "e941d84ac8ad7b19d056421f27dc3a3ab3865e231b136acc9b4f7661c7b2a3f3",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:43:19.024047+00:00",
+        "development_rows": 4557,
+        "complete_rows": 4557,
+        "first_complete": "2003-12-01",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "nav": 0
+        },
+        "expected_tsp_sessions_in_source_span": 4520,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 37,
+        "development_sha256": "693c9d2501fc9d87da3300cb45d2d863c693a854c4ee0d3748a5095a2b395588"
+      },
+      "SPY": {
+        "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-spy.xlsx",
+        "raw_payload_sha256": "e4e7275fb6e3a28794ef079c2f5ddd073f62ce57e579e1c79b00db4499bdea3c",
+        "build_note": null,
+        "fetched_at_utc": "2026-12-15T12:43:22.498763+00:00",
+        "development_rows": 4557,
+        "complete_rows": 4557,
+        "first_complete": "2003-12-01",
+        "last_complete": "2021-12-31",
+        "nulls": {
+          "nav": 0
+        },
+        "expected_tsp_sessions_in_source_span": 4520,
+        "unmatched_tsp_sessions": [],
+        "source_rows_on_nontsp_sessions_in_nav_span": 37,
+        "development_sha256": "85b0953d47a9557e5a24b525bc0b9c822343a31d2b90249f331938762db0f9b4"
+      }
+    },
+    "cross_checks": {
+      "VIX": {
+        "rows": 4682,
+        "mismatches_over_0_005_vol_points": 0,
+        "max_abs_vol_points": 0
+      },
+      "VIX3M": {
+        "rows": 3094,
+        "mismatches_over_0_005_vol_points": 0,
+        "max_abs_vol_points": 0
+      }
+    },
+    "joint_cboe_source_rows": 3094,
+    "joint_cboe_tsp_session_overlap": 3069,
+    "early_fred_vxv_rows": 451,
+    "early_fred_first": "2007-12-04",
+    "early_fred_last": "2009-09-17"
+  }
+}
