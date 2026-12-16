@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "cutoff": "2021-12-31",
+  "dataset": "Domestic bank SLOOS C&I loan approval standards, small minus large/middle-market",
+  "scope": "Data preparation only, no prediction or financial outcome access",
+  "index_url": "https://www.federalreserve.gov/data/sloos.htm",
+  "index_retrieved_sha256": "6f83024deb7eb8ff3efe3349af4d685fc1864a1b1fbac97bd9bfdc00cdfcd993",
+  "board_rights": "https://www.federalreserve.gov/disclaimer.htm",
+  "sdmx_url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=SLOOS&filetype=zip",
+  "sdmx_sha256": "f52f43bbb0631d5d3a8d48ea654db66dd83d129b5f775e013f6d1459b64af639",
+  "sdmx_provider_prepared": "2026-10-29T15:18:29",
+  "sdmx_series": [
+    "SUBLPDCISS_N.Q",
+    "SUBLPDCILS_N.Q"
+  ],
+  "calendar_dates_sha256": "dae534d1616b5a57ea0ac5561c5e2b7e83bbf1453bdd6c6c4be0ef5f394b2a9f",
+  "calendar_span": [
+    "2003-06-02",
+    "2021-12-31"
+  ],
+  "calendar_count": 4645,
+  "release_classification_counts": {
+    "release_cover_verified": 67,
+    "archive_value_footer_clock_proxy": 30,
+    "separate_question_not_joint_comparator": 2,
+    "archived_revision_not_first_vintage": 1,
+    "special_not_quarterly": 3
+  },
+  "clock_counts": {
+    "strict": 67,
+    "sensitivity_only": 7
+  },
+  "defining_release_field": "for release at (official cover); otherwise archive footer date/time proxy, not first-publication proof",
+  "results": {
+    "releases.csv": "fd1b66d8ca989977a902dd5ef1d6af648b23a1523dae746c62dc030b05096949",
+    "early_1997_vintage.csv": "9d53112ae10c7a5f61b9f95156a66a5f36e9e2f4ae73ec2832d3da9da889662f",
+    "posting_clock.csv": "ac73ef8a1f1a58ee30e37784adfdbc2dc1dcaf6353e3a68758771ea88ee7635d"
+  }
+}
