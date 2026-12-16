@@ -1,0 +1,12 @@
+kind,h,alpha,p,primary,support,margin,inference,calibration,magnitude,deletion,stress,advance,holm
+event,20,0.004545454545454546,0.1103,True,True,False,False,False,True,False,True,False,0.7721
+positive,20,0.004545454545454546,0.0809,True,True,False,False,False,True,True,False,False,0.6472
+mean,20,0.004545454545454546,0.2812,True,True,False,False,True,False,True,False,False,1.0
+dist,20,0.004545454545454546,0.06295,True,True,False,False,True,True,True,False,False,0.5665500000000001
+positive,5,0.004545454545454546,0.2171,False,True,False,False,False,True,True,False,False,1.0
+mean,5,0.004545454545454546,0.45495,False,True,False,False,True,False,True,False,False,1.0
+dist,5,0.004545454545454546,0.82925,False,True,False,False,True,True,True,False,False,1.0
+positive,60,0.004545454545454546,0.0325,False,False,False,False,False,True,True,False,False,0.325
+mean,60,0.004545454545454546,0.20695,False,False,False,False,True,False,True,False,False,1.0
+dist,60,0.004545454545454546,0.00915,False,False,False,False,True,True,True,False,False,0.10065
+curve,20,0.004545454545454546,0.2128,True,True,False,False,False,True,True,False,False,1.0
