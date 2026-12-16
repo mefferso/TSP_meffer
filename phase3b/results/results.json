@@ -1,0 +1,765 @@
+{
+  "provenance": {
+    "protocol_commit": "337aa69ae50a7a20be08300544f782bfa0e219f9",
+    "planning_commit": "58d516ffe1ac00a29d83c15177913172a18621dc",
+    "implementation_commit": "0b2265adde5440455b75c6430a039420b73466af",
+    "development_sha256": "aa9dfd29c2c48baf01bd4446b889608ec2186cc912c7a0116763b332c0012074",
+    "development_dates": [
+      "2003-06-02",
+      "2021-12-31"
+    ],
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    },
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m phase3b.run <new-output-dir>",
+    "cagr_correction": {
+      "issue": "https://github.com/mefferso/TSP_meffer/issues/14",
+      "original_receipt_commit": "fe86195f69cc3eaf35b9ec16e142fbe72f621503",
+      "method": "(closing wealth / opening wealth) ** (365.2425 / elapsed calendar days) - 1",
+      "primary_dates": [
+        "2007-12-31",
+        "2021-12-31"
+      ],
+      "initialization_dates": [
+        "2005-01-03",
+        "2007-12-31"
+      ]
+    }
+  },
+  "prediction": {
+    "clocks": {
+      "primary": {
+        "regimes": {
+          "nonpositive": {
+            "n": 194,
+            "frequency": 0.26721763085399447,
+            "mean_c": 0.009759844832357763,
+            "mean_s": 0.012020046606179039,
+            "mean_spread": -0.002260201773821279
+          },
+          "positive": {
+            "n": 532,
+            "frequency": 0.7327823691460055,
+            "mean_c": 0.009607616298096084,
+            "mean_s": 0.009825840311286395,
+            "mean_spread": -0.0002182240131903099
+          }
+        },
+        "interaction": -0.002041977760630969,
+        "dates": {
+          "origin": [
+            "2008-01-07",
+            "2021-11-29"
+          ],
+          "entry": [
+            "2008-01-08",
+            "2021-11-30"
+          ],
+          "maturity": [
+            "2008-02-06",
+            "2021-12-29"
+          ]
+        }
+      },
+      "extra_session": {
+        "regimes": {
+          "nonpositive": {
+            "n": 194,
+            "frequency": 0.26721763085399447,
+            "mean_c": 0.009460907904179219,
+            "mean_s": 0.011503705749911752,
+            "mean_spread": -0.002042797845732535
+          },
+          "positive": {
+            "n": 532,
+            "frequency": 0.7327823691460055,
+            "mean_c": 0.009778882106840065,
+            "mean_s": 0.01028661834815935,
+            "mean_spread": -0.0005077362413192817
+          }
+        },
+        "interaction": -0.0015350616044132533,
+        "dates": {
+          "origin": [
+            "2008-01-07",
+            "2021-11-29"
+          ],
+          "entry": [
+            "2008-01-09",
+            "2021-12-01"
+          ],
+          "maturity": [
+            "2008-02-07",
+            "2021-12-30"
+          ]
+        }
+      }
+    },
+    "support": {
+      "nonpositive": {
+        "nominal": 194,
+        "disjoint": 45,
+        "runs": 31,
+        "run_durations_weeks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          6,
+          6,
+          10,
+          10,
+          12,
+          14,
+          14,
+          15,
+          15,
+          16,
+          44
+        ],
+        "longest_run_weeks": 44,
+        "disjoint_runs": 22,
+        "disjoint_origin_years": [
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2015,
+          2016,
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "largest_nominal_run_share": 0.2268041237113402,
+        "largest_disjoint_run_share": 0.2
+      },
+      "positive": {
+        "nominal": 532,
+        "disjoint": 108,
+        "runs": 31,
+        "run_durations_weeks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          12,
+          14,
+          14,
+          15,
+          19,
+          20,
+          20,
+          23,
+          29,
+          32,
+          35,
+          39,
+          56,
+          69,
+          70
+        ],
+        "longest_run_weeks": 70,
+        "disjoint_runs": 24,
+        "disjoint_origin_years": [
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "largest_nominal_run_share": 0.13157894736842105,
+        "largest_disjoint_run_share": 0.12962962962962962
+      }
+    },
+    "greedy": {
+      "regimes": {
+        "nonpositive": {
+          "n": 45,
+          "frequency": 0.29411764705882354,
+          "mean_c": 0.010628028244817999,
+          "mean_s": 0.01400614088649099,
+          "mean_spread": -0.003378112641672991
+        },
+        "positive": {
+          "n": 108,
+          "frequency": 0.7058823529411765,
+          "mean_c": 0.009698489312681682,
+          "mean_s": 0.009103180566130383,
+          "mean_spread": 0.0005953087465512993
+        }
+      },
+      "interaction": -0.003973421388224291
+    },
+    "fixed_origin": {
+      "regimes": {
+        "nonpositive": {
+          "n": 39,
+          "frequency": 0.2671232876712329,
+          "mean_c": 0.01048925127931049,
+          "mean_s": 0.012667344342634433,
+          "mean_spread": -0.0021780930633239436
+        },
+        "positive": {
+          "n": 107,
+          "frequency": 0.7328767123287672,
+          "mean_c": 0.010983687462257906,
+          "mean_s": 0.011800333845933002,
+          "mean_spread": -0.0008166463836750972
+        }
+      },
+      "interaction": -0.0013614466796488464
+    },
+    "influence_year": {
+      "deletions": {
+        "2008": -0.0029066585671165936,
+        "2009": -0.0014729048512222966,
+        "2010": -0.0032753755727175714,
+        "2011": -0.0030665420814822777,
+        "2012": -0.0027031013068144296,
+        "2013": -0.002337016363502409,
+        "2014": -0.0015550701866720415,
+        "2015": -0.003592817150808673,
+        "2016": -0.0007711469540069955,
+        "2017": -0.0016495938017224397,
+        "2018": -0.0013880180694471362,
+        "2019": -0.0014129542176308733,
+        "2020": -0.0017828427771140855,
+        "2021": -0.0007228110201195881
+      },
+      "range": [
+        -0.003592817150808673,
+        -0.0007228110201195881
+      ],
+      "all_defined": true,
+      "most_influential": 2015
+    },
+    "influence_run": {
+      "range": [
+        -0.003307305614951174,
+        -0.0007288422093681933
+      ],
+      "all_defined": true
+    },
+    "bootstrap": {
+      "26_week": {
+        "bounds": [
+          -0.008997006347185156,
+          0.0057547980307331575
+        ],
+        "valid_draws": 19999,
+        "valid_fraction": 1.0,
+        "draws": 19999
+      },
+      "52_week": {
+        "bounds": [
+          -0.008913152685737221,
+          0.004847814517225097
+        ],
+        "valid_draws": 19999,
+        "valid_fraction": 1.0,
+        "draws": 19999
+      }
+    },
+    "gates": {
+      "disjoint_windows": true,
+      "distinct_runs": true,
+      "distinct_years": true,
+      "run_concentration": true,
+      "bootstrap_defined": true,
+      "interaction_floor": false,
+      "26_week_lower_positive": false,
+      "52_week_lower_positive": false,
+      "fixed_origin_positive": false,
+      "all_year_deletions_positive": false,
+      "all_run_deletions_positive": false,
+      "extra_delay_positive": false
+    },
+    "disposition": "fail"
+  },
+  "portfolio": {
+    "primary": {
+      "matched_annual_s_targets": {
+        "2005": 0.5,
+        "2006": 0.53,
+        "2007": 0.55,
+        "2008": 0.55,
+        "2009": 0.52,
+        "2010": 0.53,
+        "2011": 0.53,
+        "2012": 0.53,
+        "2013": 0.53,
+        "2014": 0.54,
+        "2015": 0.54,
+        "2016": 0.54,
+        "2017": 0.54,
+        "2018": 0.55,
+        "2019": 0.54,
+        "2020": 0.54,
+        "2021": 0.54
+      },
+      "initialization": {
+        "tilt": {
+          "cagr": 0.10048805177296494,
+          "max_drawdown": -0.10347615085936912,
+          "terminal_rebased_wealth": 13314.706388278535,
+          "actual_terminal_wealth": 13314.706388278533,
+          "net_return": 0.33147063882785344,
+          "rally_capture": 1.002337853530599,
+          "rally_months": 23,
+          "mean_opening_s": 0.5541254072031513,
+          "submitted": 36,
+          "filled": 36,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": 1.0,
+          "one_way_turnover": 1.7629003721195593
+        },
+        "monthly_50_50": {
+          "cagr": 0.0999975236061279,
+          "max_drawdown": -0.10264614698980701,
+          "terminal_rebased_wealth": 13296.970255293349,
+          "actual_terminal_wealth": 13296.970255293347,
+          "net_return": 0.3296970255293348,
+          "rally_capture": 1.0,
+          "rally_months": 23,
+          "mean_opening_s": 0.49942480589046884,
+          "submitted": 36,
+          "filled": 36,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": 1.0,
+          "one_way_turnover": 0.10389739781754764
+        },
+        "exposure_match": {
+          "cagr": 0.0998899777615534,
+          "max_drawdown": -0.10351285266519239,
+          "terminal_rebased_wealth": 13293.08379968687,
+          "actual_terminal_wealth": 13293.083799686872,
+          "net_return": 0.3293083799686871,
+          "rally_capture": 1.0048074280286365,
+          "rally_months": 23,
+          "mean_opening_s": 0.5259640659692052,
+          "submitted": 36,
+          "filled": 36,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": 1.0,
+          "one_way_turnover": 0.1529558061008101
+        },
+        "c_buy_hold": {
+          "cagr": 0.08967573635525494,
+          "max_drawdown": -0.09903244166192415,
+          "terminal_rebased_wealth": 12927.400468384078,
+          "actual_terminal_wealth": 12927.400468384078,
+          "net_return": 0.2927400468384078,
+          "rally_capture": 0.8214317082554661,
+          "rally_months": 23,
+          "mean_opening_s": 0.0,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        },
+        "s_buy_hold": {
+          "cagr": 0.10963366674526664,
+          "max_drawdown": -0.11877394636015393,
+          "terminal_rebased_wealth": 13648.275862068947,
+          "actual_terminal_wealth": 13648.27586206895,
+          "net_return": 0.3648275862068948,
+          "rally_capture": 1.189481745356287,
+          "rally_months": 23,
+          "mean_opening_s": 1.0000000000000053,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        }
+      },
+      "primary": {
+        "tilt": {
+          "cagr": 0.11040419859943107,
+          "max_drawdown": -0.5284790459640742,
+          "terminal_rebased_wealth": 43332.19310287913,
+          "actual_terminal_wealth": 57695.542832502375,
+          "net_return": 3.3332193102879133,
+          "rally_capture": 0.9929922105891875,
+          "rally_months": 114,
+          "mean_opening_s": 0.5458827580732238,
+          "submitted": 168,
+          "filled": 168,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": 1.0,
+          "one_way_turnover": 6.897608741961754
+        },
+        "monthly_50_50": {
+          "cagr": 0.11037166447439839,
+          "max_drawdown": -0.5329555902657186,
+          "terminal_rebased_wealth": 43314.41991201999,
+          "actual_terminal_wealth": 57595.05531954157,
+          "net_return": 3.3314419912019995,
+          "rally_capture": 1.0,
+          "rally_months": 114,
+          "mean_opening_s": 0.4997750008098269,
+          "submitted": 168,
+          "filled": 168,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": 1.0,
+          "one_way_turnover": 0.72498383823471
+        },
+        "exposure_match": {
+          "cagr": 0.11001874351374097,
+          "max_drawdown": -0.5335999293856112,
+          "terminal_rebased_wealth": 43122.05588277367,
+          "actual_terminal_wealth": 57322.51024644906,
+          "net_return": 3.312205588277367,
+          "rally_capture": 1.019935052621858,
+          "rally_months": 114,
+          "mean_opening_s": 0.5369276816140183,
+          "submitted": 168,
+          "filled": 168,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": 1.0,
+          "one_way_turnover": 0.7640125744166218
+        },
+        "c_buy_hold": {
+          "cagr": 0.11061269826149212,
+          "max_drawdown": -0.5249214975845413,
+          "terminal_rebased_wealth": 43446.25603864732,
+          "actual_terminal_wealth": 56164.715066354394,
+          "net_return": 3.344625603864732,
+          "rally_capture": 0.7421422890458522,
+          "rally_months": 114,
+          "mean_opening_s": 0.0,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        },
+        "s_buy_hold": {
+          "cagr": 0.10823749880891476,
+          "max_drawdown": -0.5486503984063744,
+          "terminal_rebased_wealth": 42163.21374431501,
+          "actual_terminal_wealth": 57545.51724137884,
+          "net_return": 3.2163213744315016,
+          "rally_capture": 1.3248571350315688,
+          "rally_months": 114,
+          "mean_opening_s": 1.0000000000000149,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        }
+      },
+      "mean_s_exposure_gap": 0.008955076459205569
+    },
+    "extra_session": {
+      "matched_annual_s_targets": {
+        "2005": 0.5,
+        "2006": 0.53,
+        "2007": 0.55,
+        "2008": 0.55,
+        "2009": 0.53,
+        "2010": 0.53,
+        "2011": 0.53,
+        "2012": 0.53,
+        "2013": 0.53,
+        "2014": 0.54,
+        "2015": 0.54,
+        "2016": 0.54,
+        "2017": 0.54,
+        "2018": 0.55,
+        "2019": 0.54,
+        "2020": 0.54,
+        "2021": 0.54
+      },
+      "initialization": {
+        "tilt": {
+          "cagr": 0.10091545977537009,
+          "max_drawdown": -0.10383893820442458,
+          "terminal_rebased_wealth": 13330.17310185296,
+          "actual_terminal_wealth": 13330.17310185296,
+          "net_return": 0.333017310185296,
+          "rally_capture": 1.0048404709384762,
+          "rally_months": 23,
+          "mean_opening_s": 0.5543022042407975,
+          "submitted": 36,
+          "filled": 36,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 36,
+          "mean_filled_lag_sessions": 2.0,
+          "one_way_turnover": 1.7687671023762028
+        },
+        "monthly_50_50": {
+          "cagr": 0.10000601646526697,
+          "max_drawdown": -0.10265250307893425,
+          "terminal_rebased_wealth": 13297.277199597234,
+          "actual_terminal_wealth": 13297.277199597234,
+          "net_return": 0.3297277199597235,
+          "rally_capture": 1.0,
+          "rally_months": 23,
+          "mean_opening_s": 0.4997479835811832,
+          "submitted": 36,
+          "filled": 36,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 36,
+          "mean_filled_lag_sessions": 2.0,
+          "one_way_turnover": 0.10789555590006966
+        },
+        "exposure_match": {
+          "cagr": 0.09992657509623415,
+          "max_drawdown": -0.10349044125696549,
+          "terminal_rebased_wealth": 13294.40625700371,
+          "actual_terminal_wealth": 13294.406257003711,
+          "net_return": 0.329440625700371,
+          "rally_capture": 1.0049882089963857,
+          "rally_months": 23,
+          "mean_opening_s": 0.5262185742134347,
+          "submitted": 36,
+          "filled": 36,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 36,
+          "mean_filled_lag_sessions": 2.0,
+          "one_way_turnover": 0.15467817945745566
+        },
+        "c_buy_hold": {
+          "cagr": 0.08967573635525494,
+          "max_drawdown": -0.09903244166192415,
+          "terminal_rebased_wealth": 12927.400468384078,
+          "actual_terminal_wealth": 12927.400468384078,
+          "net_return": 0.2927400468384078,
+          "rally_capture": 0.8214238215168667,
+          "rally_months": 23,
+          "mean_opening_s": 0.0,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        },
+        "s_buy_hold": {
+          "cagr": 0.10963366674526664,
+          "max_drawdown": -0.11877394636015393,
+          "terminal_rebased_wealth": 13648.275862068947,
+          "actual_terminal_wealth": 13648.27586206895,
+          "net_return": 0.3648275862068948,
+          "rally_capture": 1.1894703248918708,
+          "rally_months": 23,
+          "mean_opening_s": 1.0000000000000053,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        }
+      },
+      "primary": {
+        "tilt": {
+          "cagr": 0.10980415607659588,
+          "max_drawdown": -0.5303257517945319,
+          "terminal_rebased_wealth": 43005.48042136592,
+          "actual_terminal_wealth": 57327.049834515616,
+          "net_return": 3.300548042136592,
+          "rally_capture": 0.988527413734563,
+          "rally_months": 114,
+          "mean_opening_s": 0.5459353471296582,
+          "submitted": 168,
+          "filled": 168,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 168,
+          "mean_filled_lag_sessions": 2.0,
+          "one_way_turnover": 6.926598901051631
+        },
+        "monthly_50_50": {
+          "cagr": 0.1104868226591138,
+          "max_drawdown": -0.5327866636474926,
+          "terminal_rebased_wealth": 43377.360556800406,
+          "actual_terminal_wealth": 57680.07875106504,
+          "net_return": 3.3377360556800406,
+          "rally_capture": 1.0,
+          "rally_months": 114,
+          "mean_opening_s": 0.49982940414294297,
+          "submitted": 168,
+          "filled": 168,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 168,
+          "mean_filled_lag_sessions": 2.0,
+          "one_way_turnover": 0.766125045060388
+        },
+        "exposure_match": {
+          "cagr": 0.1102075586932314,
+          "max_drawdown": -0.5334066257266235,
+          "terminal_rebased_wealth": 43224.87308242537,
+          "actual_terminal_wealth": 57464.90231651871,
+          "net_return": 3.322487308242537,
+          "rally_capture": 1.020943924784724,
+          "rally_months": 114,
+          "mean_opening_s": 0.5376987466699567,
+          "submitted": 168,
+          "filled": 168,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 168,
+          "mean_filled_lag_sessions": 2.0,
+          "one_way_turnover": 0.8053093864923021
+        },
+        "c_buy_hold": {
+          "cagr": 0.11061269826149212,
+          "max_drawdown": -0.5249214975845413,
+          "terminal_rebased_wealth": 43446.25603864732,
+          "actual_terminal_wealth": 56164.715066354394,
+          "net_return": 3.344625603864732,
+          "rally_capture": 0.7413547891601968,
+          "rally_months": 114,
+          "mean_opening_s": 0.0,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        },
+        "s_buy_hold": {
+          "cagr": 0.10823749880891476,
+          "max_drawdown": -0.5486503984063744,
+          "terminal_rebased_wealth": 42163.21374431501,
+          "actual_terminal_wealth": 57545.51724137884,
+          "net_return": 3.2163213744315016,
+          "rally_capture": 1.323451306448901,
+          "rally_months": 114,
+          "mean_opening_s": 1.0000000000000149,
+          "submitted": 0,
+          "filled": 0,
+          "blocked": 0,
+          "out_of_range": 0,
+          "no_op": 0,
+          "fills_later_than_next_session": 0,
+          "mean_filled_lag_sessions": null,
+          "one_way_turnover": 0.0
+        }
+      },
+      "mean_s_exposure_gap": 0.008236600459701537
+    },
+    "cagr_advantages": {
+      "primary": {
+        "monthly_50_50": 3.2534125032679384e-05,
+        "exposure_match": 0.0003854550856901007
+      },
+      "extra_session": {
+        "monthly_50_50": -0.0006826665825179212,
+        "exposure_match": -0.0004034026166355176
+      }
+    },
+    "annualized_log_growth": {
+      "estimate": 0.00034719069259455754,
+      "bounds": [
+        -0.003997561877013208,
+        0.004850967364343029
+      ],
+      "draws": 9999
+    },
+    "gates": {
+      "50_50_cagr_floor": false,
+      "exposure_match_positive": true,
+      "paired_lower_positive": false,
+      "drawdown": true,
+      "rally_capture": true,
+      "extra_delay_both_positive": false
+    },
+    "disposition": "fail"
+  },
+  "joint_development_screen": "does_not_pass"
+}
