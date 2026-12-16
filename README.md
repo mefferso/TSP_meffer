@@ -1,14 +1,26 @@
 # TSP_meffer
 
-**[Phase 2B probability study](phase2b/REPORT.md) · [Forecast protocol](phase2b/PROTOCOL.md)**
+**Phase 4B was inconclusive.** The five-year JST R6 dividend-yield ranking improved concordance by 0.0023 over the own-country return benchmark. The 95% calendar-block interval was −0.1014 to +0.1064 across 14 nonoverlapping windows, spanning zero and the +0.05 practical floor. The study does not advance. [Results](phase4b/RESULTS.md) · [Registered protocol](phase4b/PROTOCOL.md) · [Data attribution and licensing](phase4b/DATA.md) · [Sealed trial receipt](phase4b/results/results.json)
 
-**[Phase 2A findings](phase2a/REPORT.md) · [Preregistered protocol](phase2a/PROTOCOL.md)**
+**January 1, 2022 onward remains quarantined.** Historical TSP results through 2021 are development evidence. [Quarantine and access record](HOLDOUT.md)
 
-Phase 1 passed acceptance and merged at 0bbc20d. Phase 2A passed acceptance at 1bc0a0f. Phase 2B is restricted to forecasts on the same development artifact. Read [the quarantine and access record](HOLDOUT.md) before using data. January 1, 2022 onward remains quarantined.
+## Research record
 
-Phase 1 runs six descriptive baselines on published C, S, I and G share prices from a secondary archive. There is no strategy selection or evidence of a persistent timing advantage here.
+| Phase | Disposition | Evidence |
+| --- | --- | --- |
+| 1 and 1.5–1.6 | Descriptive baselines and completed implementation audits | Six C/S/I/G baselines established the historical comparisons. Independent audit and remediation tightened timing and data boundaries. [Baselines](results.csv) · [Acceptance evidence](ACCEPTANCE.md) |
+| 2A | Failed advancement gates | No NAV timing, sizing or rotation challenger cleared the registered comparisons. Some reduced drawdowns. [Report](phase2a/REPORT.md) |
+| 2B | Inconclusive | The augmented downside model scored worse, and 16 adverse episodes fell short of the 20 required for provisional inference. [Report](phase2b/REPORT.md) |
+| 2C | Deferred and inconclusive | The original external-predictor trials were deferred after the source-rights audit. The separate free-source funding study was inconclusive at 16 of 20 required episodes. [Rights and protocol PR #8](https://github.com/mefferso/TSP_meffer/pull/8) · [Free-source study PR #9](https://github.com/mefferso/TSP_meffer/pull/9) |
+| 2D | Data feasibility completed | Assessed extended proxy coverage, rights and timing ahead of Phase 3A. [Source audit](https://github.com/mefferso/TSP_meffer/blob/08cebd6038e8e383a164ee4a81caee9e9fca769b/research/phase-2d/REPORT.md) |
+| 3A | Failed advancement gates | None of the 11 historical proxy comparisons advanced. The downside signal remained unresolved and the confirmation budget was exhausted. [Report](phase3a/README.md) |
+| 3B | Failed advancement gates | The weekly C/S interaction was negative. The monthly tilt missed the CAGR hurdle, and its small relative gain reversed with one extra posting session. [Corrected report](phase3b/RESULTS.md) |
+| 3B prospective registry | Deferred | No tested horizon through 40 years met the joint planning requirements for precision and passing probability. [Planning receipt](phase3b/REGISTRY_PLANNING.md) |
+| 3C | Data preparation completed, forecasting deferred | Reconstructed SLOOS releases and checked TSP posting dates. A forecasting test would require a separate preregistration. [Release-vintage audit](https://github.com/mefferso/TSP_meffer/blob/f6eb50658c0027ab689a30933f01c85ad6d0b4cd/research/phase3c-sloos/README.md) |
+| 4A | Deferred at design stage | Financing-dependence research awaits source and design decisions. [Design](https://github.com/mefferso/TSP_meffer/blob/5a37bda6d6afc1927581c50fd7acbb3aa2dde1e1/research/phase4a/DESIGN.md) |
+| 4B | Inconclusive | The five-year interval spans the practical floor. Ten-year comparisons are descriptive, and R5 outcome sensitivity was unavailable. [Report](phase4b/RESULTS.md) |
 
-## Reproduce
+## Reproduce the Phase 1 baseline
 
 Use Python 3.12 on Linux or macOS in the repository root.
 
