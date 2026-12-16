@@ -1,0 +1,885 @@
+{
+  "provenance": {
+    "experiment": "JST R6 retrospective five-year valuation concordance",
+    "trials_reserved": 1,
+    "protocol_commit": "108db5a0309ac9295045e33dc439acccb704a60d",
+    "independent_protocol_acceptance": "https://github.com/mefferso/TSP_meffer/pull/15#issuecomment-7765834881",
+    "implementation_commit": "8b7bf8d73bcfdbe32035a6bd1e46f4ac1d91deb1",
+    "source_url": "https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta?t=1763503850",
+    "r6_sha256": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3",
+    "manifest_sha256": "22f7cbcc8a95246961108969a30f121e18038c3f84f12896c33e47ce55f5047c",
+    "support_sha256": "ad78d1d1b752c69b3bb2ff82a7153e916cca5aceebbcc45b9d3e75713a8e7b26",
+    "source_years": [
+      1870,
+      2020
+    ],
+    "command": "python -m phase4b.run ../phase4b-locked-source ../phase4b-locked-receipt",
+    "environment": {
+      "python": "3.12.14",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3"
+    },
+    "licence": "CC BY-NC-SA 4.0 for JST-derived aggregate material where applicable",
+    "attribution": "Jord\u00e0, Schularick and Taylor (2017), Macrofinancial History and the New Business Cycle Facts. Jord\u00e0, Knoll, Kuvshinov, Schularick and Taylor (2019), The Rate of Return on Everything, 1870\u20132015.",
+    "trials_executed": 1
+  },
+  "primary": {
+    "scheduled_calendar_windows": 14,
+    "scored_calendar_windows": 14,
+    "omitted_origins": [],
+    "nominal_matched_country_windows": 215,
+    "unordered_pairs": 1549,
+    "equal_window_means": {
+      "valuation_concordance": 0.548246991104134,
+      "own_history_concordance": 0.5459445316588174,
+      "no_ranking_concordance": 0.5,
+      "paired_difference": 0.002302459445316576
+    },
+    "windows": [
+      {
+        "origin": 1946,
+        "last_outcome_year": 1951,
+        "matched": 13,
+        "scored": true,
+        "unordered_pairs": 78,
+        "valuation_concordance": 0.32051282051282054,
+        "own_history_concordance": 0.6153846153846154,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.2948717948717949
+      },
+      {
+        "origin": 1951,
+        "last_outcome_year": 1956,
+        "matched": 14,
+        "scored": true,
+        "unordered_pairs": 91,
+        "valuation_concordance": 0.6263736263736264,
+        "own_history_concordance": 0.4945054945054945,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.13186813186813184
+      },
+      {
+        "origin": 1956,
+        "last_outcome_year": 1961,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.580952380952381,
+        "own_history_concordance": 0.7142857142857143,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.1333333333333333
+      },
+      {
+        "origin": 1961,
+        "last_outcome_year": 1966,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.65,
+        "own_history_concordance": 0.55,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.09999999999999998
+      },
+      {
+        "origin": 1966,
+        "last_outcome_year": 1971,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.5666666666666667,
+        "own_history_concordance": 0.6083333333333333,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.04166666666666663
+      },
+      {
+        "origin": 1971,
+        "last_outcome_year": 1976,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.5833333333333334,
+        "own_history_concordance": 0.675,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.09166666666666667
+      },
+      {
+        "origin": 1976,
+        "last_outcome_year": 1981,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.575,
+        "own_history_concordance": 0.5583333333333333,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.016666666666666607
+      },
+      {
+        "origin": 1981,
+        "last_outcome_year": 1986,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.6083333333333333,
+        "own_history_concordance": 0.525,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.08333333333333326
+      },
+      {
+        "origin": 1986,
+        "last_outcome_year": 1991,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.5333333333333333,
+        "own_history_concordance": 0.43333333333333335,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.09999999999999998
+      },
+      {
+        "origin": 1991,
+        "last_outcome_year": 1996,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.7047619047619048,
+        "own_history_concordance": 0.4857142857142857,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.2190476190476191
+      },
+      {
+        "origin": 1996,
+        "last_outcome_year": 2001,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.45714285714285713,
+        "own_history_concordance": 0.44761904761904764,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.00952380952380949
+      },
+      {
+        "origin": 2001,
+        "last_outcome_year": 2006,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.7523809523809524,
+        "own_history_concordance": 0.3523809523809524,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.39999999999999997
+      },
+      {
+        "origin": 2006,
+        "last_outcome_year": 2011,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.43333333333333335,
+        "own_history_concordance": 0.6333333333333333,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.19999999999999996
+      },
+      {
+        "origin": 2011,
+        "last_outcome_year": 2016,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.2833333333333333,
+        "own_history_concordance": 0.55,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.2666666666666667
+      }
+    ]
+  },
+  "uncertainty": {
+    "interval_95": [
+      -0.10143903715332288,
+      0.10638801674515955
+    ],
+    "draws": 19999,
+    "seed": 42006,
+    "scored_blocks": 7,
+    "block_window_counts": {
+      "1946": 2,
+      "1956": 2,
+      "1966": 2,
+      "1976": 2,
+      "1986": 2,
+      "1996": 2,
+      "2006": 2
+    }
+  },
+  "decision": {
+    "disposition": "inconclusive",
+    "advances": false,
+    "minimum_windows": 12,
+    "minimum_blocks": 6,
+    "support_met": true,
+    "meaningful_floor": 0.05,
+    "lower_bound_meets_floor": false,
+    "upper_bound_below_floor": false
+  },
+  "leave_one_window_out": {
+    "deletions": [
+      {
+        "omitted_origin": 1946,
+        "paired_difference": 0.025162017469709766
+      },
+      {
+        "omitted_origin": 1951,
+        "paired_difference": -0.007664130741053829
+      },
+      {
+        "omitted_origin": 1956,
+        "paired_difference": 0.012735981966751178
+      },
+      {
+        "omitted_origin": 1961,
+        "paired_difference": -0.005212735981966763
+      },
+      {
+        "omitted_origin": 1966,
+        "paired_difference": 0.005684699915469134
+      },
+      {
+        "omitted_origin": 1971,
+        "paired_difference": 0.009530853761622984
+      },
+      {
+        "omitted_origin": 1976,
+        "paired_difference": 0.0011975204282896506
+      },
+      {
+        "omitted_origin": 1981,
+        "paired_difference": -0.0039306846999154765
+      },
+      {
+        "omitted_origin": 1986,
+        "paired_difference": -0.005212735981966763
+      },
+      {
+        "omitted_origin": 1991,
+        "paired_difference": -0.014370245139475926
+      },
+      {
+        "omitted_origin": 1996,
+        "paired_difference": 0.001746970977740198
+      },
+      {
+        "omitted_origin": 2001,
+        "paired_difference": -0.02828965905888984
+      },
+      {
+        "omitted_origin": 2006,
+        "paired_difference": 0.01786418709495631
+      },
+      {
+        "omitted_origin": 2011,
+        "paired_difference": 0.022992392223161445
+      }
+    ],
+    "range": [
+      -0.02828965905888984,
+      0.025162017469709766
+    ],
+    "direction_changes": [
+      1951,
+      1961,
+      1981,
+      1986,
+      1991,
+      2001
+    ]
+  },
+  "closure_and_reconstruction": {
+    "primary_inputs_by_window": [
+      {
+        "origin": 1946,
+        "valuation": 1,
+        "benchmark": 1,
+        "outcome": 0
+      },
+      {
+        "origin": 1951,
+        "valuation": 2,
+        "benchmark": 2,
+        "outcome": 0
+      },
+      {
+        "origin": 1956,
+        "valuation": 2,
+        "benchmark": 3,
+        "outcome": 0
+      },
+      {
+        "origin": 1961,
+        "valuation": 3,
+        "benchmark": 4,
+        "outcome": 0
+      },
+      {
+        "origin": 1966,
+        "valuation": 3,
+        "benchmark": 4,
+        "outcome": 0
+      },
+      {
+        "origin": 1971,
+        "valuation": 3,
+        "benchmark": 4,
+        "outcome": 1
+      },
+      {
+        "origin": 1976,
+        "valuation": 4,
+        "benchmark": 5,
+        "outcome": 1
+      },
+      {
+        "origin": 1981,
+        "valuation": 4,
+        "benchmark": 5,
+        "outcome": 0
+      },
+      {
+        "origin": 1986,
+        "valuation": 4,
+        "benchmark": 5,
+        "outcome": 0
+      },
+      {
+        "origin": 1991,
+        "valuation": 3,
+        "benchmark": 4,
+        "outcome": 0
+      },
+      {
+        "origin": 1996,
+        "valuation": 3,
+        "benchmark": 4,
+        "outcome": 0
+      },
+      {
+        "origin": 2001,
+        "valuation": 3,
+        "benchmark": 4,
+        "outcome": 0
+      },
+      {
+        "origin": 2006,
+        "valuation": 4,
+        "benchmark": 5,
+        "outcome": 0
+      },
+      {
+        "origin": 2011,
+        "valuation": 4,
+        "benchmark": 5,
+        "outcome": 0
+      }
+    ],
+    "original_on_strict_intersection": {
+      "scheduled_calendar_windows": 14,
+      "scored_calendar_windows": 14,
+      "omitted_origins": [],
+      "nominal_matched_country_windows": 213,
+      "unordered_pairs": 1519,
+      "equal_window_means": {
+        "valuation_concordance": 0.5396585557299843,
+        "own_history_concordance": 0.5415227629513344,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.0018642072213500918
+      },
+      "windows": [
+        {
+          "origin": 1946,
+          "last_outcome_year": 1951,
+          "matched": 13,
+          "scored": true,
+          "unordered_pairs": 78,
+          "valuation_concordance": 0.32051282051282054,
+          "own_history_concordance": 0.6153846153846154,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.2948717948717949
+        },
+        {
+          "origin": 1951,
+          "last_outcome_year": 1956,
+          "matched": 14,
+          "scored": true,
+          "unordered_pairs": 91,
+          "valuation_concordance": 0.6263736263736264,
+          "own_history_concordance": 0.4945054945054945,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.13186813186813184
+        },
+        {
+          "origin": 1956,
+          "last_outcome_year": 1961,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.580952380952381,
+          "own_history_concordance": 0.7142857142857143,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.1333333333333333
+        },
+        {
+          "origin": 1961,
+          "last_outcome_year": 1966,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.65,
+          "own_history_concordance": 0.55,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.09999999999999998
+        },
+        {
+          "origin": 1966,
+          "last_outcome_year": 1971,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.5666666666666667,
+          "own_history_concordance": 0.6083333333333333,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.04166666666666663
+        },
+        {
+          "origin": 1971,
+          "last_outcome_year": 1976,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.5238095238095238,
+          "own_history_concordance": 0.6476190476190476,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.12380952380952381
+        },
+        {
+          "origin": 1976,
+          "last_outcome_year": 1981,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.5142857142857142,
+          "own_history_concordance": 0.5238095238095238,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.009523809523809601
+        },
+        {
+          "origin": 1981,
+          "last_outcome_year": 1986,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.6083333333333333,
+          "own_history_concordance": 0.525,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.08333333333333326
+        },
+        {
+          "origin": 1986,
+          "last_outcome_year": 1991,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.5333333333333333,
+          "own_history_concordance": 0.43333333333333335,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.09999999999999998
+        },
+        {
+          "origin": 1991,
+          "last_outcome_year": 1996,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.7047619047619048,
+          "own_history_concordance": 0.4857142857142857,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.2190476190476191
+        },
+        {
+          "origin": 1996,
+          "last_outcome_year": 2001,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.45714285714285713,
+          "own_history_concordance": 0.44761904761904764,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.00952380952380949
+        },
+        {
+          "origin": 2001,
+          "last_outcome_year": 2006,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.7523809523809524,
+          "own_history_concordance": 0.3523809523809524,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.39999999999999997
+        },
+        {
+          "origin": 2006,
+          "last_outcome_year": 2011,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.43333333333333335,
+          "own_history_concordance": 0.6333333333333333,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.19999999999999996
+        },
+        {
+          "origin": 2011,
+          "last_outcome_year": 2016,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.2833333333333333,
+          "own_history_concordance": 0.55,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.2666666666666667
+        }
+      ]
+    },
+    "rebuilt_strict": {
+      "scheduled_calendar_windows": 14,
+      "scored_calendar_windows": 14,
+      "omitted_origins": [],
+      "nominal_matched_country_windows": 213,
+      "unordered_pairs": 1519,
+      "equal_window_means": {
+        "valuation_concordance": 0.5410452642595499,
+        "own_history_concordance": 0.5332155939298796,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.007829670329670338
+      },
+      "windows": [
+        {
+          "origin": 1946,
+          "last_outcome_year": 1951,
+          "matched": 13,
+          "scored": true,
+          "unordered_pairs": 78,
+          "valuation_concordance": 0.3333333333333333,
+          "own_history_concordance": 0.6282051282051282,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.2948717948717949
+        },
+        {
+          "origin": 1951,
+          "last_outcome_year": 1956,
+          "matched": 14,
+          "scored": true,
+          "unordered_pairs": 91,
+          "valuation_concordance": 0.6043956043956044,
+          "own_history_concordance": 0.4725274725274725,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.13186813186813184
+        },
+        {
+          "origin": 1956,
+          "last_outcome_year": 1961,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.580952380952381,
+          "own_history_concordance": 0.7333333333333333,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.15238095238095228
+        },
+        {
+          "origin": 1961,
+          "last_outcome_year": 1966,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.6416666666666667,
+          "own_history_concordance": 0.49166666666666664,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.15000000000000008
+        },
+        {
+          "origin": 1966,
+          "last_outcome_year": 1971,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.5416666666666666,
+          "own_history_concordance": 0.5916666666666667,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.050000000000000044
+        },
+        {
+          "origin": 1971,
+          "last_outcome_year": 1976,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.5142857142857142,
+          "own_history_concordance": 0.638095238095238,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.12380952380952381
+        },
+        {
+          "origin": 1976,
+          "last_outcome_year": 1981,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.5333333333333333,
+          "own_history_concordance": 0.5142857142857142,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.01904761904761909
+        },
+        {
+          "origin": 1981,
+          "last_outcome_year": 1986,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.6083333333333333,
+          "own_history_concordance": 0.5083333333333333,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.09999999999999998
+        },
+        {
+          "origin": 1986,
+          "last_outcome_year": 1991,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.5416666666666666,
+          "own_history_concordance": 0.44166666666666665,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.09999999999999998
+        },
+        {
+          "origin": 1991,
+          "last_outcome_year": 1996,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.7238095238095238,
+          "own_history_concordance": 0.5142857142857142,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.20952380952380956
+        },
+        {
+          "origin": 1996,
+          "last_outcome_year": 2001,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.45714285714285713,
+          "own_history_concordance": 0.4380952380952381,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.019047619047619035
+        },
+        {
+          "origin": 2001,
+          "last_outcome_year": 2006,
+          "matched": 15,
+          "scored": true,
+          "unordered_pairs": 105,
+          "valuation_concordance": 0.7523809523809524,
+          "own_history_concordance": 0.34285714285714286,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": 0.4095238095238095
+        },
+        {
+          "origin": 2006,
+          "last_outcome_year": 2011,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.4583333333333333,
+          "own_history_concordance": 0.6416666666666667,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.1833333333333334
+        },
+        {
+          "origin": 2011,
+          "last_outcome_year": 2016,
+          "matched": 16,
+          "scored": true,
+          "unordered_pairs": 120,
+          "valuation_concordance": 0.2833333333333333,
+          "own_history_concordance": 0.5083333333333333,
+          "no_ranking_concordance": 0.5,
+          "paired_difference": -0.22499999999999998
+        }
+      ]
+    }
+  },
+  "ten_year_descriptive": {
+    "scheduled_calendar_windows": 13,
+    "scored_calendar_windows": 13,
+    "omitted_origins": [],
+    "nominal_matched_country_windows": 199,
+    "unordered_pairs": 1429,
+    "equal_window_means": {
+      "valuation_concordance": 0.5694632290786137,
+      "own_history_concordance": 0.5753522118906734,
+      "no_ranking_concordance": 0.5,
+      "paired_difference": -0.005888982812059718
+    },
+    "windows": [
+      {
+        "origin": 1946,
+        "last_outcome_year": 1956,
+        "matched": 13,
+        "scored": true,
+        "unordered_pairs": 78,
+        "valuation_concordance": 0.358974358974359,
+        "own_history_concordance": 0.6025641025641025,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.24358974358974356
+      },
+      {
+        "origin": 1951,
+        "last_outcome_year": 1961,
+        "matched": 14,
+        "scored": true,
+        "unordered_pairs": 91,
+        "valuation_concordance": 0.5714285714285714,
+        "own_history_concordance": 0.6043956043956044,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.03296703296703296
+      },
+      {
+        "origin": 1956,
+        "last_outcome_year": 1966,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.6761904761904762,
+        "own_history_concordance": 0.7904761904761904,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.11428571428571421
+      },
+      {
+        "origin": 1961,
+        "last_outcome_year": 1971,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.65,
+        "own_history_concordance": 0.5416666666666666,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.10833333333333339
+      },
+      {
+        "origin": 1966,
+        "last_outcome_year": 1976,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.4583333333333333,
+        "own_history_concordance": 0.6833333333333333,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.22500000000000003
+      },
+      {
+        "origin": 1971,
+        "last_outcome_year": 1981,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.5416666666666666,
+        "own_history_concordance": 0.7333333333333333,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.19166666666666665
+      },
+      {
+        "origin": 1976,
+        "last_outcome_year": 1986,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.5916666666666667,
+        "own_history_concordance": 0.6,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.008333333333333304
+      },
+      {
+        "origin": 1981,
+        "last_outcome_year": 1991,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.7583333333333333,
+        "own_history_concordance": 0.475,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.2833333333333333
+      },
+      {
+        "origin": 1986,
+        "last_outcome_year": 1996,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.575,
+        "own_history_concordance": 0.4583333333333333,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.11666666666666664
+      },
+      {
+        "origin": 1991,
+        "last_outcome_year": 2001,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.6952380952380952,
+        "own_history_concordance": 0.4857142857142857,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.2095238095238095
+      },
+      {
+        "origin": 1996,
+        "last_outcome_year": 2006,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.5333333333333333,
+        "own_history_concordance": 0.38095238095238093,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.1523809523809524
+      },
+      {
+        "origin": 2001,
+        "last_outcome_year": 2011,
+        "matched": 15,
+        "scored": true,
+        "unordered_pairs": 105,
+        "valuation_concordance": 0.6761904761904762,
+        "own_history_concordance": 0.45714285714285713,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": 0.2190476190476191
+      },
+      {
+        "origin": 2006,
+        "last_outcome_year": 2016,
+        "matched": 16,
+        "scored": true,
+        "unordered_pairs": 120,
+        "valuation_concordance": 0.31666666666666665,
+        "own_history_concordance": 0.6666666666666666,
+        "no_ranking_concordance": 0.5,
+        "paired_difference": -0.35
+      }
+    ]
+  },
+  "r5_outcome_sensitivity": {
+    "status": "unavailable",
+    "reason": "Dom declined the third-party R5 archive's provenance before scoring.",
+    "acceptance": "https://github.com/mefferso/TSP_meffer/pull/15#issuecomment-7765834881"
+  }
+}
