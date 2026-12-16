@@ -16,7 +16,20 @@
       "scipy": "1.17.0",
       "matplotlib": "3.10.8"
     },
-    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m phase3b.run <new-output-dir>"
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m phase3b.run <new-output-dir>",
+    "cagr_correction": {
+      "issue": "https://github.com/mefferso/TSP_meffer/issues/14",
+      "original_receipt_commit": "fe86195f69cc3eaf35b9ec16e142fbe72f621503",
+      "method": "(closing wealth / opening wealth) ** (365.2425 / elapsed calendar days) - 1",
+      "primary_dates": [
+        "2007-12-31",
+        "2021-12-31"
+      ],
+      "initialization_dates": [
+        "2005-01-03",
+        "2007-12-31"
+      ]
+    }
   },
   "prediction": {
     "clocks": {
@@ -422,7 +435,7 @@
       },
       "primary": {
         "tilt": {
-          "cagr": 0.11000233194996456,
+          "cagr": 0.11040419859943107,
           "max_drawdown": -0.5284790459640742,
           "terminal_rebased_wealth": 43332.19310287913,
           "actual_terminal_wealth": 57695.542832502375,
@@ -440,7 +453,7 @@
           "one_way_turnover": 6.897608741961754
         },
         "monthly_50_50": {
-          "cagr": 0.1099493092788768,
+          "cagr": 0.11037166447439839,
           "max_drawdown": -0.5329555902657186,
           "terminal_rebased_wealth": 43314.41991201999,
           "actual_terminal_wealth": 57595.05531954157,
@@ -458,7 +471,7 @@
           "one_way_turnover": 0.72498383823471
         },
         "exposure_match": {
-          "cagr": 0.10960676985826234,
+          "cagr": 0.11001874351374097,
           "max_drawdown": -0.5335999293856112,
           "terminal_rebased_wealth": 43122.05588277367,
           "actual_terminal_wealth": 57322.51024644906,
@@ -476,7 +489,7 @@
           "one_way_turnover": 0.7640125744166218
         },
         "c_buy_hold": {
-          "cagr": 0.11008767992486446,
+          "cagr": 0.11061269826149212,
           "max_drawdown": -0.5249214975845413,
           "terminal_rebased_wealth": 43446.25603864732,
           "actual_terminal_wealth": 56164.715066354394,
@@ -494,7 +507,7 @@
           "one_way_turnover": 0.0
         },
         "s_buy_hold": {
-          "cagr": 0.10791822836153453,
+          "cagr": 0.10823749880891476,
           "max_drawdown": -0.5486503984063744,
           "terminal_rebased_wealth": 42163.21374431501,
           "actual_terminal_wealth": 57545.51724137884,
@@ -628,7 +641,7 @@
       },
       "primary": {
         "tilt": {
-          "cagr": 0.10940263005462336,
+          "cagr": 0.10980415607659588,
           "max_drawdown": -0.5303257517945319,
           "terminal_rebased_wealth": 43005.48042136592,
           "actual_terminal_wealth": 57327.049834515616,
@@ -646,7 +659,7 @@
           "one_way_turnover": 6.926598901051631
         },
         "monthly_50_50": {
-          "cagr": 0.11006455240226343,
+          "cagr": 0.1104868226591138,
           "max_drawdown": -0.5327866636474926,
           "terminal_rebased_wealth": 43377.360556800406,
           "actual_terminal_wealth": 57680.07875106504,
@@ -664,7 +677,7 @@
           "one_way_turnover": 0.766125045060388
         },
         "exposure_match": {
-          "cagr": 0.10979564235706141,
+          "cagr": 0.1102075586932314,
           "max_drawdown": -0.5334066257266235,
           "terminal_rebased_wealth": 43224.87308242537,
           "actual_terminal_wealth": 57464.90231651871,
@@ -682,7 +695,7 @@
           "one_way_turnover": 0.8053093864923021
         },
         "c_buy_hold": {
-          "cagr": 0.11008767992486446,
+          "cagr": 0.11061269826149212,
           "max_drawdown": -0.5249214975845413,
           "terminal_rebased_wealth": 43446.25603864732,
           "actual_terminal_wealth": 56164.715066354394,
@@ -700,7 +713,7 @@
           "one_way_turnover": 0.0
         },
         "s_buy_hold": {
-          "cagr": 0.10791822836153453,
+          "cagr": 0.10823749880891476,
           "max_drawdown": -0.5486503984063744,
           "terminal_rebased_wealth": 42163.21374431501,
           "actual_terminal_wealth": 57545.51724137884,
@@ -722,12 +735,12 @@
     },
     "cagr_advantages": {
       "primary": {
-        "monthly_50_50": 5.30226710877546e-05,
-        "exposure_match": 0.00039556209170221734
+        "monthly_50_50": 3.2534125032679384e-05,
+        "exposure_match": 0.0003854550856901007
       },
       "extra_session": {
-        "monthly_50_50": -0.0006619223476400649,
-        "exposure_match": -0.00039301230243804497
+        "monthly_50_50": -0.0006826665825179212,
+        "exposure_match": -0.0004034026166355176
       }
     },
     "annualized_log_growth": {

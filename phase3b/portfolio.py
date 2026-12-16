@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from study import metrics, simulate
+from study import require_development, simulate
 
 from .predictive import finite, positive, weak_momentum
 
@@ -73,7 +73,7 @@ def windows(ledger):
 
 
 def period_metrics(ledger, positive_months, capture_denominator, requests):
-    stats = metrics(ledger)
+    require_development(ledger.index)
     intervals = ledger.iloc[1:]
     monthly = (1 + intervals["return"]).groupby(intervals.index.to_period("M")).prod()
     rally_gain = monthly.loc[positive_months].prod() - 1
@@ -87,10 +87,13 @@ def period_metrics(ledger, positive_months, capture_denominator, requests):
         "filled", "blocked", "out_of_range", "no_op"
     )}
     posted_lags = [lag for status, lag in active if status == "filled"]
-    rebased_wealth = ledger.wealth.iloc[-1] / ledger.wealth.iloc[0]
+    # The opening row is the rebasing close, outside the period's return intervals.
+    wealth_path = ledger.wealth / ledger.wealth.iloc[0]
+    rebased_wealth = wealth_path.iloc[-1]
+    elapsed_days = (ledger.index[-1] - ledger.index[0]).days
     return {
-        "cagr": float(stats["CAGR"]),
-        "max_drawdown": float(stats["drawdown"]),
+        "cagr": float(rebased_wealth ** (365.2425 / elapsed_days) - 1),
+        "max_drawdown": float((wealth_path / wealth_path.cummax() - 1).min()),
         "terminal_rebased_wealth": float(10000 * rebased_wealth),
         "actual_terminal_wealth": float(ledger.wealth.iloc[-1]),
         "net_return": float(rebased_wealth - 1),

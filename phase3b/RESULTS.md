@@ -1,6 +1,6 @@
 # Phase 3B | Locked C/S development results
 
-**Neither experiment passed.** The weekly interaction was negative, and the monthly tilt added only 0.53 bp/year over monthly 50/50 C/S at the primary clock and lost ground when delayed one extra posting session. The registered specification does not advance. All historical TSP evidence through 2021 is development evidence. The January 2022 onward quarantine remains in force.
+**Neither experiment passed.** The weekly interaction was negative, and the monthly tilt added only 0.33 bp/year over monthly 50/50 C/S at the primary clock and lost ground when delayed one extra posting session. The registered specification does not advance. All historical TSP evidence through 2021 is development evidence. The January 2022 onward quarantine remains in force.
 
 ## A. Weekly predictive transfer
 
@@ -21,27 +21,27 @@ Primary origins ran from January 7, 2008 to November 29, 2021, entries from Janu
 
 ## B. Monthly portfolio implementation
 
-Primary results use continuous portfolios rebased to $10,000 at the last 2007 close. Rally capture compounds returns over the 114 positive months for that clock's monthly 50/50 benchmark. Drawdown is signed.
+Primary results use continuous portfolios rebased to $10,000 at the last 2007 close. CAGR annualizes the ratio of closing wealth to opening wealth over elapsed calendar days using 365.2425 days per year. The opening close supplies the starting wealth, and its incoming return belongs to the preceding period. Rally capture compounds returns over the 114 positive months for that clock's monthly 50/50 benchmark. Drawdown is signed.
 
 | Portfolio | CAGR | Max drawdown | Rally capture | Terminal wealth |
 | --- | ---: | ---: | ---: | ---: |
-| Fixed monthly tilt | 11.000% | −52.85% | 99.30% | $43,332 |
-| Monthly 50/50 C/S | 10.995% | −53.30% | 100.00% | $43,314 |
-| Causal exposure match | 10.961% | −53.36% | 101.99% | $43,122 |
-| C buy and hold | 11.009% | −52.49% | 74.21% | $43,446 |
-| S buy and hold | 10.792% | −54.87% | 132.49% | $42,163 |
+| Fixed monthly tilt | 11.040% | −52.85% | 99.30% | $43,332 |
+| Monthly 50/50 C/S | 11.037% | −53.30% | 100.00% | $43,314 |
+| Causal exposure match | 11.002% | −53.36% | 101.99% | $43,122 |
+| C buy and hold | 11.061% | −52.49% | 74.21% | $43,446 |
+| S buy and hold | 10.824% | −54.87% | 132.49% | $42,163 |
 
-The primary tilt gained **+0.53 bp/year in CAGR** versus 50/50 against a +25 bp/year requirement, and **+3.96 bp/year** versus the exposure match. Annualized log growth relative to the exposure match was **+3.47 bp/year**, with a 95% paired interval of **−39.98 to +48.51 bp/year** from 9,999 draws. The tilt passed the positive exposure-match point estimate, drawdown and rally-capture gates. It failed the 50/50 CAGR floor, the paired lower-bound gate and the extra-delay direction gate.
+The primary tilt gained **+0.33 bp/year in CAGR** versus 50/50 against a +25 bp/year requirement, and **+3.85 bp/year** versus the exposure match. Annualized log growth relative to the exposure match was **+3.47 bp/year**, with a 95% paired interval of **−39.98 to +48.51 bp/year** from 9,999 draws. The tilt passed the positive exposure-match point estimate, drawdown and rally-capture gates. It failed the 50/50 CAGR floor, the paired lower-bound gate and the extra-delay direction gate.
 
 | Portfolio with extra posting session | CAGR | Max drawdown | Rally capture | Terminal wealth |
 | --- | ---: | ---: | ---: | ---: |
-| Fixed monthly tilt | 10.940% | −53.03% | 98.85% | $43,005 |
-| Monthly 50/50 C/S | 11.006% | −53.28% | 100.00% | $43,377 |
-| Causal exposure match | 10.980% | −53.34% | 102.09% | $43,225 |
-| C buy and hold | 11.009% | −52.49% | 74.14% | $43,446 |
-| S buy and hold | 10.792% | −54.87% | 132.35% | $42,163 |
+| Fixed monthly tilt | 10.980% | −53.03% | 98.85% | $43,005 |
+| Monthly 50/50 C/S | 11.049% | −53.28% | 100.00% | $43,377 |
+| Causal exposure match | 11.021% | −53.34% | 102.09% | $43,225 |
+| C buy and hold | 11.061% | −52.49% | 74.14% | $43,446 |
+| S buy and hold | 10.824% | −54.87% | 132.35% | $42,163 |
 
-At the extra-delay clock, the tilt lost **−6.62 bp/year in CAGR** versus 50/50 and **−3.93 bp/year** versus the exposure match.
+At the extra-delay clock, the tilt trailed by **6.83 bp/year in CAGR** versus 50/50 and **4.03 bp/year** versus the exposure match.
 
 In 2008–21, all 168 orders filled for each of the three monthly portfolios under either clock, with zero denied, no-op or out-of-range orders. The standard clock filled after one posting session and the replay after two. The primary tilt's average opening S exposure was 54.59%, versus 53.69% for its causal match. One-way turnover over the period was 689.76% of account value for the tilt, 72.50% for monthly 50/50 and 76.40% for the exposure match, summing trade fractions at each fill. These executions use the registered historical posting assumptions and do not establish actual historical NAV availability timestamps. The [aggregate receipt](results/results.json) includes initiation-period results, both clocks' full execution statistics, annual matched targets and all portfolio gates.
 
@@ -52,6 +52,8 @@ In 2008–21, all 168 orders filled for each of the three monthly portfolios und
 ## Execution record
 
 Protocol `337aa69ae50a7a20be08300544f782bfa0e219f9`, registry planning `58d516ffe1ac00a29d83c15177913172a18621dc` and implementation `0b2265adde5440455b75c6430a039420b73466af` preceded one locked historical run. The verified private development artifact was the sole data input. Its SHA-256, dependency versions and result values are in the machine-readable receipt. A synthetic end-to-end check exercised publication without historical inputs. The regression suite passed 54 tests with zero skips. No registry activation, new predictors, threshold changes or reruns. Cost was $0.
+
+Issue #14 corrected primary-period CAGR and its derived comparisons for all five portfolios at both posting clocks using the sealed wealth endpoints. The 2005–07 initialization CAGRs already agree with the endpoint calculation. The revised values produce the same gate outcomes. Forecast diagnostics, portfolio orders, wealth curves, paired intervals and the trial budget retain the original run's values. The remediation regression suite passed 55 tests with zero skips, including a synthetic check that changes only the incoming return at the rebasing close. [Issue #14](https://github.com/mefferso/TSP_meffer/issues/14) · [Original sealed receipt](https://github.com/mefferso/TSP_meffer/blob/fe86195f69cc3eaf35b9ec16e142fbe72f621503/phase3b/results/results.json)
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -q

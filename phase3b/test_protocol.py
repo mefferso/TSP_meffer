@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from .portfolio import NEUTRAL, book, matched_orders, orders_for
+from .portfolio import NEUTRAL, book, matched_orders, orders_for, period_metrics
 from .predictive import disjoint, weekly_interval, weekly_windows
 
 
@@ -71,3 +71,25 @@ class TestProtocol(unittest.TestCase):
         self.assertEqual(targets[2005], 0.50)
         self.assertEqual(targets[2006], 0.38)
         np.testing.assert_allclose(orders.loc["2006", "S"], 0.38)
+
+    def test_period_cagr_excludes_incoming_return_at_rebasing_close(self):
+        ledger = pd.DataFrame(
+            {
+                "wealth": [10000, 10100, 10302],
+                "return": [0.01, 0.01, 0.02],
+                "opening_s": [0.5, 0.5, 0.5],
+                "turnover": 0.0,
+                "risk": 1.0,
+                "trades": 0,
+                "blocked": 0,
+            },
+            index=pd.to_datetime(["2007-12-31", "2008-01-02", "2008-01-03"]),
+        )
+        positive_months = pd.Series([True], index=pd.period_range("2008-01", periods=1, freq="M"))
+        rebase = ledger.index[0]
+        elapsed_days = (ledger.index[-1] - rebase).days
+        expected_cagr = (10302 / 10000) ** (365.2425 / elapsed_days) - 1
+        original = period_metrics(ledger, positive_months, 0.0302, [])
+        ledger.loc[rebase, "return"] = 0.0
+        self.assertEqual(original, period_metrics(ledger, positive_months, 0.0302, []))
+        self.assertAlmostEqual(original["cagr"], expected_cagr)
