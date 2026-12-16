@@ -1,0 +1,1198 @@
+{
+  "sources": {
+    "publisher": "Jord\u00e0\u2013Schularick\u2013Taylor Macrohistory Database",
+    "release_page": "https://www.macrohistory.net/database/",
+    "licence_terms": "https://www.macrohistory.net/database/licence-terms/",
+    "data_licence": "CC-BY-NC-SA-4.0",
+    "data_licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "verified_on_utc": "2026-12-16",
+    "archives": {
+      "R6": {
+        "filename": "JSTdatasetR6.dta",
+        "format": "stata",
+        "role": "publisher primary",
+        "url": "https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta?t=1763503850",
+        "sha256": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3",
+        "bytes": 1098335,
+        "first_year": 1870,
+        "last_year": 2020
+      },
+      "R5": {
+        "filename": "JSTdatasetR5.xlsx",
+        "format": "excel",
+        "role": "archived comparator, subject to independent provenance acceptance before scoring",
+        "url": "https://dataverse.harvard.edu/api/access/datafile/10798805",
+        "deposit_doi": "https://doi.org/10.7910/DVN/YLYF9K",
+        "deposit_file_id": 10798805,
+        "deposit_md5": "38b668f8cfb0bce87e2844b34366ed55",
+        "sha256": "cda240da311838f44dd8df240c818aed5201781958f845e46b8fe996be3d96d1",
+        "bytes": 1494206,
+        "first_year": 1870,
+        "last_year": 2017
+      }
+    },
+    "r5_recovery_checks": {
+      "old_publisher_excel_url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR5.xlsx?t=1623599312",
+      "old_publisher_excel_observed_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+      "old_publisher_excel_status": "same bytes as current publisher R6 Excel",
+      "old_publisher_stata_url": "https://data.macrohistory.net/JST/JSTdatasetR5.dta",
+      "old_publisher_stata_https_status": 503,
+      "mirror_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/marina-khi/multiscale_inference/b93ad2652e8cdd29c178d2d225f00fad94ad9b1c/Multiple_trends/Code/data/JSTdatasetR5.xlsx",
+          "sha256": "c9cb602f6533128d9b6704e662fc9ecc3cefe50f011817cb5dfd6886ef0fc6b0"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/shayanAbbasi1995/BGSE-Macro-Finance/73c4598534d3e492f67279f44c9c642e2f2b4546/1/JSTdatasetR5.xlsx",
+          "sha256": "f5b0b23fcef54c0ad3b461fdbf65952a69d7af941bba5830b5be65c84f2c8228"
+        }
+      ],
+      "corroboration": "Both pinned workbook mirrors have exactly the same country-year keys, required values and three closure flags as the Dataverse copy after decoding. The three files are different byte streams.",
+      "provenance_limitation": "The workbook contains Ireland observations alongside an embedded JST CC BY-NC-SA 4.0 notice. The R6 release documentation describes Ireland as an addition, so the public research copies establish a reproducible archive comparator, not an authenticated publisher original.",
+      "deposit_rights_note": "The parent Dataverse record displays CC0 for the replication deposit. The embedded JST notice governs our use of the JST workbook. No raw workbook is redistributed."
+    },
+    "documentation": {
+      "main_r6": {
+        "url": "https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf?t=1676279836",
+        "sha256": "36b428724246409f52b760d7803bc05a1281677abc7a67d28567a21c1c44e1f2"
+      },
+      "rates_of_return": {
+        "url": "https://www.macrohistory.net/app/download/9834516469/RORE_documentation.pdf?t=1614633099",
+        "sha256": "4305c9f4b7d35c1477ab2ece483654043fb29189233b3e8581842af5c6e19ac8"
+      },
+      "returns_r6": {
+        "url": "https://www.macrohistory.net/app/download/9918957869/JST_RORE_Documentation_R6.pdf?t=1658254098",
+        "sha256": "5fa4ec8e4986f6359ea27811bbb9772fa46a4fc644e081025276a720644908d0"
+      }
+    },
+    "aggregate_qc_reuse": "Project-produced JST-derived aggregate data are designated CC BY-NC-SA 4.0 where copyright or database rights apply. The upstream JST licence does not apply to repository software.",
+    "attribution": "Jord\u00e0, Schularick and Taylor (2017), Macrofinancial History and the New Business Cycle Facts. Jord\u00e0, Knoll, Kuvshinov, Schularick and Taylor (2019), The Rate of Return on Everything, 1870\u20132015."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5"
+  },
+  "scope": "source metadata, coverage and revisions only",
+  "usd_fx_convention": "xrusd is local currency per USD",
+  "documented_closure_or_reconstruction_years": {
+    "CHE": [
+      1914,
+      1916
+    ],
+    "ESP": [
+      1937,
+      1940
+    ],
+    "JPN": [
+      1941,
+      1948
+    ],
+    "NLD": [
+      1944,
+      1946
+    ],
+    "PRT": [
+      1975,
+      1977
+    ]
+  },
+  "editions": {
+    "R6": {
+      "rows": 2718,
+      "countries": {
+        "AUS": {
+          "country": "Australia",
+          "eq_dp": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "BEL": {
+          "country": "Belgium",
+          "eq_dp": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "CAN": {
+          "country": "Canada",
+          "eq_dp": {
+            "n": 0,
+            "first": null,
+            "last": null,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 0,
+            "first": null,
+            "last": null,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "CHE": {
+          "country": "Switzerland",
+          "eq_dp": {
+            "n": 87,
+            "first": 1900,
+            "last": 2020,
+            "interior_missing_years": [
+              1926,
+              1927,
+              1928,
+              1929,
+              1930,
+              1931,
+              1932,
+              1933,
+              1934,
+              1935,
+              1936,
+              1937,
+              1938,
+              1939,
+              1940,
+              1941,
+              1942,
+              1943,
+              1944,
+              1945,
+              1946,
+              1947,
+              1948,
+              1949,
+              1950,
+              1951,
+              1952,
+              1953,
+              1954,
+              1955,
+              1956,
+              1957,
+              1958,
+              1959
+            ]
+          },
+          "eq_tr": {
+            "n": 121,
+            "first": 1900,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 3,
+          "observed_return_closure_tags": 3
+        },
+        "DEU": {
+          "country": "Germany",
+          "eq_dp": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 150,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": [
+              1945
+            ]
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "DNK": {
+          "country": "Denmark",
+          "eq_dp": {
+            "n": 149,
+            "first": 1872,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 148,
+            "first": 1873,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "ESP": {
+          "country": "Spain",
+          "eq_dp": {
+            "n": 122,
+            "first": 1899,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 121,
+            "first": 1900,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 4,
+          "observed_return_closure_tags": 4
+        },
+        "FIN": {
+          "country": "Finland",
+          "eq_dp": {
+            "n": 109,
+            "first": 1912,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 125,
+            "first": 1896,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 1,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "FRA": {
+          "country": "France",
+          "eq_dp": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "GBR": {
+          "country": "UK",
+          "eq_dp": {
+            "n": 150,
+            "first": 1871,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 150,
+            "first": 1871,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "IRL": {
+          "country": "Ireland",
+          "eq_dp": {
+            "n": 0,
+            "first": null,
+            "last": null,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 0,
+            "first": null,
+            "last": null,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 101,
+            "first": 1920,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "ITA": {
+          "country": "Italy",
+          "eq_dp": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "JPN": {
+          "country": "Japan",
+          "eq_dp": {
+            "n": 133,
+            "first": 1886,
+            "last": 2020,
+            "interior_missing_years": [
+              1946,
+              1947
+            ]
+          },
+          "eq_tr": {
+            "n": 133,
+            "first": 1886,
+            "last": 2020,
+            "interior_missing_years": [
+              1946,
+              1947
+            ]
+          },
+          "xrusd": {
+            "n": 149,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": [
+              1871,
+              1872
+            ]
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 6,
+          "observed_return_closure_tags": 6
+        },
+        "NLD": {
+          "country": "Netherlands",
+          "eq_dp": {
+            "n": 89,
+            "first": 1900,
+            "last": 2020,
+            "interior_missing_years": [
+              1918,
+              1919,
+              1920,
+              1921,
+              1922,
+              1923,
+              1924,
+              1925,
+              1926,
+              1927,
+              1928,
+              1929,
+              1930,
+              1931,
+              1932,
+              1933,
+              1934,
+              1935,
+              1936,
+              1937,
+              1938,
+              1939,
+              1940,
+              1941,
+              1942,
+              1943,
+              1944,
+              1945,
+              1946,
+              1947,
+              1948,
+              1949
+            ]
+          },
+          "eq_tr": {
+            "n": 121,
+            "first": 1900,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 3
+        },
+        "NOR": {
+          "country": "Norway",
+          "eq_dp": {
+            "n": 141,
+            "first": 1880,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 140,
+            "first": 1881,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "PRT": {
+          "country": "Portugal",
+          "eq_dp": {
+            "n": 134,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": [
+              1988,
+              1989,
+              1990,
+              1991,
+              1992,
+              1993,
+              1994,
+              1995,
+              1996,
+              1997,
+              1998,
+              1999,
+              2000,
+              2001,
+              2002,
+              2003,
+              2004
+            ]
+          },
+          "eq_tr": {
+            "n": 150,
+            "first": 1871,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 3,
+          "observed_return_closure_tags": 3
+        },
+        "SWE": {
+          "country": "Sweden",
+          "eq_dp": {
+            "n": 150,
+            "first": 1871,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 150,
+            "first": 1871,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 1,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "USA": {
+          "country": "USA",
+          "eq_dp": {
+            "n": 150,
+            "first": 1871,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 149,
+            "first": 1872,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 151,
+            "first": 1870,
+            "last": 2020,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        }
+      }
+    },
+    "R5": {
+      "rows": 2664,
+      "countries": {
+        "AUS": {
+          "country": "Australia",
+          "eq_dp": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "BEL": {
+          "country": "Belgium",
+          "eq_dp": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "CAN": {
+          "country": "Canada",
+          "eq_dp": {
+            "n": 0,
+            "first": null,
+            "last": null,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 0,
+            "first": null,
+            "last": null,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "CHE": {
+          "country": "Switzerland",
+          "eq_dp": {
+            "n": 82,
+            "first": 1900,
+            "last": 2015,
+            "interior_missing_years": [
+              1926,
+              1927,
+              1928,
+              1929,
+              1930,
+              1931,
+              1932,
+              1933,
+              1934,
+              1935,
+              1936,
+              1937,
+              1938,
+              1939,
+              1940,
+              1941,
+              1942,
+              1943,
+              1944,
+              1945,
+              1946,
+              1947,
+              1948,
+              1949,
+              1950,
+              1951,
+              1952,
+              1953,
+              1954,
+              1955,
+              1956,
+              1957,
+              1958,
+              1959
+            ]
+          },
+          "eq_tr": {
+            "n": 116,
+            "first": 1900,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 3,
+          "observed_return_closure_tags": 3
+        },
+        "DEU": {
+          "country": "Germany",
+          "eq_dp": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 147,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": [
+              1945
+            ]
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "DNK": {
+          "country": "Denmark",
+          "eq_dp": {
+            "n": 144,
+            "first": 1872,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 143,
+            "first": 1873,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "ESP": {
+          "country": "Spain",
+          "eq_dp": {
+            "n": 117,
+            "first": 1899,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 116,
+            "first": 1900,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 4,
+          "observed_return_closure_tags": 4
+        },
+        "FIN": {
+          "country": "Finland",
+          "eq_dp": {
+            "n": 104,
+            "first": 1912,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 120,
+            "first": 1896,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 1,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "FRA": {
+          "country": "France",
+          "eq_dp": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "GBR": {
+          "country": "UK",
+          "eq_dp": {
+            "n": 145,
+            "first": 1871,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 145,
+            "first": 1871,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "IRL": {
+          "country": "Ireland",
+          "eq_dp": {
+            "n": 51,
+            "first": 1920,
+            "last": 1970,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 51,
+            "first": 1920,
+            "last": 1970,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 98,
+            "first": 1920,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "ITA": {
+          "country": "Italy",
+          "eq_dp": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 146,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "JPN": {
+          "country": "Japan",
+          "eq_dp": {
+            "n": 128,
+            "first": 1886,
+            "last": 2015,
+            "interior_missing_years": [
+              1946,
+              1947
+            ]
+          },
+          "eq_tr": {
+            "n": 128,
+            "first": 1886,
+            "last": 2015,
+            "interior_missing_years": [
+              1946,
+              1947
+            ]
+          },
+          "xrusd": {
+            "n": 146,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": [
+              1871,
+              1872
+            ]
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 6,
+          "observed_return_closure_tags": 6
+        },
+        "NLD": {
+          "country": "Netherlands",
+          "eq_dp": {
+            "n": 84,
+            "first": 1900,
+            "last": 2015,
+            "interior_missing_years": [
+              1918,
+              1919,
+              1920,
+              1921,
+              1922,
+              1923,
+              1924,
+              1925,
+              1926,
+              1927,
+              1928,
+              1929,
+              1930,
+              1931,
+              1932,
+              1933,
+              1934,
+              1935,
+              1936,
+              1937,
+              1938,
+              1939,
+              1940,
+              1941,
+              1942,
+              1943,
+              1944,
+              1945,
+              1946,
+              1947,
+              1948,
+              1949
+            ]
+          },
+          "eq_tr": {
+            "n": 116,
+            "first": 1900,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 3
+        },
+        "NOR": {
+          "country": "Norway",
+          "eq_dp": {
+            "n": 136,
+            "first": 1880,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 135,
+            "first": 1881,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "PRT": {
+          "country": "Portugal",
+          "eq_dp": {
+            "n": 129,
+            "first": 1870,
+            "last": 2015,
+            "interior_missing_years": [
+              1988,
+              1989,
+              1990,
+              1991,
+              1992,
+              1993,
+              1994,
+              1995,
+              1996,
+              1997,
+              1998,
+              1999,
+              2000,
+              2001,
+              2002,
+              2003,
+              2004
+            ]
+          },
+          "eq_tr": {
+            "n": 145,
+            "first": 1871,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 3,
+          "observed_return_closure_tags": 3
+        },
+        "SWE": {
+          "country": "Sweden",
+          "eq_dp": {
+            "n": 145,
+            "first": 1871,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 145,
+            "first": 1871,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 1,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        },
+        "USA": {
+          "country": "USA",
+          "eq_dp": {
+            "n": 145,
+            "first": 1871,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "eq_tr": {
+            "n": 144,
+            "first": 1872,
+            "last": 2015,
+            "interior_missing_years": []
+          },
+          "xrusd": {
+            "n": 148,
+            "first": 1870,
+            "last": 2017,
+            "interior_missing_years": []
+          },
+          "published_zero_equity_total_returns": 0,
+          "observed_valuation_closure_tags": 0,
+          "observed_return_closure_tags": 0
+        }
+      }
+    }
+  },
+  "archived_r5_revision_qc": {
+    "shared_country_year_keys": 2664,
+    "fields": {
+      "eq_dp": {
+        "valid_both": 2089,
+        "only_r6": 32,
+        "only_r5": 51,
+        "revised": 0,
+        "revised_fraction": 0.0,
+        "mean_abs_revision_percentage_points": 0.0
+      },
+      "eq_tr": {
+        "valid_both": 2183,
+        "only_r6": 32,
+        "only_r5": 51,
+        "revised": 0,
+        "revised_fraction": 0.0
+      },
+      "xrusd": {
+        "valid_both": 2611,
+        "only_r6": 0,
+        "only_r5": 0,
+        "revised": 8,
+        "revised_fraction": 0.003063960168517809
+      }
+    }
+  }
+}

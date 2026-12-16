@@ -1,0 +1,2 @@
+# R5 was archived in Excel. R6 uses pandas' built-in Stata reader.
+openpyxl==3.1.5

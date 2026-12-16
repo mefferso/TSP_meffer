@@ -1,0 +1,69 @@
+{
+  "publisher": "Jordà–Schularick–Taylor Macrohistory Database",
+  "release_page": "https://www.macrohistory.net/database/",
+  "licence_terms": "https://www.macrohistory.net/database/licence-terms/",
+  "data_licence": "CC-BY-NC-SA-4.0",
+  "data_licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "verified_on_utc": "2026-12-16",
+  "archives": {
+    "R6": {
+      "filename": "JSTdatasetR6.dta",
+      "format": "stata",
+      "role": "publisher primary",
+      "url": "https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta?t=1763503850",
+      "sha256": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3",
+      "bytes": 1098335,
+      "first_year": 1870,
+      "last_year": 2020
+    },
+    "R5": {
+      "filename": "JSTdatasetR5.xlsx",
+      "format": "excel",
+      "role": "archived comparator, subject to independent provenance acceptance before scoring",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/10798805",
+      "deposit_doi": "https://doi.org/10.7910/DVN/YLYF9K",
+      "deposit_file_id": 10798805,
+      "deposit_md5": "38b668f8cfb0bce87e2844b34366ed55",
+      "sha256": "cda240da311838f44dd8df240c818aed5201781958f845e46b8fe996be3d96d1",
+      "bytes": 1494206,
+      "first_year": 1870,
+      "last_year": 2017
+    }
+  },
+  "r5_recovery_checks": {
+    "old_publisher_excel_url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR5.xlsx?t=1623599312",
+    "old_publisher_excel_observed_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+    "old_publisher_excel_status": "same bytes as current publisher R6 Excel",
+    "old_publisher_stata_url": "https://data.macrohistory.net/JST/JSTdatasetR5.dta",
+    "old_publisher_stata_https_status": 503,
+    "mirror_candidates": [
+      {
+        "url": "https://raw.githubusercontent.com/marina-khi/multiscale_inference/b93ad2652e8cdd29c178d2d225f00fad94ad9b1c/Multiple_trends/Code/data/JSTdatasetR5.xlsx",
+        "sha256": "c9cb602f6533128d9b6704e662fc9ecc3cefe50f011817cb5dfd6886ef0fc6b0"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/shayanAbbasi1995/BGSE-Macro-Finance/73c4598534d3e492f67279f44c9c642e2f2b4546/1/JSTdatasetR5.xlsx",
+        "sha256": "f5b0b23fcef54c0ad3b461fdbf65952a69d7af941bba5830b5be65c84f2c8228"
+      }
+    ],
+    "corroboration": "Both pinned workbook mirrors have exactly the same country-year keys, required values and three closure flags as the Dataverse copy after decoding. The three files are different byte streams.",
+    "provenance_limitation": "The workbook contains Ireland observations alongside an embedded JST CC BY-NC-SA 4.0 notice. The R6 release documentation describes Ireland as an addition, so the public research copies establish a reproducible archive comparator, not an authenticated publisher original.",
+    "deposit_rights_note": "The parent Dataverse record displays CC0 for the replication deposit. The embedded JST notice governs our use of the JST workbook. No raw workbook is redistributed."
+  },
+  "documentation": {
+    "main_r6": {
+      "url": "https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf?t=1676279836",
+      "sha256": "36b428724246409f52b760d7803bc05a1281677abc7a67d28567a21c1c44e1f2"
+    },
+    "rates_of_return": {
+      "url": "https://www.macrohistory.net/app/download/9834516469/RORE_documentation.pdf?t=1614633099",
+      "sha256": "4305c9f4b7d35c1477ab2ece483654043fb29189233b3e8581842af5c6e19ac8"
+    },
+    "returns_r6": {
+      "url": "https://www.macrohistory.net/app/download/9918957869/JST_RORE_Documentation_R6.pdf?t=1658254098",
+      "sha256": "5fa4ec8e4986f6359ea27811bbb9772fa46a4fc644e081025276a720644908d0"
+    }
+  },
+  "aggregate_qc_reuse": "Project-produced JST-derived aggregate data are designated CC BY-NC-SA 4.0 where copyright or database rights apply. The upstream JST licence does not apply to repository software.",
+  "attribution": "Jordà, Schularick and Taylor (2017), Macrofinancial History and the New Business Cycle Facts. Jordà, Knoll, Kuvshinov, Schularick and Taylor (2019), The Rate of Return on Everything, 1870–2015."
+}

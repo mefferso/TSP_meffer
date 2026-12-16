@@ -1,0 +1,610 @@
+{
+  "score_status": "no forecasts or outcomes scored",
+  "attribution_and_licence": "DATA.md",
+  "minimum_countries_per_window": 6,
+  "valuation_warmup_observations": 20,
+  "r6_primary": {
+    "scheduled_calendar_windows": 14,
+    "scoreable_calendar_windows": 14,
+    "nominal_matched_country_windows": 215,
+    "windows": [
+      {
+        "origin": 1946,
+        "last_outcome_year": 1951,
+        "valuation_eligible": 14,
+        "benchmark_eligible": 16,
+        "complete_outcome": 15,
+        "matched": 13,
+        "closure_valuation": 1,
+        "closure_benchmark": 1,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1951,
+        "last_outcome_year": 1956,
+        "valuation_eligible": 14,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 14,
+        "closure_valuation": 2,
+        "closure_benchmark": 2,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1956,
+        "last_outcome_year": 1961,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 2,
+        "closure_benchmark": 3,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1961,
+        "last_outcome_year": 1966,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1966,
+        "last_outcome_year": 1971,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1971,
+        "last_outcome_year": 1976,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 1,
+        "scoreable": true
+      },
+      {
+        "origin": 1976,
+        "last_outcome_year": 1981,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 1,
+        "scoreable": true
+      },
+      {
+        "origin": 1981,
+        "last_outcome_year": 1986,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1986,
+        "last_outcome_year": 1991,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1991,
+        "last_outcome_year": 1996,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1996,
+        "last_outcome_year": 2001,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2001,
+        "last_outcome_year": 2006,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2006,
+        "last_outcome_year": 2011,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2011,
+        "last_outcome_year": 2016,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 0,
+        "scoreable": true
+      }
+    ]
+  },
+  "r6_exclude_closure": {
+    "scheduled_calendar_windows": 14,
+    "scoreable_calendar_windows": 14,
+    "nominal_matched_country_windows": 213,
+    "windows": [
+      {
+        "origin": 1946,
+        "last_outcome_year": 1951,
+        "valuation_eligible": 13,
+        "benchmark_eligible": 16,
+        "complete_outcome": 15,
+        "matched": 13,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1951,
+        "last_outcome_year": 1956,
+        "valuation_eligible": 14,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 14,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1956,
+        "last_outcome_year": 1961,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1961,
+        "last_outcome_year": 1966,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1966,
+        "last_outcome_year": 1971,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1971,
+        "last_outcome_year": 1976,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 15,
+        "matched": 15,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1976,
+        "last_outcome_year": 1981,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 15,
+        "matched": 15,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1981,
+        "last_outcome_year": 1986,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1986,
+        "last_outcome_year": 1991,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1991,
+        "last_outcome_year": 1996,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1996,
+        "last_outcome_year": 2001,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2001,
+        "last_outcome_year": 2006,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2006,
+        "last_outcome_year": 2011,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2011,
+        "last_outcome_year": 2016,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 0,
+        "closure_benchmark": 0,
+        "closure_outcome": 0,
+        "scoreable": true
+      }
+    ]
+  },
+  "r6_descriptive_10y": {
+    "scheduled_calendar_windows": 13,
+    "scoreable_calendar_windows": 13,
+    "nominal_matched_country_windows": 199,
+    "windows": [
+      {
+        "origin": 1946,
+        "last_outcome_year": 1956,
+        "valuation_eligible": 14,
+        "benchmark_eligible": 16,
+        "complete_outcome": 15,
+        "matched": 13,
+        "closure_valuation": 1,
+        "closure_benchmark": 1,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1951,
+        "last_outcome_year": 1961,
+        "valuation_eligible": 14,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 14,
+        "closure_valuation": 2,
+        "closure_benchmark": 2,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1956,
+        "last_outcome_year": 1966,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 2,
+        "closure_benchmark": 3,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1961,
+        "last_outcome_year": 1971,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1966,
+        "last_outcome_year": 1976,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 1,
+        "scoreable": true
+      },
+      {
+        "origin": 1971,
+        "last_outcome_year": 1981,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 1,
+        "scoreable": true
+      },
+      {
+        "origin": 1976,
+        "last_outcome_year": 1986,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 1,
+        "scoreable": true
+      },
+      {
+        "origin": 1981,
+        "last_outcome_year": 1991,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1986,
+        "last_outcome_year": 1996,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1991,
+        "last_outcome_year": 2001,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 1996,
+        "last_outcome_year": 2006,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2001,
+        "last_outcome_year": 2011,
+        "valuation_eligible": 15,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 15,
+        "closure_valuation": 3,
+        "closure_benchmark": 4,
+        "closure_outcome": 0,
+        "scoreable": true
+      },
+      {
+        "origin": 2006,
+        "last_outcome_year": 2016,
+        "valuation_eligible": 16,
+        "benchmark_eligible": 16,
+        "complete_outcome": 16,
+        "matched": 16,
+        "closure_valuation": 4,
+        "closure_benchmark": 5,
+        "closure_outcome": 0,
+        "scoreable": true
+      }
+    ]
+  },
+  "r5_r6_common_5y": {
+    "scheduled_calendar_windows": 14,
+    "scoreable_calendar_windows": 13,
+    "nominal_matched_country_windows": 199,
+    "windows": [
+      {
+        "origin": 1946,
+        "last_outcome_year": 1951,
+        "matched": 13,
+        "scoreable": true
+      },
+      {
+        "origin": 1951,
+        "last_outcome_year": 1956,
+        "matched": 14,
+        "scoreable": true
+      },
+      {
+        "origin": 1956,
+        "last_outcome_year": 1961,
+        "matched": 15,
+        "scoreable": true
+      },
+      {
+        "origin": 1961,
+        "last_outcome_year": 1966,
+        "matched": 16,
+        "scoreable": true
+      },
+      {
+        "origin": 1966,
+        "last_outcome_year": 1971,
+        "matched": 16,
+        "scoreable": true
+      },
+      {
+        "origin": 1971,
+        "last_outcome_year": 1976,
+        "matched": 16,
+        "scoreable": true
+      },
+      {
+        "origin": 1976,
+        "last_outcome_year": 1981,
+        "matched": 16,
+        "scoreable": true
+      },
+      {
+        "origin": 1981,
+        "last_outcome_year": 1986,
+        "matched": 16,
+        "scoreable": true
+      },
+      {
+        "origin": 1986,
+        "last_outcome_year": 1991,
+        "matched": 16,
+        "scoreable": true
+      },
+      {
+        "origin": 1991,
+        "last_outcome_year": 1996,
+        "matched": 15,
+        "scoreable": true
+      },
+      {
+        "origin": 1996,
+        "last_outcome_year": 2001,
+        "matched": 15,
+        "scoreable": true
+      },
+      {
+        "origin": 2001,
+        "last_outcome_year": 2006,
+        "matched": 15,
+        "scoreable": true
+      },
+      {
+        "origin": 2006,
+        "last_outcome_year": 2011,
+        "matched": 16,
+        "scoreable": true
+      },
+      {
+        "origin": 2011,
+        "last_outcome_year": 2016,
+        "matched": 0,
+        "scoreable": false
+      }
+    ]
+  }
+}
